@@ -20,7 +20,7 @@ def page_scale(meta):
 
 def load(copy, page):
     m = json.load(open(f'work/seg/{copy}_{page:04d}.json')); z = np.load(f'work/seg/{copy}_{page:04d}.npz')
-    m['scale'], m['pitch_rms'], m['idx'] = page_scale(m)
+    if 'scale' not in m: m['scale'], m['pitch_rms'], m['idx'] = page_scale(m)
     return m, z['ink'].astype(np.float32) / 255 * 1.2, z['lab']
 
 

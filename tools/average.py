@@ -1,0 +1,43 @@
+"""High-resolution median impression per sort. Output work/avg/<sort>.npz: med, mean, lo, hi (ink quantiles), n, and sample crops."""
+import os, sys, pickle, numpy as np, cv2
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+import register as R
+AOS, MAXN = 6, 360
+
+
+def grab(a):
+    p, items, copy = a; ink, lab = R.page(p, copy); out = []
+    for k, it in items:
+        src, x0, y0 = R.source(ink, lab, it); P = R.warp(src, x0, y0, it, it['W'], it['dx'], it['dy'], os=AOS)
+        core = P[P > .55]; g = np.median(core) if core.size > 50 else 1.
+        out.append((k, (np.clip(P / g, 0, 1.25) * 200).astype(np.uint8)))
+    return out
+
+
+def shape_offset(a, b): return float(np.sum(a) - np.sum(b))
+
+
+if __name__ == '__main__':
+    copy = sys.argv[1] if len(sys.argv) > 1 else 'si'; I = pickle.load(open(f'work/reg{R.sfx(copy)}.pkl', 'rb')); by = defaultdict(list); rng = np.random.default_rng(7)
+    for k, i in enumerate(I):
+        if i.get('q', 0) > 0: by[i['sort']].append(k)
+    pick = {}
+    for c, v in by.items():
+        q = np.array([I[k]['q'] for k in v]); n = len(v)
+        cut = np.percentile(q, 50 if n > 60 else 25 if n > 12 else 0); v = [k for k, qq in zip(v, q) if qq >= cut]
+        if len(v) > MAXN: v = list(rng.choice(v, MAXN, replace=False))
+        pick[c] = v
+    pages = defaultdict(list)
+    for c, v in pick.items():
+        for k in v: pages[I[k]['page']].append((k, I[k]))
+    st = defaultdict(list)
+    with ProcessPoolExecutor(4) as ex:
+        for r in ex.map(grab, [(p, v, copy) for p, v in sorted(pages.items())]):
+            for k, P in r: st[I[k]['sort']].append((k, P))
+    os.makedirs('work/avg', exist_ok=True)
+    for c, v in st.items():
+        S = np.stack([P for _, P in v]); f = S.astype(np.float32) / 200
+        q = np.percentile(S, [15, 50, 85], axis=0) / 200 if len(S) > 2 else np.stack([f.mean(0)] * 3)
+        np.savez_compressed(f'work/avg/{c.replace("~", "_tilde").replace("^", "_hook").replace("`", "_grave")}.npz', sort=c, med=q[1].astype(np.float32), lo=q[0].astype(np.float32), hi=q[2].astype(np.float32), mean=f.mean(0), n=len(S), total=len(by[c]), ids=np.array([k for k, _ in v]))
+    print(len(st), 'sorts', {c: len(v) for c, v in sorted(st.items(), key=lambda t: len(t[1]))[:40]})

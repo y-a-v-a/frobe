@@ -1,0 +1,25 @@
+"""Froben's type case -> font glyphs.
+
+SORT: label used in the extraction -> (glyph name, unicode or None, note)
+status 'attested'  : drawn from impressions of that very sort
+       'supplement': not in Froben's case; made from parts of attested sorts (see supplement.py)
+"""
+from string import ascii_lowercase, ascii_uppercase
+SORT = {}
+for c in 'abcdefghiklmnopqrstuxyz': SORT[c] = (c, ord(c), '')
+for c in 'ABCDEFGHIKLMNOPQRSTVXYZ': SORT[c] = (c, ord(c), '')
+SORT.update({
+    'longs': ('longs', 0x17F, 'long s'), 'longs_t': ('longs_t', 0xFB05, 'ligature, long s + t'), 'longs_longs': ('longs_longs', None, 'ligature, long s + long s'),
+    'c_t': ('c_t', None, 'ligature'), 'f_f': ('f_f', 0xFB00, 'ligature'), 'f_l': ('f_l', 0xFB02, 'ligature'), 'ij': ('ij', 0x133, 'ligature for final -ii'),
+    'ae': ('ae', 0xE6, ''), 'oe': ('oe', 0x153, ''), 'ampersand': ('ampersand', 0x26, ''),
+    'a~': ('atilde', 0xE3, 'am / an'), 'e~': ('etilde', 0x1EBD, 'em / en'), 'i~': ('itilde', 0x129, 'im / in'), 'o~': ('otilde', 0xF5, 'om / on'), 'u~': ('utilde', 0x169, 'um / un'),
+    'n~': ('ntilde', 0xF1, 'nn, or a contraction'), 'm~': ('mtilde', None, 'mm, or a contraction'), 'p~': ('ptilde', None, 'prae / pre'), 'q~': ('qtilde', None, 'quae / qua'),
+    'que': ('que', 0xE8BF, 'que (q + et)'), 'que~': ('quam', None, 'quam (q + et with double tilde)'), 'p_per': ('per', 0xA751, 'per / par'), 'p_ro': ('pro', 0xA753, 'pro'),
+    'q_stroke': ('qui', 0xA757, 'qui'), 'q_uod': ('quod', 0xA759, 'quod'), 'rum': ('rum', 0xA75D, '-rum'), 'usmod': ('us', 0xA770, '-us'), 'd_hook': ('d_er', None, 'd with hook, in qd = quod'),
+    'd_stroke': ('dcroat', 0x111, 'd with stroke, in qd = quod'), 'l_hook': ('l_er', None, 'l with hook, in epla = epistola, pplo = populo'), 't^': ('tur', None, 't with hook, -tur / ter'), 'v_er': ('ver', 0xA75F, 'ver'), 'Q_z': ('Que', None, 'Q + et, Quia'),
+    'period': ('period', 0x2E, ''), 'comma': ('comma', 0x2C, ''), 'colon': ('colon', 0x3A, ''), 'semicolon': ('semicolon', 0x3B, ''), 'question': ('question', 0x3F, ''),
+    'parenleft': ('parenleft', 0x28, ''), 'parenright': ('parenright', 0x29, ''), 'hyphen': ('hyphen', 0x2D, 'short sloped hyphen'), 'slash': ('slash', 0x2F, 'steep hyphen used at line ends'),
+})
+for d, n in zip('0123456789', 'zero one two three four five six seven eight nine'.split()): SORT['#' + d] = (n, 0x30 + int(d), 'from folio numerals')
+for c in 'ABCDEFGHIKLMNOPQRSTVXYZ': SORT[c + '.sc'] = (c.lower() + '.sc', None, 'capital of the heading fount')
+SORT['R_rum.sc'] = ('rum.sc', None, 'heading fount, -RVM')

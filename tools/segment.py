@@ -54,6 +54,11 @@ def segment(args):
     lines = out
     ys = np.array([l['y'] for l in lines]); d = np.diff(ys)
     pitch = float(np.median(d[(d > 70) & (d < 100)])) if len(d) else 0
+    # signature line: text is set solid, so a sparse last line sits exactly one pitch lower
+    if lines and pitch:
+        last = lines[-1]; f = dict(last['fit']); f['c'] = f['c'][:-1] + [f['c'][-1] + pitch]
+        near = [(bot[k] - eval_line(f, cx[k])) for k in range(len(keep)) if let[k]]
+        if sum(abs(v) < 6 for v in near) >= 2: lines.append(dict(y=last['y'] + pitch, fit=dict(f, n=0), phantom=True))
     # assign blobs to lines
     blobs = []
     for k, i in enumerate(keep):
