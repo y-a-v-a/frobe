@@ -1,0 +1,68 @@
+# cluster ids of work/rest.npz (K=256, seed 0) -> label, assigned by eye
+comma 0 4 11
+hyphen 7 25 32
+slash 18 65
+f_f 37
+s 63 144
+e 15 17 97
+o 16 134
+n 22
+a 69 74
+oe 80
+q_stroke 70 91
+p_per 85
+p_ro 235
+f_f_i 121
+que 207 200
+quam 209
+rum 170
+R_rum.sc 174
+E 131
+F 159
+N 160
+L 161
+R 162
+C 119 179 211
+Q 137 175 206
+B 192
+G 204
+A 224
+D 243
+V 252
+S 219
+Ampersand2 230
+L.sc 90
+N.sc 136
+C.sc 182
+V.sc 172
+X.sc 94
+E.sc 101
+s 144
+y 210
+c+r 43
+t+r 41
+r+t 21
+e+r 12 34 44
+r+i 6 14 45
+a+n 57
+u+i 59
+t+a 61
+a+l 64
+longs_t+i 67
+u+s 77
+e+s 81 93
+a+r 83
+d+i 84
+a+m 102
+i+n 108
+r+m 139
+g+u 140
+a+s 145
+a+e 153
+c+ae 157
+u+n 164
+r+ae 166
+g+i 171
+c+h 173
+t+y 228
+zgreek 3 5 8 13 20 23 24 26 39 46 48 49 52 58 66 68 71 75 87 95 96 118 126 127 128 151 169 184 186 194 196 214 226 246 250 251
