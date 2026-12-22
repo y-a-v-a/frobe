@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="greaterequal" format="2">
+  <advance width="480"/>
+  <unicode hex="2265"/>
+  <outline>
+    <component base="greater" yOffset="70"/>
+    <component base="hyphen.mid" xScale="0.844" xyScale="-0.536" yxScale="0.536" yScale="0.844" xOffset="-25" yOffset="-120"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

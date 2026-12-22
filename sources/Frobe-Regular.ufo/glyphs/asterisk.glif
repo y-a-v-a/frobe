@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="asterisk" format="2">
+  <advance width="420"/>
+  <unicode hex="002A"/>
+  <outline>
+    <component base="acutecomb.i" xScale="0.906" xyScale="0.423" yxScale="-0.423" yScale="0.906" xOffset="611" yOffset="159"/>
+    <component base="acutecomb.i" xScale="0.087" xyScale="0.996" yxScale="-0.996" yScale="0.087" xOffset="740" yOffset="697"/>
+    <component base="acutecomb.i" xScale="-0.819" xyScale="0.574" yxScale="-0.574" yScale="-0.819" xOffset="339" yOffset="1078"/>
+    <component base="acutecomb.i" xScale="-0.906" xyScale="-0.423" yxScale="0.423" yScale="-0.906" xOffset="-191" yOffset="921"/>
+    <component base="acutecomb.i" xScale="-0.087" xyScale="-0.996" yxScale="0.996" yScale="-0.087" xOffset="-320" yOffset="383"/>
+    <component base="acutecomb.i" xScale="0.819" xyScale="-0.574" yxScale="0.574" yScale="0.819" xOffset="81" yOffset="2"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

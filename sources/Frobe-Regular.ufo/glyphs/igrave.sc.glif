@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="igrave.sc" format="2">
+  <advance width="270"/>
+  <outline>
+    <component base="i.sc"/>
+    <component base="gravecomb.i" xOffset="313" yOffset="16"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

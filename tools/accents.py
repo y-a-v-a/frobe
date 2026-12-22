@@ -8,7 +8,7 @@ import register as R
 U = 1000 / 84
 GREEK = {'a': 'alpha', 'e': 'epsilon', 'i': 'iota', 'o': 'omicron', 'u': 'upsilon', 'h': 'eta', 'w': 'omega'}
 MARK = {'acute': ('acutecomb', 0x301, 'acute'), 'grave': ('gravecomb', 0x300, 'grave')}
-ONE = {'dasiacomb': ('h_rough', 0x314, 'the rough breathing over eta'), 'psilicomb': ('h_smooth', 0x313, 'the smooth breathing over eta'), 'perispomenicomb': ('a_circ', 0x342, 'the circumflex over alpha')}
+ONE = {'dasiacomb': ('h_rough', 0x314, 'the rough breathing over eta'), 'psilicomb': ('h_smooth', 0x313, 'the smooth breathing over eta'), 'dasiacomb.w': ('w_rough', None, 'the rough breathing over omega'), 'psilicomb.o': ('o_smooth', None, 'the smooth breathing over omicron'), 'perispomenicomb': ('a_circ', 0x342, 'the circumflex over alpha')}
 AT = -200                                                                   # marks have no width: they stand over the letter before
 
 
@@ -40,4 +40,4 @@ def draw(font, ev, outline, to_glyph):
     json.dump(place, open('research/accents.json', 'w'), indent=0); print(new, 'sorts from the Greek'); return place
 
 
-DOTS, MU = 307, (0, 0)
+DOTS, MU = 307, (30, 30)                                                     # height of the Greek vowels; half the usual distance between the mu and its neighbors, on either side

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="currency" format="2">
+  <advance width="560"/>
+  <unicode hex="00A4"/>
+  <outline>
+    <component base="o" xOffset="56"/>
+    <component base="acutecomb.i" xScale="0.94" xyScale="-0.342" yxScale="0.342" yScale="0.94" xOffset="393" yOffset="-246"/>
+    <component base="acutecomb.i" xScale="0.342" xyScale="0.94" yxScale="-0.94" yScale="0.342" xOffset="734" yOffset="321"/>
+    <component base="acutecomb.i" xScale="-0.94" xyScale="0.342" yxScale="-0.342" yScale="-0.94" xOffset="167" yOffset="662"/>
+    <component base="acutecomb.i" xScale="-0.342" xyScale="-0.94" yxScale="0.94" yScale="-0.342" xOffset="-174" yOffset="95"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

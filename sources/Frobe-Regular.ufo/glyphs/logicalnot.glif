@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="logicalnot" format="2">
+  <advance width="520"/>
+  <unicode hex="00AC"/>
+  <outline>
+    <component base="hyphen.long" xScale="0.859" xyScale="-0.513" yxScale="0.513" yScale="0.859" xOffset="-53" yOffset="185"/>
+    <component base="hyphen" xScale="0.545" xyScale="0.838" yxScale="-0.838" yScale="0.545" xOffset="552" yOffset="-71"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

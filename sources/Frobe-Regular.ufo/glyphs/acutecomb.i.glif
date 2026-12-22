@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="acutecomb.i" format="2">
+  <outline>
+    <contour>
+      <point x="-190" y="508" type="curve" smooth="yes"/>
+      <point x="-169" y="508"/>
+      <point x="-163" y="535"/>
+      <point x="-155" y="551" type="curve" smooth="yes"/>
+      <point x="-145" y="574"/>
+      <point x="-106" y="632"/>
+      <point x="-106" y="653" type="curve" smooth="yes"/>
+      <point x="-106" y="672"/>
+      <point x="-125" y="683"/>
+      <point x="-143" y="683" type="curve" smooth="yes"/>
+      <point x="-153" y="683"/>
+      <point x="-160" y="681"/>
+      <point x="-166" y="674" type="curve" smooth="yes"/>
+      <point x="-177" y="661"/>
+      <point x="-214" y="554"/>
+      <point x="-214" y="537" type="curve" smooth="yes"/>
+      <point x="-214" y="523"/>
+      <point x="-206" y="508"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.55,0.75,0.55,1</string>
+    </dict>
+  </lib>
+</glyph>

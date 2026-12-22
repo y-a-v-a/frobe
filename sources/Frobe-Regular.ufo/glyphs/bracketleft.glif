@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="bracketleft" format="2">
+  <advance width="270"/>
+  <unicode hex="005B"/>
+  <outline>
+    <component base="slash" xScale="0.956" xyScale="0.294" yxScale="-0.294" yScale="0.956" xOffset="58" yOffset="-182"/>
+    <component base="slash" xScale="0.956" xyScale="0.294" yxScale="-0.294" yScale="0.956" xOffset="58" yOffset="213"/>
+    <component base="hyphen" xScale="0.838" xyScale="-0.545" yxScale="0.545" yScale="0.838" xOffset="-71" yOffset="558"/>
+    <component base="hyphen" xScale="0.838" xyScale="-0.545" yxScale="0.545" yScale="0.838" xOffset="-71" yOffset="-247"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -2036,6 +2036,384 @@
   "note": "median of the word spaces",
   "seen": 20748
  },
+ "acutecomb.a": {
+  "sort": "a_acute",
+  "note": "the acute over alpha",
+  "status": "attested",
+  "greek": true,
+  "seen": 5247,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.43,
+  "nodes": 6,
+  "shift": [
+   -365.7,
+   95.6
+  ]
+ },
+ "acutecomb.e": {
+  "sort": "e_acute",
+  "note": "the acute over epsilon",
+  "status": "attested",
+  "greek": true,
+  "seen": 6018,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.95,
+  "nodes": 6,
+  "shift": [
+   -297.2,
+   109.4
+  ]
+ },
+ "acutecomb.i": {
+  "sort": "i_acute",
+  "note": "the acute over iota",
+  "status": "attested",
+  "greek": true,
+  "seen": 4103,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.06,
+  "nodes": 6,
+  "shift": [
+   -252.6,
+   121.3
+  ]
+ },
+ "acutecomb.o": {
+  "sort": "o_acute",
+  "note": "the acute over omicron",
+  "status": "attested",
+  "greek": true,
+  "seen": 4332,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.14,
+  "nodes": 7,
+  "shift": [
+   -309.1,
+   119.4
+  ]
+ },
+ "acutecomb.u": {
+  "sort": "u_acute",
+  "note": "the acute over upsilon",
+  "status": "attested",
+  "greek": true,
+  "seen": 2567,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.19,
+  "nodes": 7,
+  "shift": [
+   -320.0,
+   97.5
+  ]
+ },
+ "acutecomb": {
+  "sort": "h_acute",
+  "note": "the acute over eta",
+  "status": "attested",
+  "greek": true,
+  "seen": 2527,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.89,
+  "nodes": 6,
+  "shift": [
+   -310.1,
+   97.5
+  ]
+ },
+ "acutecomb.w": {
+  "sort": "w_acute",
+  "note": "the acute over omega",
+  "status": "attested",
+  "greek": true,
+  "seen": 1044,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.33,
+  "nodes": 7,
+  "shift": [
+   -380.6,
+   105.5
+  ]
+ },
+ "gravecomb.a": {
+  "sort": "a_grave",
+  "note": "the grave over alpha",
+  "status": "attested",
+  "greek": true,
+  "seen": 2773,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.47,
+  "nodes": 7,
+  "shift": [
+   -361.7,
+   109.4
+  ]
+ },
+ "gravecomb.e": {
+  "sort": "e_grave",
+  "note": "the grave over epsilon",
+  "status": "attested",
+  "greek": true,
+  "seen": 646,
+  "averaged": 323,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.23,
+  "nodes": 6,
+  "shift": [
+   -306.2,
+   101.5
+  ]
+ },
+ "gravecomb.i": {
+  "sort": "i_grave",
+  "note": "the grave over iota",
+  "status": "attested",
+  "greek": true,
+  "seen": 2184,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.03,
+  "nodes": 6,
+  "shift": [
+   -263.5,
+   71.7
+  ]
+ },
+ "gravecomb.o": {
+  "sort": "o_grave",
+  "note": "the grave over omicron",
+  "status": "attested",
+  "greek": true,
+  "seen": 3247,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.29,
+  "nodes": 6,
+  "shift": [
+   -311.1,
+   113.4
+  ]
+ },
+ "gravecomb.u": {
+  "sort": "u_grave",
+  "note": "the grave over upsilon",
+  "status": "attested",
+  "greek": true,
+  "seen": 1331,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.04,
+  "nodes": 5,
+  "shift": [
+   -313.1,
+   75.7
+  ]
+ },
+ "gravecomb": {
+  "sort": "h_grave",
+  "note": "the grave over eta",
+  "status": "attested",
+  "greek": true,
+  "seen": 1463,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.96,
+  "nodes": 7,
+  "shift": [
+   -305.2,
+   91.6
+  ]
+ },
+ "gravecomb.w": {
+  "sort": "w_grave",
+  "note": "the grave over omega",
+  "status": "attested",
+  "greek": true,
+  "seen": 558,
+  "averaged": 279,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.31,
+  "nodes": 9,
+  "shift": [
+   -376.6,
+   111.4
+  ]
+ },
+ "dasiacomb": {
+  "sort": "h_rough",
+  "note": "the rough breathing over eta",
+  "status": "attested",
+  "greek": true,
+  "seen": 1483,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.34,
+  "nodes": 10,
+  "shift": [
+   -345.8,
+   93.6
+  ]
+ },
+ "psilicomb": {
+  "sort": "h_smooth",
+  "note": "the smooth breathing over eta",
+  "status": "attested",
+  "greek": true,
+  "seen": 254,
+  "averaged": 190,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.19,
+  "nodes": 8,
+  "shift": [
+   -337.9,
+   103.5
+  ]
+ },
+ "dasiacomb.w": {
+  "sort": "w_rough",
+  "note": "the rough breathing over omega",
+  "status": "attested",
+  "greek": true,
+  "seen": 321,
+  "averaged": 241,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.29,
+  "nodes": 9,
+  "shift": [
+   -395.4,
+   109.4
+  ]
+ },
+ "psilicomb.o": {
+  "sort": "o_smooth",
+  "note": "the smooth breathing over omicron",
+  "status": "attested",
+  "greek": true,
+  "seen": 2196,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.47,
+  "nodes": 7,
+  "shift": [
+   -322.0,
+   119.4
+  ]
+ },
+ "perispomenicomb": {
+  "sort": "a_circ",
+  "note": "the circumflex over alpha",
+  "status": "attested",
+  "greek": true,
+  "seen": 1023,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.47,
+  "nodes": 9,
+  "shift": [
+   -375.6,
+   87.6
+  ]
+ },
+ "dieresiscomb": {
+  "sort": "dots",
+  "note": "the two dots over iota and upsilon",
+  "status": "attested",
+  "greek": true,
+  "seen": 1352,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.84,
+  "nodes": 8,
+  "shift": [
+   -303.4,
+   108.0
+  ]
+ },
+ "mu": {
+  "sort": "mu",
+  "note": "the mu of the Greek type",
+  "status": "attested",
+  "greek": true,
+  "seen": 1733,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.41,
+  "nodes": 22,
+  "shift": [
+   27.6,
+   0.0
+  ]
+ },
  "j": {
   "status": "supplement",
   "note": "head of the i, tail of the ij sort"
@@ -2127,5 +2505,1497 @@
  ".notdef": {
   "status": "supplement",
   "note": "empty box"
+ },
+ "circumflexcomb": {
+  "status": "supplement",
+  "note": "the acute and the grave of iota, leaning together: a circumflex is a rise and a fall"
+ },
+ "caroncomb": {
+  "status": "supplement",
+  "note": "the grave and the acute of iota, meeting at the foot"
+ },
+ "hungarumlautcomb": {
+  "status": "supplement",
+  "note": "the acute of iota, twice"
+ },
+ "ringcomb": {
+  "status": "supplement",
+  "note": "the rough breathing of omega and the smooth one of omicron, closed to a ring"
+ },
+ "brevecomb": {
+  "status": "supplement",
+  "note": "the second half of the circumflex over alpha"
+ },
+ "macroncomb": {
+  "status": "supplement",
+  "note": "the short hyphen, laid level"
+ },
+ "dotaccentcomb": {
+  "status": "supplement",
+  "note": "the dot of the i"
+ },
+ "commaaccentcomb": {
+  "status": "supplement",
+  "note": "a comma under the letter"
+ },
+ "commaturnedabovecomb": {
+  "status": "supplement",
+  "note": "a comma, turned"
+ },
+ "cedillacomb": {
+  "status": "supplement",
+  "note": "the smooth breathing, hung under the letter"
+ },
+ "ogonekcomb": {
+  "status": "supplement",
+  "note": "the rough breathing, hung under the letter"
+ },
+ "acute": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "grave": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "dieresis": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "macron": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "cedilla": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "circumflex": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "caron": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "breve": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "dotaccent": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "ring": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "ogonek": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "tilde": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "hungarumlaut": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "dotlessj": {
+  "status": "supplement",
+  "note": "the j without its dot"
+ },
+ "oslash": {
+  "status": "supplement",
+  "note": "o and a steep hyphen"
+ },
+ "Oslash": {
+  "status": "supplement",
+  "note": "O and two long hyphens, end to end"
+ },
+ "oslash.sc": {
+  "status": "supplement",
+  "note": "o.sc and two long hyphens, end to end"
+ },
+ "lslash": {
+  "status": "supplement",
+  "note": "l and a hyphen"
+ },
+ "Lslash": {
+  "status": "supplement",
+  "note": "L and a hyphen"
+ },
+ "lslash.sc": {
+  "status": "supplement",
+  "note": "l.sc and a hyphen"
+ },
+ "Dcroat": {
+  "status": "supplement",
+  "note": "D and a hyphen, laid level"
+ },
+ "Eth": {
+  "status": "supplement",
+  "note": "D and a hyphen, laid level"
+ },
+ "dcroat.sc": {
+  "status": "supplement",
+  "note": "d.sc and a hyphen, laid level"
+ },
+ "hbar": {
+  "status": "supplement",
+  "note": "h and a hyphen, laid level"
+ },
+ "Tbar": {
+  "status": "supplement",
+  "note": "T and a hyphen, laid level"
+ },
+ "tbar": {
+  "status": "supplement",
+  "note": "t and a hyphen, laid level"
+ },
+ "Hbar": {
+  "status": "supplement",
+  "note": "H and two hyphens, laid level"
+ },
+ "AE": {
+  "status": "supplement",
+  "note": "A and E on one body"
+ },
+ "OE": {
+  "status": "supplement",
+  "note": "O and E on one body"
+ },
+ "ae.sc": {
+  "status": "supplement",
+  "note": "a.sc and e.sc on one body"
+ },
+ "oe.sc": {
+  "status": "supplement",
+  "note": "o.sc and e.sc on one body"
+ },
+ "germandbls": {
+  "status": "supplement",
+  "note": "long s and a raised 3: long s with a z of the time, as the letter began"
+ },
+ "uni1E9E": {
+  "status": "supplement",
+  "note": "two S, as W is two V"
+ },
+ "germandbls.sc": {
+  "status": "supplement",
+  "note": "two s.sc"
+ },
+ "IJ": {
+  "status": "supplement",
+  "note": "I and J"
+ },
+ "kgreenlandic": {
+  "status": "supplement",
+  "note": "the small capital K"
+ },
+ "napostrophe": {
+  "status": "supplement",
+  "note": "a raised comma and n"
+ },
+ "eng": {
+  "status": "supplement",
+  "note": "n with the tail of the ij sort"
+ },
+ "Eng": {
+  "status": "supplement",
+  "note": "N with the tail of the ij sort"
+ },
+ "thorn": {
+  "status": "supplement",
+  "note": "the p with the ascender of the b"
+ },
+ "Thorn": {
+  "status": "supplement",
+  "note": "the I with the bowl of the P, lowered"
+ },
+ "eth": {
+  "status": "supplement",
+  "note": "o, a steep hyphen turned to the left, a short one across"
+ },
+ "periodcentered": {
+  "status": "supplement",
+  "note": "a raised period"
+ },
+ "ldot": {
+  "status": "supplement",
+  "note": "l and a raised period"
+ },
+ "Ldot": {
+  "status": "supplement",
+  "note": "L and a raised period"
+ },
+ "Agrave": {
+  "status": "supplement",
+  "note": "A and gravecomb.a"
+ },
+ "Aacute": {
+  "status": "supplement",
+  "note": "A and acutecomb.a"
+ },
+ "Acircumflex": {
+  "status": "supplement",
+  "note": "A and circumflexcomb"
+ },
+ "Atilde": {
+  "status": "supplement",
+  "note": "A and tildecomb"
+ },
+ "Adieresis": {
+  "status": "supplement",
+  "note": "A and dieresiscomb"
+ },
+ "Aring": {
+  "status": "supplement",
+  "note": "A and ringcomb"
+ },
+ "Ccedilla": {
+  "status": "supplement",
+  "note": "C and cedillacomb"
+ },
+ "Egrave": {
+  "status": "supplement",
+  "note": "E and gravecomb.e"
+ },
+ "Eacute": {
+  "status": "supplement",
+  "note": "E and acutecomb.e"
+ },
+ "Ecircumflex": {
+  "status": "supplement",
+  "note": "E and circumflexcomb"
+ },
+ "Edieresis": {
+  "status": "supplement",
+  "note": "E and dieresiscomb"
+ },
+ "Igrave": {
+  "status": "supplement",
+  "note": "I and gravecomb.i"
+ },
+ "Iacute": {
+  "status": "supplement",
+  "note": "I and acutecomb.i"
+ },
+ "Icircumflex": {
+  "status": "supplement",
+  "note": "I and circumflexcomb"
+ },
+ "Idieresis": {
+  "status": "supplement",
+  "note": "I and dieresiscomb"
+ },
+ "Ntilde": {
+  "status": "supplement",
+  "note": "N and tildecomb"
+ },
+ "Ograve": {
+  "status": "supplement",
+  "note": "O and gravecomb.o"
+ },
+ "Oacute": {
+  "status": "supplement",
+  "note": "O and acutecomb.o"
+ },
+ "Ocircumflex": {
+  "status": "supplement",
+  "note": "O and circumflexcomb"
+ },
+ "Otilde": {
+  "status": "supplement",
+  "note": "O and tildecomb"
+ },
+ "Odieresis": {
+  "status": "supplement",
+  "note": "O and dieresiscomb"
+ },
+ "Ugrave": {
+  "status": "supplement",
+  "note": "U and gravecomb.u"
+ },
+ "Uacute": {
+  "status": "supplement",
+  "note": "U and acutecomb.u"
+ },
+ "Ucircumflex": {
+  "status": "supplement",
+  "note": "U and circumflexcomb"
+ },
+ "Udieresis": {
+  "status": "supplement",
+  "note": "U and dieresiscomb"
+ },
+ "Yacute": {
+  "status": "supplement",
+  "note": "Y and acutecomb.u"
+ },
+ "agrave": {
+  "status": "supplement",
+  "note": "a and gravecomb.a"
+ },
+ "aacute": {
+  "status": "supplement",
+  "note": "a and acutecomb.a"
+ },
+ "acircumflex": {
+  "status": "supplement",
+  "note": "a and circumflexcomb"
+ },
+ "adieresis": {
+  "status": "supplement",
+  "note": "a and dieresiscomb"
+ },
+ "aring": {
+  "status": "supplement",
+  "note": "a and ringcomb"
+ },
+ "ccedilla": {
+  "status": "supplement",
+  "note": "c and cedillacomb"
+ },
+ "egrave": {
+  "status": "supplement",
+  "note": "e and gravecomb.e"
+ },
+ "eacute": {
+  "status": "supplement",
+  "note": "e and acutecomb.e"
+ },
+ "ecircumflex": {
+  "status": "supplement",
+  "note": "e and circumflexcomb"
+ },
+ "edieresis": {
+  "status": "supplement",
+  "note": "e and dieresiscomb"
+ },
+ "igrave": {
+  "status": "supplement",
+  "note": "dotlessi and gravecomb.i"
+ },
+ "iacute": {
+  "status": "supplement",
+  "note": "dotlessi and acutecomb.i"
+ },
+ "icircumflex": {
+  "status": "supplement",
+  "note": "dotlessi and circumflexcomb"
+ },
+ "idieresis": {
+  "status": "supplement",
+  "note": "dotlessi and dieresiscomb"
+ },
+ "ograve": {
+  "status": "supplement",
+  "note": "o and gravecomb.o"
+ },
+ "oacute": {
+  "status": "supplement",
+  "note": "o and acutecomb.o"
+ },
+ "ocircumflex": {
+  "status": "supplement",
+  "note": "o and circumflexcomb"
+ },
+ "odieresis": {
+  "status": "supplement",
+  "note": "o and dieresiscomb"
+ },
+ "ugrave": {
+  "status": "supplement",
+  "note": "u and gravecomb.u"
+ },
+ "uacute": {
+  "status": "supplement",
+  "note": "u and acutecomb.u"
+ },
+ "ucircumflex": {
+  "status": "supplement",
+  "note": "u and circumflexcomb"
+ },
+ "udieresis": {
+  "status": "supplement",
+  "note": "u and dieresiscomb"
+ },
+ "yacute": {
+  "status": "supplement",
+  "note": "y and acutecomb.u"
+ },
+ "ydieresis": {
+  "status": "supplement",
+  "note": "y and dieresiscomb"
+ },
+ "Amacron": {
+  "status": "supplement",
+  "note": "A and macroncomb"
+ },
+ "amacron": {
+  "status": "supplement",
+  "note": "a and macroncomb"
+ },
+ "Abreve": {
+  "status": "supplement",
+  "note": "A and brevecomb"
+ },
+ "abreve": {
+  "status": "supplement",
+  "note": "a and brevecomb"
+ },
+ "Aogonek": {
+  "status": "supplement",
+  "note": "A and ogonekcomb"
+ },
+ "aogonek": {
+  "status": "supplement",
+  "note": "a and ogonekcomb"
+ },
+ "Cacute": {
+  "status": "supplement",
+  "note": "C and acutecomb"
+ },
+ "cacute": {
+  "status": "supplement",
+  "note": "c and acutecomb"
+ },
+ "Ccircumflex": {
+  "status": "supplement",
+  "note": "C and circumflexcomb"
+ },
+ "ccircumflex": {
+  "status": "supplement",
+  "note": "c and circumflexcomb"
+ },
+ "Cdotaccent": {
+  "status": "supplement",
+  "note": "C and dotaccentcomb"
+ },
+ "cdotaccent": {
+  "status": "supplement",
+  "note": "c and dotaccentcomb"
+ },
+ "Ccaron": {
+  "status": "supplement",
+  "note": "C and caroncomb"
+ },
+ "ccaron": {
+  "status": "supplement",
+  "note": "c and caroncomb"
+ },
+ "Dcaron": {
+  "status": "supplement",
+  "note": "D and caroncomb"
+ },
+ "dcaron": {
+  "status": "supplement",
+  "note": "d and a raised comma"
+ },
+ "Emacron": {
+  "status": "supplement",
+  "note": "E and macroncomb"
+ },
+ "emacron": {
+  "status": "supplement",
+  "note": "e and macroncomb"
+ },
+ "Ebreve": {
+  "status": "supplement",
+  "note": "E and brevecomb"
+ },
+ "ebreve": {
+  "status": "supplement",
+  "note": "e and brevecomb"
+ },
+ "Edotaccent": {
+  "status": "supplement",
+  "note": "E and dotaccentcomb"
+ },
+ "edotaccent": {
+  "status": "supplement",
+  "note": "e and dotaccentcomb"
+ },
+ "Eogonek": {
+  "status": "supplement",
+  "note": "E and ogonekcomb"
+ },
+ "eogonek": {
+  "status": "supplement",
+  "note": "e and ogonekcomb"
+ },
+ "Ecaron": {
+  "status": "supplement",
+  "note": "E and caroncomb"
+ },
+ "ecaron": {
+  "status": "supplement",
+  "note": "e and caroncomb"
+ },
+ "Gcircumflex": {
+  "status": "supplement",
+  "note": "G and circumflexcomb"
+ },
+ "gcircumflex": {
+  "status": "supplement",
+  "note": "g and circumflexcomb"
+ },
+ "Gbreve": {
+  "status": "supplement",
+  "note": "G and brevecomb"
+ },
+ "gbreve": {
+  "status": "supplement",
+  "note": "g and brevecomb"
+ },
+ "Gdotaccent": {
+  "status": "supplement",
+  "note": "G and dotaccentcomb"
+ },
+ "gdotaccent": {
+  "status": "supplement",
+  "note": "g and dotaccentcomb"
+ },
+ "Gcommaaccent": {
+  "status": "supplement",
+  "note": "G and a comma"
+ },
+ "gcommaaccent": {
+  "status": "supplement",
+  "note": "g and a comma"
+ },
+ "Hcircumflex": {
+  "status": "supplement",
+  "note": "H and circumflexcomb"
+ },
+ "hcircumflex": {
+  "status": "supplement",
+  "note": "h and circumflexcomb"
+ },
+ "Itilde": {
+  "status": "supplement",
+  "note": "I and tildecomb"
+ },
+ "Imacron": {
+  "status": "supplement",
+  "note": "I and macroncomb"
+ },
+ "imacron": {
+  "status": "supplement",
+  "note": "dotlessi and macroncomb"
+ },
+ "Ibreve": {
+  "status": "supplement",
+  "note": "I and brevecomb"
+ },
+ "ibreve": {
+  "status": "supplement",
+  "note": "dotlessi and brevecomb"
+ },
+ "Iogonek": {
+  "status": "supplement",
+  "note": "I and ogonekcomb"
+ },
+ "iogonek": {
+  "status": "supplement",
+  "note": "i and ogonekcomb"
+ },
+ "Idotaccent": {
+  "status": "supplement",
+  "note": "I and dotaccentcomb"
+ },
+ "Jcircumflex": {
+  "status": "supplement",
+  "note": "J and circumflexcomb"
+ },
+ "jcircumflex": {
+  "status": "supplement",
+  "note": "dotlessj and circumflexcomb"
+ },
+ "Kcommaaccent": {
+  "status": "supplement",
+  "note": "K and a comma"
+ },
+ "kcommaaccent": {
+  "status": "supplement",
+  "note": "k and a comma"
+ },
+ "Lacute": {
+  "status": "supplement",
+  "note": "L and acutecomb"
+ },
+ "lacute": {
+  "status": "supplement",
+  "note": "l and acutecomb"
+ },
+ "Lcommaaccent": {
+  "status": "supplement",
+  "note": "L and a comma"
+ },
+ "lcommaaccent": {
+  "status": "supplement",
+  "note": "l and a comma"
+ },
+ "Lcaron": {
+  "status": "supplement",
+  "note": "L and a raised comma"
+ },
+ "lcaron": {
+  "status": "supplement",
+  "note": "l and a raised comma"
+ },
+ "Nacute": {
+  "status": "supplement",
+  "note": "N and acutecomb"
+ },
+ "nacute": {
+  "status": "supplement",
+  "note": "n and acutecomb"
+ },
+ "Ncommaaccent": {
+  "status": "supplement",
+  "note": "N and a comma"
+ },
+ "ncommaaccent": {
+  "status": "supplement",
+  "note": "n and a comma"
+ },
+ "Ncaron": {
+  "status": "supplement",
+  "note": "N and caroncomb"
+ },
+ "ncaron": {
+  "status": "supplement",
+  "note": "n and caroncomb"
+ },
+ "Omacron": {
+  "status": "supplement",
+  "note": "O and macroncomb"
+ },
+ "omacron": {
+  "status": "supplement",
+  "note": "o and macroncomb"
+ },
+ "Obreve": {
+  "status": "supplement",
+  "note": "O and brevecomb"
+ },
+ "obreve": {
+  "status": "supplement",
+  "note": "o and brevecomb"
+ },
+ "Ohungarumlaut": {
+  "status": "supplement",
+  "note": "O and hungarumlautcomb"
+ },
+ "ohungarumlaut": {
+  "status": "supplement",
+  "note": "o and hungarumlautcomb"
+ },
+ "Racute": {
+  "status": "supplement",
+  "note": "R and acutecomb"
+ },
+ "racute": {
+  "status": "supplement",
+  "note": "r and acutecomb"
+ },
+ "Rcommaaccent": {
+  "status": "supplement",
+  "note": "R and a comma"
+ },
+ "rcommaaccent": {
+  "status": "supplement",
+  "note": "r and a comma"
+ },
+ "Rcaron": {
+  "status": "supplement",
+  "note": "R and caroncomb"
+ },
+ "rcaron": {
+  "status": "supplement",
+  "note": "r and caroncomb"
+ },
+ "Sacute": {
+  "status": "supplement",
+  "note": "S and acutecomb"
+ },
+ "sacute": {
+  "status": "supplement",
+  "note": "s and acutecomb"
+ },
+ "Scircumflex": {
+  "status": "supplement",
+  "note": "S and circumflexcomb"
+ },
+ "scircumflex": {
+  "status": "supplement",
+  "note": "s and circumflexcomb"
+ },
+ "Scedilla": {
+  "status": "supplement",
+  "note": "S and cedillacomb"
+ },
+ "scedilla": {
+  "status": "supplement",
+  "note": "s and cedillacomb"
+ },
+ "Scaron": {
+  "status": "supplement",
+  "note": "S and caroncomb"
+ },
+ "scaron": {
+  "status": "supplement",
+  "note": "s and caroncomb"
+ },
+ "Tcedilla": {
+  "status": "supplement",
+  "note": "T and cedillacomb"
+ },
+ "tcedilla": {
+  "status": "supplement",
+  "note": "t and cedillacomb"
+ },
+ "Tcaron": {
+  "status": "supplement",
+  "note": "T and caroncomb"
+ },
+ "tcaron": {
+  "status": "supplement",
+  "note": "t and a raised comma"
+ },
+ "Utilde": {
+  "status": "supplement",
+  "note": "U and tildecomb"
+ },
+ "Umacron": {
+  "status": "supplement",
+  "note": "U and macroncomb"
+ },
+ "umacron": {
+  "status": "supplement",
+  "note": "u and macroncomb"
+ },
+ "Ubreve": {
+  "status": "supplement",
+  "note": "U and brevecomb"
+ },
+ "ubreve": {
+  "status": "supplement",
+  "note": "u and brevecomb"
+ },
+ "Uring": {
+  "status": "supplement",
+  "note": "U and ringcomb"
+ },
+ "uring": {
+  "status": "supplement",
+  "note": "u and ringcomb"
+ },
+ "Uhungarumlaut": {
+  "status": "supplement",
+  "note": "U and hungarumlautcomb"
+ },
+ "uhungarumlaut": {
+  "status": "supplement",
+  "note": "u and hungarumlautcomb"
+ },
+ "Uogonek": {
+  "status": "supplement",
+  "note": "U and ogonekcomb"
+ },
+ "uogonek": {
+  "status": "supplement",
+  "note": "u and ogonekcomb"
+ },
+ "Wcircumflex": {
+  "status": "supplement",
+  "note": "W and circumflexcomb"
+ },
+ "wcircumflex": {
+  "status": "supplement",
+  "note": "w and circumflexcomb"
+ },
+ "Ycircumflex": {
+  "status": "supplement",
+  "note": "Y and circumflexcomb"
+ },
+ "ycircumflex": {
+  "status": "supplement",
+  "note": "y and circumflexcomb"
+ },
+ "Ydieresis": {
+  "status": "supplement",
+  "note": "Y and dieresiscomb"
+ },
+ "Zacute": {
+  "status": "supplement",
+  "note": "Z and acutecomb"
+ },
+ "zacute": {
+  "status": "supplement",
+  "note": "z and acutecomb"
+ },
+ "Zdotaccent": {
+  "status": "supplement",
+  "note": "Z and dotaccentcomb"
+ },
+ "zdotaccent": {
+  "status": "supplement",
+  "note": "z and dotaccentcomb"
+ },
+ "Zcaron": {
+  "status": "supplement",
+  "note": "Z and caroncomb"
+ },
+ "zcaron": {
+  "status": "supplement",
+  "note": "z and caroncomb"
+ },
+ "Scommaaccent": {
+  "status": "supplement",
+  "note": "S and commaaccentcomb"
+ },
+ "scommaaccent": {
+  "status": "supplement",
+  "note": "s and commaaccentcomb"
+ },
+ "Tcommaaccent": {
+  "status": "supplement",
+  "note": "T and commaaccentcomb"
+ },
+ "tcommaaccent": {
+  "status": "supplement",
+  "note": "t and commaaccentcomb"
+ },
+ "Wgrave": {
+  "status": "supplement",
+  "note": "W and gravecomb.w"
+ },
+ "wgrave": {
+  "status": "supplement",
+  "note": "w and gravecomb.w"
+ },
+ "Wacute": {
+  "status": "supplement",
+  "note": "W and acutecomb.w"
+ },
+ "wacute": {
+  "status": "supplement",
+  "note": "w and acutecomb.w"
+ },
+ "Wdieresis": {
+  "status": "supplement",
+  "note": "W and dieresiscomb"
+ },
+ "wdieresis": {
+  "status": "supplement",
+  "note": "w and dieresiscomb"
+ },
+ "Etilde": {
+  "status": "supplement",
+  "note": "E and tildecomb"
+ },
+ "Ygrave": {
+  "status": "supplement",
+  "note": "Y and gravecomb.u"
+ },
+ "ygrave": {
+  "status": "supplement",
+  "note": "y and gravecomb.u"
+ },
+ "agrave.sc": {
+  "status": "supplement",
+  "note": "a.sc and gravecomb.a"
+ },
+ "aacute.sc": {
+  "status": "supplement",
+  "note": "a.sc and acutecomb.a"
+ },
+ "acircumflex.sc": {
+  "status": "supplement",
+  "note": "a.sc and circumflexcomb"
+ },
+ "atilde.sc": {
+  "status": "supplement",
+  "note": "a.sc and tildecomb"
+ },
+ "adieresis.sc": {
+  "status": "supplement",
+  "note": "a.sc and dieresiscomb"
+ },
+ "aring.sc": {
+  "status": "supplement",
+  "note": "a.sc and ringcomb"
+ },
+ "ccedilla.sc": {
+  "status": "supplement",
+  "note": "c.sc and cedillacomb"
+ },
+ "egrave.sc": {
+  "status": "supplement",
+  "note": "e.sc and gravecomb.e"
+ },
+ "eacute.sc": {
+  "status": "supplement",
+  "note": "e.sc and acutecomb.e"
+ },
+ "ecircumflex.sc": {
+  "status": "supplement",
+  "note": "e.sc and circumflexcomb"
+ },
+ "edieresis.sc": {
+  "status": "supplement",
+  "note": "e.sc and dieresiscomb"
+ },
+ "igrave.sc": {
+  "status": "supplement",
+  "note": "i.sc and gravecomb.i"
+ },
+ "iacute.sc": {
+  "status": "supplement",
+  "note": "i.sc and acutecomb.i"
+ },
+ "icircumflex.sc": {
+  "status": "supplement",
+  "note": "i.sc and circumflexcomb"
+ },
+ "idieresis.sc": {
+  "status": "supplement",
+  "note": "i.sc and dieresiscomb"
+ },
+ "ntilde.sc": {
+  "status": "supplement",
+  "note": "n.sc and tildecomb"
+ },
+ "ograve.sc": {
+  "status": "supplement",
+  "note": "o.sc and gravecomb.o"
+ },
+ "oacute.sc": {
+  "status": "supplement",
+  "note": "o.sc and acutecomb.o"
+ },
+ "ocircumflex.sc": {
+  "status": "supplement",
+  "note": "o.sc and circumflexcomb"
+ },
+ "otilde.sc": {
+  "status": "supplement",
+  "note": "o.sc and tildecomb"
+ },
+ "odieresis.sc": {
+  "status": "supplement",
+  "note": "o.sc and dieresiscomb"
+ },
+ "ugrave.sc": {
+  "status": "supplement",
+  "note": "u.sc and gravecomb.u"
+ },
+ "uacute.sc": {
+  "status": "supplement",
+  "note": "u.sc and acutecomb.u"
+ },
+ "ucircumflex.sc": {
+  "status": "supplement",
+  "note": "u.sc and circumflexcomb"
+ },
+ "udieresis.sc": {
+  "status": "supplement",
+  "note": "u.sc and dieresiscomb"
+ },
+ "yacute.sc": {
+  "status": "supplement",
+  "note": "y.sc and acutecomb.u"
+ },
+ "ydieresis.sc": {
+  "status": "supplement",
+  "note": "y.sc and dieresiscomb"
+ },
+ "amacron.sc": {
+  "status": "supplement",
+  "note": "a.sc and macroncomb"
+ },
+ "abreve.sc": {
+  "status": "supplement",
+  "note": "a.sc and brevecomb"
+ },
+ "aogonek.sc": {
+  "status": "supplement",
+  "note": "a.sc and ogonekcomb"
+ },
+ "cacute.sc": {
+  "status": "supplement",
+  "note": "c.sc and acutecomb"
+ },
+ "ccircumflex.sc": {
+  "status": "supplement",
+  "note": "c.sc and circumflexcomb"
+ },
+ "cdotaccent.sc": {
+  "status": "supplement",
+  "note": "c.sc and dotaccentcomb"
+ },
+ "ccaron.sc": {
+  "status": "supplement",
+  "note": "c.sc and caroncomb"
+ },
+ "dcaron.sc": {
+  "status": "supplement",
+  "note": "d.sc and caroncomb"
+ },
+ "emacron.sc": {
+  "status": "supplement",
+  "note": "e.sc and macroncomb"
+ },
+ "ebreve.sc": {
+  "status": "supplement",
+  "note": "e.sc and brevecomb"
+ },
+ "edotaccent.sc": {
+  "status": "supplement",
+  "note": "e.sc and dotaccentcomb"
+ },
+ "eogonek.sc": {
+  "status": "supplement",
+  "note": "e.sc and ogonekcomb"
+ },
+ "ecaron.sc": {
+  "status": "supplement",
+  "note": "e.sc and caroncomb"
+ },
+ "gcircumflex.sc": {
+  "status": "supplement",
+  "note": "g.sc and circumflexcomb"
+ },
+ "gbreve.sc": {
+  "status": "supplement",
+  "note": "g.sc and brevecomb"
+ },
+ "gdotaccent.sc": {
+  "status": "supplement",
+  "note": "g.sc and dotaccentcomb"
+ },
+ "gcommaaccent.sc": {
+  "status": "supplement",
+  "note": "g.sc and a comma"
+ },
+ "hcircumflex.sc": {
+  "status": "supplement",
+  "note": "h.sc and circumflexcomb"
+ },
+ "itilde.sc": {
+  "status": "supplement",
+  "note": "i.sc and tildecomb"
+ },
+ "imacron.sc": {
+  "status": "supplement",
+  "note": "i.sc and macroncomb"
+ },
+ "ibreve.sc": {
+  "status": "supplement",
+  "note": "i.sc and brevecomb"
+ },
+ "iogonek.sc": {
+  "status": "supplement",
+  "note": "i.sc and ogonekcomb"
+ },
+ "jcircumflex.sc": {
+  "status": "supplement",
+  "note": "j.sc and circumflexcomb"
+ },
+ "kcommaaccent.sc": {
+  "status": "supplement",
+  "note": "k.sc and a comma"
+ },
+ "lacute.sc": {
+  "status": "supplement",
+  "note": "l.sc and acutecomb"
+ },
+ "lcommaaccent.sc": {
+  "status": "supplement",
+  "note": "l.sc and a comma"
+ },
+ "lcaron.sc": {
+  "status": "supplement",
+  "note": "l.sc and caroncomb"
+ },
+ "nacute.sc": {
+  "status": "supplement",
+  "note": "n.sc and acutecomb"
+ },
+ "ncommaaccent.sc": {
+  "status": "supplement",
+  "note": "n.sc and a comma"
+ },
+ "ncaron.sc": {
+  "status": "supplement",
+  "note": "n.sc and caroncomb"
+ },
+ "omacron.sc": {
+  "status": "supplement",
+  "note": "o.sc and macroncomb"
+ },
+ "obreve.sc": {
+  "status": "supplement",
+  "note": "o.sc and brevecomb"
+ },
+ "ohungarumlaut.sc": {
+  "status": "supplement",
+  "note": "o.sc and hungarumlautcomb"
+ },
+ "racute.sc": {
+  "status": "supplement",
+  "note": "r.sc and acutecomb"
+ },
+ "rcommaaccent.sc": {
+  "status": "supplement",
+  "note": "r.sc and a comma"
+ },
+ "rcaron.sc": {
+  "status": "supplement",
+  "note": "r.sc and caroncomb"
+ },
+ "sacute.sc": {
+  "status": "supplement",
+  "note": "s.sc and acutecomb"
+ },
+ "scircumflex.sc": {
+  "status": "supplement",
+  "note": "s.sc and circumflexcomb"
+ },
+ "scedilla.sc": {
+  "status": "supplement",
+  "note": "s.sc and cedillacomb"
+ },
+ "scaron.sc": {
+  "status": "supplement",
+  "note": "s.sc and caroncomb"
+ },
+ "tcedilla.sc": {
+  "status": "supplement",
+  "note": "t.sc and cedillacomb"
+ },
+ "tcaron.sc": {
+  "status": "supplement",
+  "note": "t.sc and caroncomb"
+ },
+ "utilde.sc": {
+  "status": "supplement",
+  "note": "u.sc and tildecomb"
+ },
+ "umacron.sc": {
+  "status": "supplement",
+  "note": "u.sc and macroncomb"
+ },
+ "ubreve.sc": {
+  "status": "supplement",
+  "note": "u.sc and brevecomb"
+ },
+ "uring.sc": {
+  "status": "supplement",
+  "note": "u.sc and ringcomb"
+ },
+ "uhungarumlaut.sc": {
+  "status": "supplement",
+  "note": "u.sc and hungarumlautcomb"
+ },
+ "uogonek.sc": {
+  "status": "supplement",
+  "note": "u.sc and ogonekcomb"
+ },
+ "wcircumflex.sc": {
+  "status": "supplement",
+  "note": "w.sc and circumflexcomb"
+ },
+ "ycircumflex.sc": {
+  "status": "supplement",
+  "note": "y.sc and circumflexcomb"
+ },
+ "zacute.sc": {
+  "status": "supplement",
+  "note": "z.sc and acutecomb"
+ },
+ "zdotaccent.sc": {
+  "status": "supplement",
+  "note": "z.sc and dotaccentcomb"
+ },
+ "zcaron.sc": {
+  "status": "supplement",
+  "note": "z.sc and caroncomb"
+ },
+ "scommaaccent.sc": {
+  "status": "supplement",
+  "note": "s.sc and commaaccentcomb"
+ },
+ "tcommaaccent.sc": {
+  "status": "supplement",
+  "note": "t.sc and commaaccentcomb"
+ },
+ "wgrave.sc": {
+  "status": "supplement",
+  "note": "w.sc and gravecomb.w"
+ },
+ "wacute.sc": {
+  "status": "supplement",
+  "note": "w.sc and acutecomb.w"
+ },
+ "wdieresis.sc": {
+  "status": "supplement",
+  "note": "w.sc and dieresiscomb"
+ },
+ "etilde.sc": {
+  "status": "supplement",
+  "note": "e.sc and tildecomb"
+ },
+ "ygrave.sc": {
+  "status": "supplement",
+  "note": "y.sc and gravecomb.u"
+ },
+ "minus": {
+  "status": "supplement",
+  "note": "the long hyphen, laid level"
+ },
+ "plus": {
+  "status": "supplement",
+  "note": "two long hyphens, level and upright"
+ },
+ "equal": {
+  "status": "supplement",
+  "note": "two long hyphens, laid level"
+ },
+ "notequal": {
+  "status": "supplement",
+  "note": "the equal sign and a steep hyphen"
+ },
+ "plusminus": {
+  "status": "supplement",
+  "note": "plus and minus"
+ },
+ "multiply": {
+  "status": "supplement",
+  "note": "two hyphens crossed"
+ },
+ "divide": {
+  "status": "supplement",
+  "note": "the long hyphen between two dots of the i"
+ },
+ "less": {
+  "status": "supplement",
+  "note": "two hyphens meeting"
+ },
+ "greater": {
+  "status": "supplement",
+  "note": "the less sign, turned"
+ },
+ "lessequal": {
+  "status": "supplement",
+  "note": "less and a level hyphen"
+ },
+ "greaterequal": {
+  "status": "supplement",
+  "note": "greater and a level hyphen"
+ },
+ "asciitilde": {
+  "status": "supplement",
+  "note": "the stroke of the m-tilde sort"
+ },
+ "approxequal": {
+  "status": "supplement",
+  "note": "two tildes"
+ },
+ "logicalnot": {
+  "status": "supplement",
+  "note": "a long hyphen laid level, a short one upright"
+ },
+ "asciicircum": {
+  "status": "supplement",
+  "note": "two steep hyphens leaning together"
+ },
+ "underscore": {
+  "status": "supplement",
+  "note": "the long hyphen, laid level"
+ },
+ "bar": {
+  "status": "supplement",
+  "note": "two steep hyphens, upright"
+ },
+ "brokenbar": {
+  "status": "supplement",
+  "note": "two short steep hyphens, upright"
+ },
+ "backslash": {
+  "status": "supplement",
+  "note": "the steep hyphen, leaning back"
+ },
+ "bracketleft": {
+  "status": "supplement",
+  "note": "hyphens, upright and level"
+ },
+ "bracketright": {
+  "status": "supplement",
+  "note": "the left bracket, turned"
+ },
+ "braceleft": {
+  "status": "supplement",
+  "note": "halves of the parentheses, scaled to .5 with their weight restored"
+ },
+ "braceright": {
+  "status": "supplement",
+  "note": "the left brace, turned"
+ },
+ "percent": {
+  "status": "supplement",
+  "note": "two zeros and a steep hyphen"
+ },
+ "perthousand": {
+  "status": "supplement",
+  "note": "three zeros and a steep hyphen"
+ },
+ "numbersign": {
+  "status": "supplement",
+  "note": "two steep hyphens crossed by two long ones"
+ },
+ "onesuperior": {
+  "status": "supplement",
+  "note": "the one of the page numbers, raised"
+ },
+ "twosuperior": {
+  "status": "supplement",
+  "note": "the two of the page numbers, raised"
+ },
+ "threesuperior": {
+  "status": "supplement",
+  "note": "the three of the page numbers, raised"
+ },
+ "fraction": {
+  "status": "supplement",
+  "note": "the steep hyphen"
+ },
+ "onehalf": {
+  "status": "supplement",
+  "note": "onesuperior, a steep hyphen and two"
+ },
+ "onequarter": {
+  "status": "supplement",
+  "note": "onesuperior, a steep hyphen and four"
+ },
+ "threequarters": {
+  "status": "supplement",
+  "note": "threesuperior, a steep hyphen and four"
+ },
+ "dollar": {
+  "status": "supplement",
+  "note": "s.sc and a steep hyphen, twice"
+ },
+ "cent": {
+  "status": "supplement",
+  "note": "c and two short hyphens, set steep"
+ },
+ "Euro": {
+  "status": "supplement",
+  "note": "c.sc and two hyphens, laid level"
+ },
+ "sterling": {
+  "status": "supplement",
+  "note": "the f, shortened, on the foot of l.sc"
+ },
+ "yen": {
+  "status": "supplement",
+  "note": "y.sc and two hyphens, laid level"
+ },
+ "currency": {
+  "status": "supplement",
+  "note": "o and four accents"
+ },
+ "florin": {
+  "status": "supplement",
+  "note": "f with the tail of the ij sort"
+ },
+ "exclamdown": {
+  "status": "supplement",
+  "note": "the exclamation mark, turned"
+ },
+ "questiondown": {
+  "status": "supplement",
+  "note": "the question mark, turned"
+ },
+ "ellipsis": {
+  "status": "supplement",
+  "note": "three periods"
+ },
+ "quotesinglbase": {
+  "status": "supplement",
+  "note": "the comma"
+ },
+ "quotedblbase": {
+  "status": "supplement",
+  "note": "two commas"
+ },
+ "guilsinglleft": {
+  "status": "supplement",
+  "note": "acute and grave of iota, meeting at the side"
+ },
+ "guilsinglright": {
+  "status": "supplement",
+  "note": "the same, turned"
+ },
+ "guillemotleft": {
+  "status": "supplement",
+  "note": "two single ones"
+ },
+ "guillemotright": {
+  "status": "supplement",
+  "note": "two single ones"
+ },
+ "dagger": {
+  "status": "supplement",
+  "note": "two steep hyphens, upright, and a level one"
+ },
+ "daggerdbl": {
+  "status": "supplement",
+  "note": "a dagger with two arms"
+ },
+ "section": {
+  "status": "supplement",
+  "note": "two s, one above the other: signum sectionis"
+ },
+ "asterisk": {
+  "status": "supplement",
+  "note": "the acute of iota, six times"
+ },
+ "bullet": {
+  "status": "supplement",
+  "note": "the zero, its inside filled"
+ },
+ "degree": {
+  "status": "supplement",
+  "note": "the ring"
+ },
+ "at": {
+  "status": "supplement",
+  "note": "an O, opened, around an a"
+ },
+ "copyright": {
+  "status": "supplement",
+  "note": "c inside an O"
+ },
+ "registered": {
+  "status": "supplement",
+  "note": "the small capital R, scaled, inside an O"
+ },
+ "ordfeminine": {
+  "status": "supplement",
+  "note": "the a, scaled to .68 with its weight restored, raised"
+ },
+ "ordmasculine": {
+  "status": "supplement",
+  "note": "the o, scaled to .68 with its weight restored, raised"
+ },
+ "trademark": {
+  "status": "supplement",
+  "note": "T and M of the heading fount, scaled, raised"
  }
 }

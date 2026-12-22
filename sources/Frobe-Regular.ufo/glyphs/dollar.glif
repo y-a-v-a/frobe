@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dollar" format="2">
+  <advance width="412"/>
+  <unicode hex="0024"/>
+  <outline>
+    <component base="s.sc" xOffset="15"/>
+    <component base="slash" xScale="0.981" xyScale="0.192" yxScale="-0.192" yScale="0.981" xOffset="146" yOffset="-176"/>
+    <component base="slash" xScale="0.981" xyScale="0.192" yxScale="-0.192" yScale="0.981" xOffset="171" yOffset="204"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dagger" format="2">
+  <advance width="400"/>
+  <unicode hex="2020"/>
+  <outline>
+    <component base="slash" xScale="0.956" xyScale="0.294" yxScale="-0.294" yScale="0.956" xOffset="158" yOffset="-212"/>
+    <component base="slash" xScale="0.956" xyScale="0.294" yxScale="-0.294" yScale="0.956" xOffset="158" yOffset="158"/>
+    <component base="hyphen.mid" xScale="0.844" xyScale="-0.536" yxScale="0.536" yScale="0.844" xOffset="-65" yOffset="375"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

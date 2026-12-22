@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="asciicircum" format="2">
+  <advance width="460"/>
+  <unicode hex="005E"/>
+  <outline>
+    <component base="slash.short" xScale="0.999" xyScale="-0.044" yxScale="0.044" yScale="0.999" xOffset="5" yOffset="335"/>
+    <component base="slash.short" xScale="0.477" xyScale="0.879" yxScale="-0.879" yScale="0.477" xOffset="433" yOffset="321"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

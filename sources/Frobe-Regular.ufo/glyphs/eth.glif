@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="eth" format="2">
+  <advance width="461"/>
+  <unicode hex="00F0"/>
+  <outline>
+    <component base="o"/>
+    <component base="slash" xScale="0.655" xyScale="0.756" yxScale="-0.756" yScale="0.655" xOffset="321" yOffset="243"/>
+    <component base="hyphen" xScale="0.974" xyScale="-0.226" yxScale="0.226" yScale="0.974" xOffset="47" yOffset="368"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

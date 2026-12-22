@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ordmasculine" format="2">
+  <advance width="328"/>
+  <unicode hex="00BA"/>
+  <outline>
+    <contour>
+      <point x="161" y="413" type="curve" smooth="yes"/>
+      <point x="240" y="413"/>
+      <point x="304" y="484"/>
+      <point x="304" y="562" type="curve" smooth="yes"/>
+      <point x="304" y="645"/>
+      <point x="243" y="710"/>
+      <point x="159" y="710" type="curve" smooth="yes"/>
+      <point x="77" y="710"/>
+      <point x="11" y="638"/>
+      <point x="11" y="558" type="curve" smooth="yes"/>
+      <point x="11" y="470"/>
+      <point x="75" y="413"/>
+    </contour>
+    <contour>
+      <point x="164" y="475" type="curve" smooth="yes"/>
+      <point x="119" y="475"/>
+      <point x="96" y="523"/>
+      <point x="96" y="562" type="curve" smooth="yes"/>
+      <point x="96" y="595"/>
+      <point x="113" y="646"/>
+      <point x="154" y="646" type="curve" smooth="yes"/>
+      <point x="193" y="646"/>
+      <point x="216" y="600"/>
+      <point x="216" y="565" type="curve" smooth="yes"/>
+      <point x="216" y="534"/>
+      <point x="204" y="475"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

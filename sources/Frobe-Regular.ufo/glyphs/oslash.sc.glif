@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="oslash.sc" format="2">
+  <advance width="594"/>
+  <outline>
+    <component base="o.sc"/>
+    <component base="hyphen.long" xScale="0.89" xyScale="0.456" yxScale="-0.456" yScale="0.89" xOffset="129" yOffset="-156"/>
+    <component base="hyphen.long" xScale="0.89" xyScale="0.456" yxScale="-0.456" yScale="0.89" xOffset="246" yOffset="31"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>
