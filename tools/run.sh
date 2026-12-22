@@ -33,6 +33,7 @@ python3 tools/register.py 4 greek
 python3 tools/average.py greek
 python3 tools/greek.py compare
 python3 tools/greek.py control
+python3 tools/greek_cases.py
 python3 tools/impression.py
 python3 tools/rome.py label
 python3 tools/rome.py average

@@ -73,9 +73,9 @@ def label():
             for t, u, v in zip(o, a, b): t[2].update(sort=f"{T['letter_names'][u.argmax()]}_{T['mark_names'][v.argmax()]}", ql=float(u.max()), qa=float(v.max()), alone=n[t[2]['ids'][0]] == 1); I.append(t[2])
     ok = [i for i in I if i['alone'] and i['ql'] > .9 and i['qa'] > .85 and '?' not in i['sort']]; by = defaultdict(list); rng = np.random.default_rng(2); found = {}
     for i in ok: by[i['sort']].append(i)
-    np.savez('work/greek_off.npz', **{s: np.array([i['off'] for i in v]) * 1000 / PITCH for s, v in by.items()})      # for the picture on the making-of page
     for s, v in sorted(by.items()):
         if len(v) > 300: found[s] = versions(s, v)
+    np.savez('work/greek_off.npz', **{s: np.array([[i['off'][0] * 1000 / PITCH, i['off'][1] * 1000 / PITCH, i['page'], (0 if not i['sort'] else 1 if i['sort'] == s else int(i['sort'][len(s) + 1:]))] for i in v]) for s, v in by.items()})      # place of the accent, page, version (0: in no clump)
     json.dump(found, open('research/greek_versions.json', 'w'), indent=0); ok = [i for i in ok if i['sort']]; by = defaultdict(list); [by[i['sort']].append(i) for i in ok]; json.dump({s: len(v) for s, v in sorted(by.items())}, open('research/greek.json', 'w'), indent=0)
     few = [v[j] for v in by.values() if len(v) > 40 for j in sorted(rng.permutation(len(v))[:MOST])]; pickle.dump(few, open('work/inst_greek.pkl', 'wb')); print(len(few), 'to average;', len(I), 'pairs,', len(ok), 'kept', sorted(Counter(i['sort'] for i in ok).items(), key=lambda t: -t[1]))
 
@@ -167,7 +167,7 @@ def dots(a):
 def control():
     by = defaultdict(list); [by[i['page']].append(i) for i in pickle.load(open('work/inst.pkl', 'rb')) if i['sort'] == 'i' and i['page'] % 12 == 0]
     with ProcessPoolExecutor(4) as ex: A = np.array([t for r in ex.map(dots, sorted(by.items())) for t in r])
-    A = A[np.hypot(*(A - np.median(A, 0)).T) < 120]; f = mixture(A[np.random.default_rng(0).choice(len(A), 2500, replace=False)], 1); r = dict(n=len(A), at=f[1][0].round(1).tolist(), spread=round(float(f[2]), 1)); json.dump(r, open('research/greek_control.json', 'w')); print(r)
+    A = A[np.hypot(*(A - np.median(A, 0)).T) < 120]; np.save('work/control_off.npy', A); f = mixture(A[np.random.default_rng(0).choice(len(A), 2500, replace=False)], 1); r = dict(n=len(A), at=f[1][0].round(1).tolist(), spread=round(float(f[2]), 1)); json.dump(r, open('research/greek_control.json', 'w')); print(r)
 
 
 if __name__ == '__main__':

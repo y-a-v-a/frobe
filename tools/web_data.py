@@ -117,15 +117,35 @@ def making(P=501, LINE=33, N=7):
     dump('making', dict(word=word, fit=fit, s=h.tolist(), s0=-30, sw=3, wide=[len(w), len(n) + len(w)], mix=mix, first=7, step=10, paul=[357, 516], found=C['scans']))
 
 
-def greek(S='a_smooth'):
-    """Three versions of alpha with the smooth breathing: where each breathing stands, seen from the middle of its alpha, and the averages of the three."""
+GREEK = {'a': 'ά ὰ ᾶ ἀ ἁ alpha', 'e': 'έ ὲ - ἐ ἑ epsilon', 'h': 'ή ὴ ῆ - ἡ eta', 'i': 'ί ὶ ῖ ἰ ἱ iota', 'o': 'ό ὸ - ὀ ὁ omicron', 'u': 'ύ ὺ ῦ - ὑ upsilon', 'w': 'ώ ὼ ῶ - ὡ omega'}
+
+
+def greek(most=450):
+    """The dot clouds: where each accent stands, seen from the middle of its letter; the averages of all versions; the mix of versions through the book.
+    Dots are packed as three bytes each: x and y from the middle of the field, and the punch (0: in no clump)."""
+    import base64
     from accents import parts
-    V = json.load(open('research/greek_versions.json')); O = np.load('work/greek_off.npz')[S]; O = O[(np.abs(O - np.median(O, 0)) < 130).all(1)]; O = O[np.sort(np.random.default_rng(5).choice(len(O), 1200, replace=False))]; u = U / AOS; out = []
-    for j in range(len(V[S]['n'])):
-        a = np.load(f"work/avg/{S}{f'_{j + 1}' if j else ''}.npz")['med']; m = parts(a)[1][0]; ys, xs = np.nonzero(m * (a > .5)); cx, cy = xs.mean(), ys.mean(); ys, xs = np.nonzero(a > .06); x0, x1, y0, y1 = xs.min() - 6, xs.max() + 7, ys.min() - 6, ys.max() + 7
-        r = np.zeros((y1 - y0, x1 - x0, 4), np.uint8); r[..., 3] = np.clip(a[y0:y1, x0:x1], 0, 1) * 255; r[..., 2] = 255; r[..., 1] = 40; r[..., 0] = 24; cv2.imwrite(f'{WEB}/img/alpha-{j + 1}.webp', r, [cv2.IMWRITE_WEBP_QUALITY, 86])
-        out.append(dict(n=V[S]['n'][j], at=V[S]['at'][j], img=[round(float(t), 1) for t in ((x0 - cx) * u, (y0 - cy) * u, (x1 - x0) * u, (y1 - y0) * u)]))
-    k = [v['punches'] for v in V.values()]; dump('greek', dict(of=len(k), twice=sum(n > 1 for n in k), punches=sum(k), spread=V[S]['spread'], dots=np.round(O).astype(int).tolist(), alpha=out))
+    V = json.load(open('research/greek_versions.json')); Z = np.load('work/greek_off.npz'); G = json.load(open('research/greek_cases.json')); u = U / AOS; rng = np.random.default_rng(5); shutil.rmtree(f'{WEB}/img/greek', ignore_errors=True); os.makedirs(f'{WEB}/img/greek'); cells = []
+    def average(name, file):
+        a = np.load(f'work/avg/{file}.npz')['med']; ys, xs = np.nonzero(parts(a)[1][0] * (a > .5)); cx, cy = xs.mean(), ys.mean(); ys, xs = np.nonzero(a > .06); x0, x1, y0, y1 = xs.min() - 6, xs.max() + 7, max(ys.min() - 6, 0), ys.max() + 7; x0 = max(x0, 0)
+        r = np.zeros((*a[y0:y1, x0:x1].shape, 4), np.uint8); r[..., 3] = np.clip(a[y0:y1, x0:x1], 0, 1) * 255; r[..., 2] = 255; r[..., 1] = 40; r[..., 0] = 24; cv2.imwrite(f'{WEB}/img/greek/{name}.webp', cv2.resize(r, None, fx=.7, fy=.7, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 84])
+        return [round(float(t), 1) for t in ((x0 - cx) * u, (y0 - cy) * u, r.shape[1] * u, r.shape[0] * u)]
+    def cloud(s, char, what, O, v, files):
+        at = np.array(v['at']); mid = (at.min(0) + at.max(0)) / 2; punch = [1]; new = 1                              # a clump with the letter of an earlier one is the same punch
+        for j in range(2, len(at) + 1):
+            same = [(l, punch[a - 1]) for a, b, l, _ in v.get('same', []) if b == j]; k = max(same, default=(0, 0)); new += k[0] < .9 and bool(same); punch.append(k[1] if k[0] >= .9 else new if same else 0)
+        assert new == v.get('punches', 1), (s, punch); D = O[(np.abs(O[:, :2] - mid) < 110).all(1)]; D = D[np.sort(rng.permutation(len(D))[:most])]; b = np.array([[x - mid[0], y - mid[1], punch[int(k) - 1] if k else 0] for x, y, k in D]).round().astype(np.int8)
+        cells.append(dict(id=s, c=char, t=what, mid=mid.round(1).tolist(), out=v['loose'], dots=base64.b64encode(b.tobytes()).decode(), v=[dict(n=n, at=(p - mid).round(1).tolist(), p=q, **(dict(img=average(f'{s}-{j + 1}', files(j))) if files(j) else {})) for j, (n, p, q) in enumerate(zip(v['n'], at, punch))]))
+    O = lambda s: Z[s][:, [0, 1, 3]]; file = lambda s: lambda j: (lambda f: f if os.path.exists(f'work/avg/{f}.npz') else None)(f"{s}{f'_{j + 1}' if j else ''}")
+    for l, row in GREEK.items():
+        *chars, name = row.split()
+        for m, mark, c in zip(('acute', 'grave', 'circ', 'smooth', 'rough'), ('acute', 'grave', 'circumflex', 'smooth breathing', 'rough breathing'), chars):
+            s = f'{l}_{m}'; cloud(s, c, f'{name}, {mark}', O(s), V[s], file(s)) if s in V and c != '-' else cells.append(None)
+    for s, c, t in (('ei_circ', 'εῖ', 'epsilon and iota on one piece, circumflex'), ('t_grave', 'τὸ', 'tau and omicron on one piece, grave'), ('to_grave', 'τὸ', 'tau and omicron, the other piece, grave')): cloud(s, c, t, O(s), V[s], file(s))
+    K = json.load(open('research/greek_control.json')); A = np.load('work/control_off.npy'); cells.append(None); cloud('latin_i', 'i', 'the Latin i and its dot, for comparison', np.c_[A, np.ones(len(A))], dict(at=[K['at']], n=[K['n']], loose=0), lambda j: 'i')
+    k = [v['punches'] for v in V.values()]; mix = {s: [[int(sum(q[0] for q in v[a:a + 10])), int(sum(q[1] for q in v[a:a + 10]))] for a in range(37, 587, 10)] for s, v in G['series'].items()}
+    share = {s: [[int(sum(q[0] for q in v[a:b])), int(sum(q[1] for q in v[a:b]))] for a, b in G['parts']] for s, v in G['series'].items()}
+    dump('greek', dict(of=len(k), twice=sum(n > 1 for n in k), punches=sum(k), seen=int(sum(len(Z[s]) for s in V)), cells=cells, first=37, step=10, parts=G['parts'], mix=mix, share=share, prints=G['prints'], letters=G['letters']))
 
 
 def heads(I, n=5):
