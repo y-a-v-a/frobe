@@ -137,6 +137,7 @@ Typing modern text gives the letters you typed. The spelling of 1516 is a switch
 - **Trade-off:** I wrote the editor's OTF and UFO export in JavaScript instead of loading a font library. It has no dependencies and works offline, but it does only what this font needs. Fonts from the browser keep overlapping contours; the build script removes them.
 - **Trade-off:** the editor changes existing letters and cannot add new ones. To give J a shape of its own: open J, *Detach*, draw. For a new character, add it to the UFO in another font editor.
 - Edits are kept in the browser (localStorage). With `node web/serve.mjs`, *Save to sources* writes them into the UFO. That server listens on this computer only, refuses requests from other sites and accepts only glyphs that already exist.
+- `tools/artifact.mjs` packs the pages for claude.ai, where they run in a sandbox: one frame around the four pages, with downloads passed through it. Tested in a sandboxed frame here, not in the live viewer.
 - Interface text is Helvetica. **Trade-off:** Frobe in the headings only, because it is small and dense in running text at screen sizes.
 - The headings show the font without help: "Use it" reads "Vse it", because the U is a V.
 
