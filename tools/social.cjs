@@ -1,6 +1,7 @@
-/* NODE_PATH=$(npm root -g) node tools/social.cjs   Draws docs/social-preview-*.png, 1280 x 640. Needs Playwright.
+/* NODE_PATH=$(npm root -g) node tools/social.cjs   Draws docs/social-preview-*.png, 1280 x 640. Needs Playwright, and Pillow for Python.
  * Uses only what is in web/: the ink and photograph of folio 192, the words typed over it, and the outlines of the font. */
 const { chromium } = require('playwright'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), { pathToFileURL } = require('node:url');
+const { execFileSync } = require('node:child_process'), SMALL = 'import sys; from PIL import Image as I; I.open(sys.argv[1]).convert("RGB").quantize(256, dither=I.Dither.FLOYDSTEINBERG).save(sys.argv[1], optimize=True)';
 const root = path.join(__dirname, '..'), out = path.join(root, 'docs'), W = 1280, H = 640;
 
 /* runs in the page; every picture is an SVG of 1280 x 640 */
@@ -47,7 +48,9 @@ function draw() {
     for (const [name, svg] of Object.entries(await p.evaluate(draw))) {
       await p.evaluate(s => { document.body.innerHTML = `<svg class="all" width="1280" height="640" viewBox="0 0 1280 640"><defs><filter id="crisp" x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation="2.4"/><feComponentTransfer><feFuncA type="linear" slope="5" intercept="-1.9"/></feComponentTransfer></filter></defs>${s}</svg>`; }, svg);
       await p.evaluate(() => Promise.all([...document.querySelectorAll('image')].map(i => { const m = new Image(); m.src = i.href.baseVal; return m.decode(); }))); await p.waitForTimeout(200);
-      const f = path.join(out, `social-preview-${name}.png`); await p.screenshot({ path: f, clip: { x: 0, y: 0, width: W, height: H } }); console.log(path.relative(root, f), Math.round(fs.statSync(f).size / 1024), 'KB');
+      const f = path.join(out, `social-preview-${name}.png`); await p.screenshot({ path: f, clip: { x: 0, y: 0, width: W, height: H } });
+      if (fs.statSync(f).size > 3e5) execFileSync('python3', ['-c', SMALL, f]);      // some messengers skip larger previews
+      console.log(path.relative(root, f), Math.round(fs.statSync(f).size / 1024), 'KB');
     }
   } finally { await b.close(); fs.rmSync(tmp, { recursive: true }); }
 })();
