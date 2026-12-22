@@ -19,7 +19,7 @@
 .hero { padding-top: 8px } .hero h1 { font-size: clamp(110px, 18vw, 340px); line-height: .8; margin: .12em 0 .2em -.02em } .hero .abc { font: clamp(28px, 3vw, 52px)/1.04 Frobe, serif; margin-bottom: auto; max-width: none } @media (max-width: 859px) { .hero h1 { font-size: 43vw } } .hero .cols { row-gap: 32px } .hero .s5 { display: flex; flex-direction: column } .hero .lead { margin-top: 36px }
 .hero .lead { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.38 } .hero .row { margin: 26px 0 34px } .key b { font-weight: 700 }
 #plate { max-height: min(84vh, 900px); width: 100% }
-#text { display: block; width: 100%; min-height: 4em; padding: .06em 0 .3em; border: 0; border-bottom: 1px solid var(--ink); background: none; font-family: Frobe, serif; line-height: 1; resize: none; overflow: hidden; outline-offset: 8px }
+#text { display: block; width: 100%; min-height: 4em; padding: .32em 0 .3em; margin-top: -.26em; border: 0; border-bottom: 1px solid var(--ink); background: none; font-family: Frobe, serif; line-height: 1; resize: none; overflow: hidden; outline-offset: 8px }
 .set { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 30px } .set label { display: flex; align-items: center; gap: 14px; max-width: 420px } .set output { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums }
 .title { container-type: inline-size; text-align: center; background: var(--red); color: #0b0b0c } .title div { font: 5.02cqw/1 Frobe, serif; white-space: nowrap; font-feature-settings: "ss04" 0 } 
 .title .big { font-size: 19.4cqw; line-height: .98 } .title .sc { font-feature-settings: "c2sc"; letter-spacing: .06em } .title .wide { letter-spacing: .24em; line-height: 1.12 } .title i { font-style: normal; font-feature-settings: "c2sc"; letter-spacing: .06em }
@@ -53,7 +53,7 @@ pre { margin: 14px 0; padding: 16px; background: var(--tint); overflow-x: auto; 
     <label for="size"><span>Size</span><input id="size" type="range" min="14" max="200" value="72"><output id="sizeo" for="size"></output></label>
   </div>
   <textarea id="text" class="f" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type here to try the font"></textarea>
-  <p class="small soft" style="margin-top:14px">Set solid, as Froben did: the line height equals the type size. Letters he did not have fall back to pieces of letters he did.</p>
+  <p class="small soft" style="margin-top:14px">Set solid, as Froben did: the line height equals the type size. Letters he did not have are put together from pieces of letters he did.</p>
 </section>
 
 <section class="red"><div class="cols" style="align-items:center">
@@ -94,11 +94,11 @@ $('#n').textContent = FROBE_STUDY.total.toLocaleString('en-US');
 const p = plate($('#plate'), { to: 1130, off: [26, 15] }); document.fonts.load('80px Frobe').then(() => setTimeout(() => p.glide([0, 0], 1600), 900));
 
 /* tester */
-const TEXTS = { 'John 1': 'In principio erat verbum, & verbum erat apud deum, & deus erat verbum. Hoc erat in principio apud deum. Omnia per ipsum facta sunt, & sine ipso factum est nihil, quod factum est.', Adages: 'Festina lente. Dulce bellum inexpertis. Homo bulla. Ne quid nimis. Nosce teipsum.', English: 'A compositor in Basel lifts the letters from his case one by one, and never sees the book he is making the right way round.', Alphabet: 'abcdefghilmnopqrstuxyz æœ & ABCDEFGHIKLMNOPQRSTVXYZ 1234567890' };
+const TONGUES = 'Eleven languages', TEXTS = { 'John 1': 'In principio erat verbum, & verbum erat apud deum, & deus erat verbum. Hoc erat in principio apud deum. Omnia per ipsum facta sunt, & sine ipso factum est nihil, quod factum est.', Adages: 'Festina lente. Dulce bellum inexpertis. Homo bulla. Ne quid nimis. Nosce teipsum.', [TONGUES]: 'Hâte-toi lentement. Apresúrate despacio. Śpiesz się powoli. Spěchej pomalu. Ponáhľaj sa pomaly. Lassan járj, tovább érsz. Grăbește-te încet. Skynda långsamt. Flýttu þér hægt. Steidzies lēnām. Skubėk lėtai.', English: 'A compositor in Basel lifts the letters from his case one by one, and never sees the book he is making the right way round.', Alphabet: 'abcdefghilmnopqrstuxyz æœ & ABCDEFGHIKLMNOPQRSTVXYZ 1234567890' };
 const FEATS = [['ss01', 'Spelling of 1516', 1], ['ss02', 'Contractions', 0], ['liga', 'Ligatures', 1], ['smcp', 'Heading capitals', 0], ['ss04', 'Steep hyphen', 0], ['ss05', 'Second castings', 0], ['ss03', 'Other -rum', 0]], state = Object.fromEntries(FEATS.map(f => [f[0], !!f[2]]));
 const t = $('#text'), size = $('#size'), fit = () => { t.style.fontSize = size.value + 'px'; $('#sizeo').textContent = size.value + ' px'; t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; };
 const apply = () => { t.style.fontFeatureSettings = Object.entries(state).map(([k, v]) => `"${k}" ${+v}`).join(','); document.querySelectorAll('#feats button').forEach(b => b.setAttribute('aria-pressed', state[b.dataset.f])); fit(); };
-$('#presets').innerHTML = Object.keys(TEXTS).map(k => `<button type="button">${k}</button>`).join(''); $('#presets').onclick = e => { if (TEXTS[e.target.textContent]) { t.value = TEXTS[e.target.textContent]; fit(); } };
+$('#presets').innerHTML = Object.keys(TEXTS).map(k => `<button type="button">${k}</button>`).join(''); $('#presets').onclick = e => { const k = e.target.textContent; if (!TEXTS[k]) return; if ((k === TONGUES) !== !state.ss01) state.ss01 = k !== TONGUES; t.value = TEXTS[k]; apply(); };
 $('#feats').innerHTML = FEATS.map(([f, n]) => `<button type="button" data-f="${f}">${n}</button>`).join(''); $('#feats').onclick = e => { const f = e.target.dataset.f; if (f) { state[f] = !state[f]; apply(); } };
 t.value = TEXTS['John 1']; if (innerWidth < 700) size.value = 40; t.oninput = size.oninput = fit; addEventListener('resize', fit); apply(); document.fonts.ready.then(fit);
 

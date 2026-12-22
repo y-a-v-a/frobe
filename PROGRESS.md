@@ -113,7 +113,7 @@ The font has to survive modern text, but any new drawing would be invention. The
 | small capital K, Z | text capitals, scaled to the heading fount with the lost weight restored |
 
 - **Trade-off:** "Jupiter" is set as "Iupiter" and "United" as "Vnited" by default. A drawn J and U would be friendlier, but they would be mine and not Froben's. They are the first thing to add in the editor if you want them.
-- **Trade-off:** no accented letters beyond the tildes, no currency signs, no brackets. Missing characters fall back to another font.
+- This table is the first round. Accented letters, signs and brackets came later by the same rule, see section 15.
 - In the UFO every glyph is color-marked: green for Froben's, orange for supplement.
 
 ## 8. Behavior
@@ -138,8 +138,8 @@ Typing modern text gives the letters you typed. The spelling of 1516 is a switch
 - **An unseen page.** Folio 192 (scan 224, the beginning of John) was left out of all measurements. I typed its 32 lines by hand, set them in the font, placed only the first letter of each word and laid them over the scan. 77 % of the font's area falls on printed ink and 82 % of the printed ink is covered, with 2 px tolerance. What is left is mostly the uneven edge of the ink and loose spacing inside a few words. This test also exposed the wrong hyphens.
 - **Another book.** The page you linked, from Froben's Jerome of the same year, played no part in the font. Ten lines of it, typed by hand and placed word by word where they fit best (`tools/jerome.py`): 99.5 % of the font's area falls on ink and 95 % of the ink is covered, with 1 px tolerance. This is a milder test than folio 192: the scan is smaller (1 px is 29 units), the inking heavier, and the computer chose the best place for every word. But every word has its original length and shape. It is the same type.
 - **Letter by letter.** On five pages, 6,822 letters: the median distance between where the font puts a letter and where it was printed is 4.2/1000 em (about a third of a pixel in the scan), 90 % lie within 18.2, with no drift (0.12). Unlike folio 192, these pages were also measured to make the font.
-- **Font files.** All three pass the OpenType Sanitizer that browsers use. fontbakery's universal profile leaves these complaints, which I accept: no kerning (there was none), no capitals with tilde (there were none), OTF and TTF carry the same name (two formats of one font).
-- **Web tools.** 16 automated tests. Among them: the OTF written by the editor equals the sources glyph by glyph, and fontTools can read it; the UFO export opens and compiles; saving to the sources rebuilds the font.
+- **Font files.** All three pass the OpenType Sanitizer that browsers use. fontbakery's universal profile leaves these complaints, which I accept: no kerning (there was none), no capitals for the scribal letters such as ꝑ and ꝗ (there were none), minus and multiplication signs of different widths, OTF and TTF carry the same name (two formats of one font).
+- **Web tools.** 18 automated tests. Among them: every character of twelve Latin code pages has a glyph, a letter typed as letter plus mark gives the accented one; the OTF written by the editor equals the sources glyph by glyph, and fontTools can read it; the UFO export opens and compiles; saving to the sources rebuilds the font.
 
 **Lens:** all this measures fidelity to the *print*. It says nothing about what the punchcutter had in mind, and nothing about whether the font reads well.
 
@@ -180,7 +180,54 @@ The first version was finished with one admitted weakness: rare letters that res
 - Section 6 had one gap: I had noticed that the wide S comes and goes through the book, but not asked why. Looking for material for this page led to the second case.
 - **Trade-off:** the page is about twice as long. A list of links at the top makes up for it. The two -rum sorts and the untouched details of ꝓ stay in this log.
 
-## 15. Open ends
+## 15. Accents and signs
+
+A gap analysis put this first: the font could set Latin and English, but not *café*, *Größe* or an e-mail address. It now has 567 glyphs instead of 151. 128 are Froben's Latin, 21 come from his Greek, 418 are assembled.
+
+**Where the accents come from.** The Latin has no accents, but the Greek in the facing column has them on nearly every word, from the same press and in the same size. `tools/greek.py` finds 194,813 marks above the Greek letters on 549 pages and pairs 181,966 of them with their letter; 70,062 clean ones with a single mark remain. Up to 360 of each are averaged, as in the Latin.
+
+- **Each vowel has an accent of its own**, in shape, slant and distance. So the Latin vowels take the accent of their Greek sibling: á from ά, é from έ, í from ί, ó from ό, ú and ý from ύ, ẃ from ώ, consonants from ή. Distance and sideways offset over the letter come along. The size fits by itself: letter, gap and accent add up to about the height of the b.
+- **Accented letters were cut in several versions.** I first wrote here that over one letter the accent never moves. That was wrong, or half of it. Before putting it on the page I checked it over all prints, and for some letters the accent moved a lot. Plotted, the places form two or three clumps (`tools/greek.py label`). Each clump spreads by about 7.6 units; the dot of the Latin i over its stem, certainly one piece of metal, spreads by 7.0 (`control`). So nothing was loose. And the averages of two clumps differ in the letter as well as in the accent: they share 66 to 88 % of their ink, where two halves of one clump share about 95 % (`compare`). Of 33 accented letters with more than 300 clean prints, at least 22 were cut twice, two of those three times (ἀ and ὑ). Where only the accent differs I do not count a second punch: it can be a worn tip, as in ό.
+- **What it changed.** My first averages had blended these versions, and they looked perfectly sharp. Now each accent comes from the most common version alone.
+- **οῖ is one sort.** In 55 places the circumflex sits on the ο and reaches over the ι.
+
+**What became what.**
+
+| Mark or letter | Made from |
+|---|---|
+| acute, grave, diaeresis, µ | the Greek, as printed |
+| circumflex, caron | acute and grave of ι, leaning together or apart. A circumflex is a rise and a fall |
+| tilde | the scribal tilde of the Latin |
+| ring | the breathings of ὡ and ὀ, closed |
+| cedilla, ogonek | the smooth and the rough breathing, hung below |
+| breve, macron, double acute | half of the circumflex of ᾶ; a hyphen laid level; the acute of ι twice |
+| dot accent | one dot of the diaeresis |
+| comma below | the comma |
+| ø ł ħ ŧ | the letter and a hyphen. đ was in the case already, in *quod* |
+| ß, þ, ð, ŋ | ſ and 3; p with the ascender of the b; o and two hyphens; n with the tail of the ĳ |
+| § ¶ @ * | two s; the q raised and filled, with two steep hyphens; a in an opened O; six acutes |
+| $ € ¥ | capitals of the heading fount and two strokes, all of them hyphens |
+| £ ¢ | a shortened f on the foot of the heading L; c and two short hyphens |
+| [ ] # + = < > \| | hyphens |
+| { } | halves of the parentheses |
+
+**Trade-offs**
+
+- **Assembled is not measured.** 418 of 567 glyphs are now mine in the sense that I chose the pieces. They are orange in the UFO, blue on the specimen page and listed apart on the evidence page. Someone who wants only 1516 can filter by that color.
+- **Accents over capitals** have no model in the book: Greek capitals carry theirs in front. They stand closer than over small letters, stick out of the type body all the same, and can touch a descender when lines are set solid. Making the capitals smaller would have avoided that, and changed Froben's letters.
+- **Ü is a V with two dots**, Ú a V with an acute, Ĵ an I with a circumflex. That follows from U being V and J being I. German capitals suffer most: "Übung" reads as "V̈bung".
+- **The dot accent is not the dot of the i.** That was the obvious piece, but it slants, and ż could not be told from ź. The dots of the Greek diaeresis are round.
+- **ẞ is two S.** The capital ß is younger than the rule that it is written SS.
+- **Scaled pieces.** Most pieces are moved, turned or cut. ª º ™, the R in ® and the braces are scaled, with the lost weight restored as far as possible.
+- **Euro, dollar and @ are anachronisms** in any drawing. They are kept plain, and as dark as the letters around them.
+- **Not included:** Vietnamese, with its stacked accents, and the Greek and Cyrillic alphabets.
+- **The lines keep their height.** The taller glyphs raise only the clipping limit of Windows, from 756 to 998. An old Windows program that takes its line spacing from there will set lines wider than before.
+
+**Lens:** the choice of pieces follows the shape of a sign, not its history. An Icelander, a Pole or a Maltese printer of the time might have cut these letters quite differently.
+
+## 16. Open ends
+
+- **J and U of their own**, as a stylistic set for those who want "Jupiter" and "Über" to read as such. That would mean drawing.
 
 - **Greek.** Half the book. A second font by the same method would be possible.
 - **The big capitals** of the title page and the smaller roman of the *Annotationes* are different types and not included.

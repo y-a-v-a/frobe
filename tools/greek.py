@@ -3,6 +3,7 @@ greek.py find     every loose mark in the Greek column -> work/greek.npz (patche
 greek.py label    names letter and accent with research/greek_templates.npz (means of clusters named by eye) -> work/inst_greek.pkl
                   (one letter with one accent can be several sorts: a_smooth, a_smooth_2 ...) and says so in research/greek_versions.json
 then register.py 4 greek and average.py greek, as for the Latin
+greek.py control  the same measurement on something that is one piece for certain: the dot of the Latin i over its stem
 greek.py compare  checks those versions by shape: letters and accents of two averages laid over each other
 """
 import sys, json, pickle, numpy as np, cv2
@@ -154,7 +155,23 @@ def compare():
     json.dump(V, open('research/greek_versions.json', 'w'), indent=0)
 
 
+def dots(a):
+    p, V = a; m, ink, lab = load('si', p); k = 1000 / m['scale']; out = []
+    for i in V:
+        x0, y0 = max(int(i['x']) - 6, 0), max(int(i['y']) - 14, 0); s = np.s_[y0:int(i['base']) + 8, x0:int(i['right']) + 12]; c = []
+        for j in i['ids']: q = ink[s] * cv2.dilate((lab[s] == j).astype(np.float32), np.ones((3, 3))); yy, xx = np.nonzero(q); w = q[yy, xx]; c.append((np.average(xx, weights=w), np.average(yy, weights=w)) if w.sum() > 5 else None)
+        if len(c) == 2 and None not in c: c.sort(key=lambda t: t[1]); out.append(((c[0][0] - c[1][0]) * k, (c[1][1] - c[0][1]) * k))
+    return out
+
+
+def control():
+    by = defaultdict(list); [by[i['page']].append(i) for i in pickle.load(open('work/inst.pkl', 'rb')) if i['sort'] == 'i' and i['page'] % 12 == 0]
+    with ProcessPoolExecutor(4) as ex: A = np.array([t for r in ex.map(dots, sorted(by.items())) for t in r])
+    A = A[np.hypot(*(A - np.median(A, 0)).T) < 120]; f = mixture(A[np.random.default_rng(0).choice(len(A), 2500, replace=False)], 1); r = dict(n=len(A), at=f[1][0].round(1).tolist(), spread=round(float(f[2]), 1)); json.dump(r, open('research/greek_control.json', 'w')); print(r)
+
+
 if __name__ == '__main__':
+    if sys.argv[1] == 'control': control()
     if sys.argv[1] == 'compare': compare()
     if sys.argv[1] == 'label': label()
     if sys.argv[1] == 'more': more()

@@ -55,7 +55,7 @@ def evidence(f):
             cv2.imwrite(f'{WEB}/img/avg/{fn[n]}.webp', cv2.resize(rgba, None, fx=.75, fy=.75, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82])
             u = U / AOS; t.update(img=[round(float((x0 - .0) * u - ALEAD * U + m['left']), 1), round(float(R.UP * U - y0 * u - m['base']), 1), round(float((x1 - x0) * u), 1), round(float((y1 - y0) * u), 1)], file=fn[n], seen=e['seen'], avg=e['averaged'], nl=e['left'], nr=e['right'], bor=e.get('borrowed'), fit=e['fit'], err=hv.get(s, [0, round(9.5 / e['averaged'] ** .5, 1)])[1], gain=round(e['gain'], 1), sd=round(e['base_sd'], 1))
             if s in second: c = second[s]; t['cast'] = [c['wider_by'], round(100 * c['wide'] / (c['wide'] + c['narrow']))]
-            if greek: t['greek'] = 1
+            if greek: t['greek'] = 1; t['cut'] = json.load(open('research/greek_versions.json')).get(s, {}).get('punches', 1)
             copy = 'greek' if greek else 'top' if (n.endswith('.sc') or n in ('one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'nine.alt', 'zero') or not by['si'].get(s)) and by['top'].get(s) else 'si'; v = [(copy, i) for i in by[copy][s]] + ([('rome', i) for i in by['rome'][s]] if s in RARE else [])
             v = [v[j] for j in sorted(rng.choice(len(v), min(10, len(v)), replace=False))]; t['pages'] = []; L = -200 if n in ('tur',) else 0
             for j, (copy, i) in enumerate(v):
@@ -117,6 +117,17 @@ def making(P=501, LINE=33, N=7):
     dump('making', dict(word=word, fit=fit, s=h.tolist(), s0=-30, sw=3, wide=[len(w), len(n) + len(w)], mix=mix, first=7, step=10, paul=[357, 516], found=C['scans']))
 
 
+def greek(S='a_smooth'):
+    """Three versions of alpha with the smooth breathing: where each breathing stands, seen from the middle of its alpha, and the averages of the three."""
+    from accents import parts
+    V = json.load(open('research/greek_versions.json')); O = np.load('work/greek_off.npz')[S]; O = O[(np.abs(O - np.median(O, 0)) < 130).all(1)]; O = O[np.sort(np.random.default_rng(5).choice(len(O), 1200, replace=False))]; u = U / AOS; out = []
+    for j in range(len(V[S]['n'])):
+        a = np.load(f"work/avg/{S}{f'_{j + 1}' if j else ''}.npz")['med']; m = parts(a)[1][0]; ys, xs = np.nonzero(m * (a > .5)); cx, cy = xs.mean(), ys.mean(); ys, xs = np.nonzero(a > .06); x0, x1, y0, y1 = xs.min() - 6, xs.max() + 7, ys.min() - 6, ys.max() + 7
+        r = np.zeros((y1 - y0, x1 - x0, 4), np.uint8); r[..., 3] = np.clip(a[y0:y1, x0:x1], 0, 1) * 255; r[..., 2] = 255; r[..., 1] = 40; r[..., 0] = 24; cv2.imwrite(f'{WEB}/img/alpha-{j + 1}.webp', r, [cv2.IMWRITE_WEBP_QUALITY, 86])
+        out.append(dict(n=V[S]['n'][j], at=V[S]['at'][j], img=[round(float(t), 1) for t in ((x0 - cx) * u, (y0 - cy) * u, (x1 - x0) * u, (y1 - y0) * u)]))
+    k = [v['punches'] for v in V.values()]; dump('greek', dict(of=len(k), twice=sum(n > 1 for n in k), punches=sum(k), spread=V[S]['spread'], dots=np.round(O).astype(int).tolist(), alpha=out))
+
+
 def heads(I, n=5):
     """Running heads that end in a colon: page, colon, foot of the capitals; the clearest ones."""
     L = defaultdict(list); [L[i['page'], i['line']].append(i) for i in I if i['sort'] == 'colon' or i['sort'].endswith('.sc')]; out = []
@@ -157,6 +168,6 @@ def study():
 
 
 if __name__ == '__main__':
-    os.makedirs(f'{WEB}/data', exist_ok=True); os.makedirs(f'{WEB}/img', exist_ok=True); f = font(); what = sys.argv[1:] or ['evidence', 'john', 'athens', 'making', 'study']      # web_data.py evidence: only that part
+    os.makedirs(f'{WEB}/data', exist_ok=True); os.makedirs(f'{WEB}/img', exist_ok=True); f = font(); what = sys.argv[1:] or ['evidence', 'john', 'athens', 'making', 'study', 'greek']      # web_data.py evidence: only that part
     for w in what: evidence(f) if w == 'evidence' else globals()[w]()
     os.system(f'du -sh {WEB}/data {WEB}/img/*; ls {WEB}/img/avg | wc -l')

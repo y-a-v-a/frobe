@@ -3,7 +3,7 @@ import datetime, json, os, shutil, sys, ufoLib2
 from ufo2ft import compileOTF, compileTTF
 from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables.ttProgram import Program
-VERSION = (1, 0)
+VERSION = (1, 100)
 
 
 def info(f):
