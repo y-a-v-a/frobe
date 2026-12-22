@@ -231,7 +231,14 @@ A gap analysis put this first: the font could set Latin and English, but not *ca
 
 **On the page.** The making-of shows the clouds of all 33 letters in one table, with the dot of the Latin i as the yardstick, and the averages behind each clump. Dots are colored by letter: clumps of one color share the letter and differ only in the accent. **Trade-off:** each field shows at most 450 dots, drawn at random, so that the page stays light.
 
-## 16. Open ends
+## 16. The video
+
+`docs/frobe-video.mp4`, 16.9 seconds, for X: the page, one g from 360 prints, ink and font on top of each other, both spellings, twelve languages, the editor, the address. Made by `tools/video.py` (the pictures of the g, needs the scans) and `tools/video.cjs` (everything else).
+
+- **Nothing in it is mocked up.** The g is the same crop from 360 places in the book, each new print fading into the mean of those before it. The outline drawn over it is the glyph in the font. The editor is the real one, driven by a mouse.
+- **Trade-offs:** 4:5 portrait, because it fills more of a phone than a wide picture, at the cost of narrow borders on a desktop. No sound, so every shot has to explain itself in a caption. The first picture is a complete one, since it can end up as the still. The captions are set in Frobe and avoid w, J and U, which Froben did not have.
+
+## 17. Open ends
 
 - **J and U of their own**, as a stylistic set for those who want "Jupiter" and "Über" to read as such. That would mean drawing.
 
