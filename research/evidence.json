@@ -2380,7 +2380,7 @@
  },
  "dieresiscomb": {
   "sort": "dots",
-  "note": "the two dots over iota and upsilon",
+  "note": "the two dots over iota and upsilon, counted on every third page",
   "status": "attested",
   "greek": true,
   "seen": 1352,
@@ -2398,7 +2398,7 @@
  },
  "mu": {
   "sort": "mu",
-  "note": "the mu of the Greek type",
+  "note": "the mu of the Greek type, counted on every third page",
   "status": "attested",
   "greek": true,
   "seen": 1733,

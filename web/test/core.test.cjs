@@ -43,3 +43,24 @@ test('UFO zip opens and compiles', { skip: !hasPy }, () => {
 z = zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; z.extractall(sys.argv[2]); a = ufoLib2.Font.open(sys.argv[2] + '/Frobe-Regular.ufo', validate=True); b = ufoLib2.Font.open('sources/Frobe-Regular.ufo')
 assert a.glyphOrder == b.glyphOrder and a.info == b.info and all(a[n] == b[n] for n in a.glyphOrder)`, path.join(tmp, 'c.zip'), tmp);
 });
+test('every character of the Latin code pages has a glyph', () => {
+  const have = new Set(F.order.flatMap(g => F.glyphs[g].u)), miss = new Set();
+  for (const page of ['windows-1252', 'windows-1250', 'windows-1254', 'windows-1257', 'iso-8859-2', 'iso-8859-3', 'iso-8859-4', 'iso-8859-10', 'iso-8859-13', 'iso-8859-14', 'iso-8859-15'])
+    for (const c of new TextDecoder(page).decode(Uint8Array.from({ length: 256 }, (_, i) => i))) if (!/[\p{C}\ufffd]/u.test(c) && !have.has(c.codePointAt(0))) miss.add(c);
+  for (const c of 'ȘșȚț') if (!have.has(c.codePointAt(0))) miss.add(c);                 // ISO 8859-16, which Node does not know
+  for (let c = 0x100; c < 0x180; c++) if (!have.has(c)) miss.add(String.fromCodePoint(c));
+  assert.deepEqual([...miss], []);
+});
+test('letters typed as letter + mark, small capitals and the long s know the accented letters', { skip: !(hasPy && (() => { try { py('import uharfbuzz'); return true; } catch { return false; } })()) }, () => {
+  py(`
+import uharfbuzz as hb, unicodedata as U
+from fontTools.ttLib import TTFont
+for x in ('otf', 'ttf'):
+    f = hb.Font(hb.Face(open(f'fonts/Frobe-Regular.{x}', 'rb').read())); cm = TTFont(f'fonts/Frobe-Regular.{x}').getBestCmap(); names = TTFont(f'fonts/Frobe-Regular.{x}').getGlyphOrder()
+    def shape(t, **k): b = hb.Buffer(); b.add_str(t); b.guess_segment_properties(); hb.shape(f, b, k); return [names[g.codepoint] for g in b.glyph_infos]
+    letters = [chr(c) for c in cm if U.category(chr(c)) in ('Lu', 'Ll') and 0xBF < c < 0x1F00]
+    for c in letters: assert shape(U.normalize('NFD', c)) == shape(c), (x, c, shape(U.normalize('NFD', c)))
+    for c in letters:
+        if len(U.normalize('NFD', c)) == 2: assert all(g.endswith('.sc') for g in shape(c, smcp=True, c2sc=True)) or c in '\u0130', (x, c)
+    assert shape('s\u00e9s', ss01=True) == ['longs', 'eacute', 's'] and shape('i\u0301') == ['iacute'] and shape('i\u0342')[0] == 'i'`);
+});

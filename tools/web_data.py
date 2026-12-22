@@ -5,7 +5,7 @@ web/data/study.js     distributions behind the findings
 web/data/john.js      folio 192 set with the font;  web/img/john-*.{webp,jpg}
 web/img/avg/*.webp    median impressions;  web/img/seen/*.webp  ten impressions of each sort, picked at random, straight from the scans
 """
-import json, os, pickle, shutil, numpy as np, cv2
+import json, os, pickle, shutil, sys, numpy as np, cv2
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from fontTools.ufoLib.filenames import userNameToFileName
@@ -28,7 +28,7 @@ def files(names):
 
 def crop(a):
     """Colour crops from the scan, one em tall and as wide as the sort's window, baseline level."""
-    copy, p, items = a
+    copy, p, items = a; copy = 'si' if copy == 'greek' else copy
     m = json.load(open(f'work/seg/{copy}_{p:04d}.json')); im = cv2.imread(f'scans/{copy}/{p:04d}.jpg'); h, w = im.shape[:2]
     if copy == 'rome': im = cv2.resize(im, None, fx=ROME, fy=ROME, interpolation=cv2.INTER_CUBIC); h, w = im.shape[:2]
     if m.get('angle'): im = cv2.warpAffine(im, cv2.getRotationMatrix2D((w / 2, h / 2), m['angle'], 1), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
@@ -42,23 +42,25 @@ def crop(a):
 def evidence(f):
     hv = json.load(open('research/halves.json')); ev = json.load(open('research/evidence.json')); M = json.load(open('research/metrics.json'))['sorts']; second = json.load(open('research/castings.json')); fn = files(f.glyphOrder); back = {v[0]: k for k, v in SORT.items()}; T = {}; rng = np.random.default_rng(1516); jobs = defaultdict(list)
     for d in ('avg', 'seen'): shutil.rmtree(f'{WEB}/img/{d}', ignore_errors=True); os.makedirs(f'{WEB}/img/{d}')
-    I = {'si': pickle.load(open('work/reg.pkl', 'rb')), 'top': pickle.load(open('work/reg_top.pkl', 'rb')), 'rome': pickle.load(open('work/reg_rome.pkl', 'rb'))}; by = {c: defaultdict(list) for c in I}
+    I = {'si': pickle.load(open('work/reg.pkl', 'rb')), 'top': pickle.load(open('work/reg_top.pkl', 'rb')), 'rome': pickle.load(open('work/reg_rome.pkl', 'rb')), 'greek': pickle.load(open('work/reg_greek.pkl', 'rb'))}; by = {c: defaultdict(list) for c in I}
     for c in I:
         for i in I[c]:
             if i.get('q', 0) > .8: by[c][i['sort']].append(i)
-    for n in f.glyphOrder:
+    for n in sorted(f.glyphOrder, key=lambda n: bool(ev.get(n, {}).get('greek'))):        # the Greek last, so that the random draw for the letters stays what it was
         e = ev.get(n, {}); g = f[n]; t = dict(s=e.get('status') == 'attested', note=e.get('note', ''))
         if t['s'] and n != 'space':
-            s = back[n]; m = M[s]; z = np.load(f'work/avg/{s.replace("~", "_tilde").replace("^", "_hook").replace("`", "_grave")}.npz'); a = z['med']; H, W = a.shape
+            greek = e.get('greek'); s = e['sort'] if greek else back[n]; m = dict(left=e['shift'][0], base=-e['shift'][1]) if greek else M[s]; z = np.load(f'work/avg/{s.replace("~", "_tilde").replace("^", "_hook").replace("`", "_grave")}.npz'); a = z['med']; H, W = a.shape
             ys, xs = np.nonzero(a > .06); x0, x1, y0, y1 = max(xs.min() - 6, 0), min(xs.max() + 7, W), max(ys.min() - 6, 0), min(ys.max() + 7, H)
             rgba = np.zeros((y1 - y0, x1 - x0, 4), np.uint8); rgba[..., 3] = np.clip(a[y0:y1, x0:x1], 0, 1) * 255; rgba[..., 2] = 255; rgba[..., 1] = 40; rgba[..., 0] = 24   # red ink on nothing
             cv2.imwrite(f'{WEB}/img/avg/{fn[n]}.webp', cv2.resize(rgba, None, fx=.75, fy=.75, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82])
             u = U / AOS; t.update(img=[round(float((x0 - .0) * u - ALEAD * U + m['left']), 1), round(float(R.UP * U - y0 * u - m['base']), 1), round(float((x1 - x0) * u), 1), round(float((y1 - y0) * u), 1)], file=fn[n], seen=e['seen'], avg=e['averaged'], nl=e['left'], nr=e['right'], bor=e.get('borrowed'), fit=e['fit'], err=hv.get(s, [0, round(9.5 / e['averaged'] ** .5, 1)])[1], gain=round(e['gain'], 1), sd=round(e['base_sd'], 1))
             if s in second: c = second[s]; t['cast'] = [c['wider_by'], round(100 * c['wide'] / (c['wide'] + c['narrow']))]
-            copy = 'top' if (n.endswith('.sc') or n in ('one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'nine.alt', 'zero') or not by['si'].get(s)) and by['top'].get(s) else 'si'; v = [(copy, i) for i in by[copy][s]] + ([('rome', i) for i in by['rome'][s]] if s in RARE else [])
+            if greek: t['greek'] = 1
+            copy = 'greek' if greek else 'top' if (n.endswith('.sc') or n in ('one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'nine.alt', 'zero') or not by['si'].get(s)) and by['top'].get(s) else 'si'; v = [(copy, i) for i in by[copy][s]] + ([('rome', i) for i in by['rome'][s]] if s in RARE else [])
             v = [v[j] for j in sorted(rng.choice(len(v), min(10, len(v)), replace=False))]; t['pages'] = []; L = -200 if n in ('tur',) else 0
             for j, (copy, i) in enumerate(v):
-                k = i['s'] / 1000; X = i['x'] + i['dx'] * i['s'] / 84 - m['left'] * k; Y = i['base'] + i['dy'] * i['s'] / 84 - m['base'] * k * 0; jobs[copy, i['page']].append(((n, j), X, Y, k, g.width)); t['pages'].append(f"Rome {i['page']}" if copy == 'rome' else i['page'] if copy == 'si' or i['page'] < 1000 else (i['page'] - 1000) // 50)
+                off = 0 if g.width else 400                                  # a mark has no width and stands over the letter to its left: show both
+                k = i['s'] / 1000; X = i['x'] + i['dx'] * i['s'] / 84 - m['left'] * k; Y = i['base'] + i['dy'] * i['s'] / 84 - m['base'] * k * 0; jobs[copy, i['page']].append(((n, j), X - off * k, Y, k, g.width or off)); t['pages'].append(f"Rome {i['page']}" if copy == 'rome' else i['page'] if copy in ('si', 'greek') or i['page'] < 1000 else (i['page'] - 1000) // 50)
         T[n] = t
     with ProcessPoolExecutor(4) as ex: C = dict(x for r in ex.map(crop, [(c, p, v) for (c, p), v in sorted(jobs.items())]) for x in r)
     for n, t in T.items():
@@ -155,5 +157,6 @@ def study():
 
 
 if __name__ == '__main__':
-    os.makedirs(f'{WEB}/data', exist_ok=True); os.makedirs(f'{WEB}/img', exist_ok=True); f = font(); T = evidence(f); john(); athens(); making(); study()
-    print(len(T), 'glyphs'); os.system(f'du -sh {WEB}/data {WEB}/img/*; ls {WEB}/img/avg | wc -l')
+    os.makedirs(f'{WEB}/data', exist_ok=True); os.makedirs(f'{WEB}/img', exist_ok=True); f = font(); what = sys.argv[1:] or ['evidence', 'john', 'athens', 'making', 'study']      # web_data.py evidence: only that part
+    for w in what: evidence(f) if w == 'evidence' else globals()[w]()
+    os.system(f'du -sh {WEB}/data {WEB}/img/*; ls {WEB}/img/avg | wc -l')

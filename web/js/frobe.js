@@ -226,6 +226,8 @@ const Frobe = (() => {
     return zip(out);
   };
 
-  return { on, isLine, resolve, transform, segments, reverse, path, at, bounds, buildOTF, toWOFF, glif, ufoZip, zip, fromBase64 };
+  /* what a glyph that is not Froben's is: a letter with a mark, another letter, a sign, or one of the small capitals; '' for his own */
+  const kind = (n, F, E) => { const g = F.glyphs[n], u = g.u[0], letter = u && /[\p{Lu}\p{Ll}]/u.test(String.fromCodePoint(u)); return !E[n] || E[n].s ? '' : /\.sc$/.test(n) ? 'small' : !letter ? 'signs' : g.k.some(k => /comb/.test(k[0])) || /caron$/.test(n) ? 'accented' : 'letters'; };
+  return { kind, on, isLine, resolve, transform, segments, reverse, path, at, bounds, buildOTF, toWOFF, glif, ufoZip, zip, fromBase64 };
 })();
 if (typeof module !== 'undefined') module.exports = Frobe;
