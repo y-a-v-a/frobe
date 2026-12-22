@@ -2532,7 +2532,7 @@
  },
  "dotaccentcomb": {
   "status": "supplement",
-  "note": "the dot of the i"
+  "note": "one of the two dots of the diaeresis"
  },
  "commaaccentcomb": {
   "status": "supplement",
@@ -3864,7 +3864,7 @@
  },
  "divide": {
   "status": "supplement",
-  "note": "the long hyphen between two dots of the i"
+  "note": "the long hyphen between two dots of the diaeresis"
  },
  "less": {
   "status": "supplement",
