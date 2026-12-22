@@ -13,7 +13,6 @@ _pg = {}
 
 
 def page(p, copy='si'):
-    if p >= 10000: copy, p = 'top', p - 10000                               # a colon from a running head, see colons.py
     if (copy, p) not in _pg:
         _pg.clear(); z = np.load(f'work/seg/{copy}_{p:04d}.npz'); _pg[copy, p] = (z['ink'].astype(np.float32) / 255 * 1.2, z['lab'])
     return _pg[copy, p]
@@ -102,8 +101,8 @@ if __name__ == '__main__':
         old.update({c: S / n for c, (S, n) in tot.items()}); np.savez(f'work/tmpl{tag}.npz', **old)
         q = np.array([i['q'] for i in I if 'q' in i])
         for c, v in pick.items():                                           # next round averages the better 60 % of each sort
-            qq = [I[k]['q'] for k in v if 'q' in I[k]]
-            for k in v: I[k]['thr'] = float(np.percentile(qq, 40)) if rnd else .9
+            thr = float(np.percentile([I[k]['q'] for k in v if 'q' in I[k]], 40)) if rnd else .9
+            for k in v: I[k]['thr'] = thr
         print(rnd, round(time.time() - t, 1), 's  ncc median', np.median(q), ' >.955:', (q > .955).mean(), flush=True)
     if extra: I = [i for i in pickle.load(open(f'work/reg{S_}.pkl', 'rb')) if i['sort'] not in ok] + I
     pickle.dump(I, open(f'work/reg{S_}.pkl', 'wb'))

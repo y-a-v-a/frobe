@@ -25,7 +25,7 @@ def baselines(I, it=6):
     off = defaultdict(float); L = defaultdict(list)
     for i in I: L[(i['page'], i['line'])].append(i)
     for v in L.values():                                                    # heading capitals stand on a higher line than the text: such lines say nothing about text sorts
-        t = sum(not i['sort'].endswith('.sc') and i['sort'] != 'colon' for i in v) < 3
+        t = sum(not i['sort'].endswith('.sc') and i['sort'] not in ('colon', 'semicolon') for i in v) < 3
         for i in v: i['alone'] = t
     for _ in range(it):
         for ln, v in L.items():
@@ -106,8 +106,8 @@ def heads():
 
 SYM = 'o x l n u H I O M T V A'.split()                                     # letters whose two sides are alike
 
-# never (the colon: twice) set next to another letter in the book, so the bearings are borrowed from sides of the same shape (left like, right like)
-BORROW = {'colon': ('period', 'period'), 'k': ('h', 'x'), 'K': ('H', 'R'), 'X': ('A', 'A'), 'Y': ('V', 'V'), 'Z': ('E', 'E')}
+# never or hardly ever set next to another letter in the book, so the bearings are borrowed from sides of the same shape (left like, right like)
+BORROW = {'colon': ('period', 'period'), 'semicolon': ('comma', 'comma'), 'k': ('h', 'x'), 'K': ('H', 'R'), 'X': ('A', 'A'), 'Y': ('V', 'V'), 'Z': ('E', 'E')}
 
 
 def report(sorts=None):

@@ -1,6 +1,7 @@
-"""Download the scans from the Internet Archive into scans/ (about 1.5 GB). Files that are already there are skipped.
+"""Download the scans from the Internet Archive into scans/ (about 1.1 GB). Files that are already there are skipped.
 
-scans/si/NNNN.jpg      234 full pages (the front matter, every third page after that, and pages with rare sorts)
+scans/si/NNNN.jpg      every page with text
+scans/rome/NNNN.jpg    20 pages of the second copy, with the signatures K, X, Y, Z and k
 scans/top/NNNN.jpg     the running heads of every page
 scans/ocr/si/NNNN.json words and boxes of the archive's own OCR, used only to find places, never for shapes
 
@@ -10,8 +11,7 @@ import json, os, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 ITEM = 'nouuminstrument00eras'; HOST = 'https://iiif.archive.org'; OUT = sys.argv[1] if len(sys.argv) > 1 else 'scans'
 PAGE = f'{HOST}/image/iiif/3/{ITEM}%2F{ITEM}_jp2.zip%2F{ITEM}_jp2%2F{ITEM}_%04d.jp2/%s/max/0/default.jpg'
-EXTRA = [141, 143, 147, 224, 225, 273, 275, 279, 285, 287, 291, 297, 299, 303, 465, 467, 471, 473]          # 224 is the page kept for the test
-FULL = sorted({*range(5, 37), *range(37, 588, 3), *EXTRA})
+ROME = 'bub_gb_wd8jyWdVYRYC'                                                # the copy in the Biblioteca Nazionale Centrale, only for the rarest letters
 
 
 def get(job):
@@ -27,7 +27,9 @@ def get(job):
 
 
 def jobs():
-    for n in FULL: yield f'{OUT}/si/{n:04d}.jpg', PAGE.replace('%04d', f'{n:04d}').replace('%s', 'full'), False
+    from rome import PAGES
+    for n in range(5, 587): yield f'{OUT}/si/{n:04d}.jpg', PAGE.replace('%04d', f'{n:04d}').replace('%s', 'full'), False
+    for n in PAGES: yield f'{OUT}/rome/{n:04d}.jpg', PAGE.replace(ITEM, ROME).replace('%04d', f'{n:04d}').replace('%s', 'full'), False
     for n in range(34, 588): yield f'{OUT}/top/{n:04d}.jpg', PAGE.replace('%04d', f'{n:04d}').replace('%s', 'pct:0,5,100,10'), False
     for n in range(5, 591): yield f'{OUT}/ocr/si/{n:04d}.json', f'{HOST}/iiif/3/annotations/{ITEM}/{ITEM}_djvu.xml/{n}.json', True
 

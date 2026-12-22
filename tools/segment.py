@@ -8,6 +8,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pages import *
 
 OUT = 'work/seg'
+ROME = 84 / 66                                                              # the scans of the second copy have 66 px per line: bring them to the size of the first
 
 
 def gutter(st, shape):
@@ -24,9 +25,10 @@ def gutter(st, shape):
 def segment(args):
     copy, page = args
     ink = load_ink(f'scans/{copy}/{page:04d}.jpg')
+    if copy == 'rome': ink = np.clip(cv2.resize(ink, None, fx=ROME, fy=ROME, interpolation=cv2.INTER_CUBIC), 0, 1.2)
     ang = deskew_angle(ink); ink = rotate(ink, ang)
     lab, st, keep = components(ink)
-    if page > 32 and copy == 'si':                                          # facing Greek | Latin columns: keep Latin
+    if page > 32:                                          # facing Greek | Latin columns: keep Latin
         g = gutter(st[keep], ink.shape)
         if g: keep = [i for i in keep if st[i, 0] >= g - 2]
     st_k = st[keep]

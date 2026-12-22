@@ -15,6 +15,9 @@ def page_scale(meta):
     ok = np.ones(len(y), bool)
     for _ in range(5):
         c = np.polyfit(idx[ok], y[ok], 1); r = y - np.polyval(c, idx); ok = np.abs(r) < 3
+        if ok.sum() < 6: break
+    d = np.diff(y); d = d[np.abs(d - p0) < 3]                                  # neighbours only: for pages where a heading breaks the regular leading
+    if (ok.sum() < 6 or abs(c[0] - np.median(d)) > .8) and len(d) >= 6: return float(d.mean()), float(d.std()), idx
     return float(c[0]), float(np.sqrt(np.mean(r[ok] ** 2))), idx
 
 

@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="quotedblright" format="2">
-  <advance width="353"/>
+  <advance width="349"/>
   <unicode hex="201D"/>
   <unicode hex="0022"/>
   <outline>
-    <component base="comma" yOffset="579"/>
-    <component base="comma" xOffset="157" yOffset="579"/>
+    <component base="comma" yOffset="581"/>
+    <component base="comma" xOffset="155" yOffset="581"/>
   </outline>
   <lib>
     <dict>

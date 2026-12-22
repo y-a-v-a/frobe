@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."; mkdir -p scans work
 export OPENBLAS_NUM_THREADS=1
 python3 tools/fetch.py
 python3 tools/segment.py si 5-588
+python3 tools/segment.py rome 160-500                                     # the second copy, only for K, k and Y
 # sorts are named with the templates in research/, which were labelled by eye (cluster.py, seeds.py, research/labels_pass*.txt)
 OPENBLAS_NUM_THREADS=4 python3 tools/label.py front si 6-36
 OPENBLAS_NUM_THREADS=4 python3 tools/label.py body si 37-588
@@ -18,11 +19,14 @@ python3 tools/capital_lines.py
 python3 tools/segment_strips.py
 python3 tools/heads.py                                                    # running heads: folio numerals and the capitals of the heading fount
 python3 tools/colons.py
-python3 tools/register.py 5 si H,H_2,que,que_2,hyphen,hyphen_2,hyphen_3,slash,slash_2,colon
+python3 tools/semicolon.py
+python3 tools/register.py 5 si H,H_2,que,que_2,hyphen,hyphen_2,hyphen_3,slash,slash_2,colon,semicolon
 python3 tools/average.py
 python3 tools/register.py 5 top
 python3 tools/average.py top
 python3 tools/impression.py
+python3 tools/rome.py label
+python3 tools/rome.py average
 python3 tools/halves.py                                                   # precision of the averages
 
 # drawing

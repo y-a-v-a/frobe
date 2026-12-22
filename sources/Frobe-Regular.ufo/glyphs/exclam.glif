@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="exclam" format="2">
-  <advance width="225"/>
+  <advance width="227"/>
   <unicode hex="0021"/>
   <outline>
     <component base="period"/>
-    <component base="slash" xOffset="14" yOffset="255"/>
+    <component base="slash" xOffset="14" yOffset="256"/>
   </outline>
   <lib>
     <dict>

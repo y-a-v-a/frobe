@@ -3,7 +3,8 @@
 Ink map: 0 = bare paper, 1 = solid ink. All later measurements use this map, never raw pixels,
 so uneven lighting and paper tone do not leak into the letterforms.
 """
-import numpy as np, cv2
+import json, os, numpy as np, cv2
+HELD_OUT = {224}                                                            # folio 192, the test page of john.py: segmented there, never measured
 
 
 def load_ink(path):
@@ -66,3 +67,9 @@ def robust_line(x, y, deg=2, tol=2.5, it=8):
 
 def eval_line(f, x):
     return np.polyval(f['c'], (np.asarray(x, float) - f['x0']) / f['sx'])
+
+
+def usable(copy, page):
+    """Segmented, not blank, and not the page kept for the test."""
+    f = f'work/seg/{copy}_{page:04d}.json'
+    return page not in HELD_OUT and os.path.exists(f) and len(json.load(open(f))['lines']) > 3

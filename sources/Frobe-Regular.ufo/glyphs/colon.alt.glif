@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="colon.alt" format="2">
-  <advance width="205"/>
+  <advance width="207"/>
   <outline>
     <component base="period"/>
-    <component base="period" yOffset="302"/>
+    <component base="period" xOffset="5" yOffset="247"/>
   </outline>
   <lib>
     <dict>

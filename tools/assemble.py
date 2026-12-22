@@ -7,6 +7,22 @@ from blobs import PITCH, page_scale
 MIN = defaultdict(lambda: .93); MIN.update({k: .90 for k in 'B F G L R X Z z oe p_ro p_per q_stroke quam rum f_f_i d_hook q_uod Q_z v_er D V M T N H S C K k Y f_l parenleft parenright l_hook d_stroke rum'.split()})
 CASTABLE = 'a e i o u m n p q'.split()
 
+RARE = 'K k X Y Z v_er Q_z parenleft parenright d_stroke'.split()
+
+
+def complete(out):
+    """A letter that printed in two pieces was recognised by the larger one. Of a common letter such prints are outvoted; a rare one needs them all."""
+    at = defaultdict(list)
+    for i in out: at[i['page']].append(i)
+    for c in RARE:
+        v = [i for i in out if i['sort'] == c]; k = lambda i: PITCH / i['s']; W = np.percentile([i['w'] * k(i) for i in v], 80); up = np.percentile([(i['base'] - i['y']) * k(i) for i in v], 80); down = np.percentile([(i['y'] + i['h'] - i['base']) * k(i) for i in v], 80); n = 0
+        for i in v:
+            named = {b for j in at[i['page']] if j is not i and j['sort'][0] not in '?-' for b in j['ids']} | set(i['ids']); x0, x1 = i['x'] - 2, i['x'] + W / k(i) + 2; y0, y1 = i['base'] - up / k(i) - 3, i['base'] + down / k(i) + 3
+            for b, x, y, w, h, a, *_ in json.load(open(f'work/seg/si_{i["page"]:04d}.json'))['blobs']:
+                if b not in named and x >= x0 and x + w <= x1 and y >= y0 and y + h <= y1: i['ids'].append(b); i['right'] = max(i['right'], x + w); n += 1
+        print(c, len(v), 'prints,', n, 'loose pieces')
+
+
 def assemble():
     mk = np.load('work/marks_si.npz'); marks = defaultdict(list)
     for r, l, q in zip(mk['R'], mk['type'], mk['q']):
@@ -61,7 +77,7 @@ def assemble():
             for b in B:
                 if b['c'] == '-': continue
                 out.append(dict(sort=b['c'], page=p, line=j, x=b['x'], y=b['y'], w=b['w'], h=b['h'], area=b['a'], base=b['base'], s=s, ids=b['ids'], score=b['sc'], margin=b['mg'], right=b['r'], dotdx=b.get('dotdx')))
-    pickle.dump(out, open('work/inst.pkl', 'wb')); return out
+    complete(out); pickle.dump(out, open('work/inst.pkl', 'wb')); return out
 
 if __name__ == '__main__':
     I = assemble(); c = Counter(i['sort'] for i in I); print(len(I)); print('  '.join(f'{k}:{v}' for k, v in c.most_common() if '+' not in k and not k.startswith('?')))

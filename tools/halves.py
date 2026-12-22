@@ -22,13 +22,20 @@ if __name__ == '__main__':
     for k, i in enumerate(I):
         if i.get('q', 0) > 0 and i['sort'] not in DROP and (not want or i['sort'] in want): by[i['sort']].append(k)
     from sorts import SORT
+    pick = {}; batches = [[]]
     for s, v in sorted(by.items()):
         if s not in SORT or len(v) < 8: continue
-        q = np.array([I[k]['q'] for k in v]); v = [k for k, x in zip(v, q) if x >= np.percentile(q, 50 if len(v) > 400 else 25)]; rng = np.random.default_rng(3); rng.shuffle(v); v = v[:360]; pg = defaultdict(list)
-        for k in v: pg[I[k]['page']].append((k, I[k]))
-        with ProcessPoolExecutor(4) as ex: S = dict(x for r in ex.map(grab, [(p, w, 'si') for p, w in sorted(pg.items())]) for x in r)
-        a, b = (np.median(np.stack([S[k] for k in h]), axis=0).astype(np.float32) / 200 for h in (v[::2], v[1::2])); g = gap(edge(a), edge(b)); out[s] = [len(v), round(float(np.sqrt((g ** 2).mean()) / 2 ** .5 / 2 ** .5), 2)]
-        if want: cv2.imwrite(f'work/half_{s}.png', np.stack([1 - b, 1 - np.maximum(a, b) * .0 - b * .5 - a * .5, 1 - a], 2).clip(0, 1) * 255); print(s, out[s], 'max', g.max().round(1))
+        q = np.array([I[k]['q'] for k in v]); v = [k for k, x in zip(v, q) if x >= np.percentile(q, 50 if len(v) > 400 else 25)]; rng = np.random.default_rng(3); rng.shuffle(v); pick[s] = v[:360]
+        if sum(len(pick[d]) for d in batches[-1]) > 9000: batches.append([])
+        batches[-1].append(s)
+    for batch in batches:
+        pg = defaultdict(list)
+        for s in batch:
+            for k in pick[s]: pg[I[k]['page']].append((k, I[k]))
+        with ProcessPoolExecutor(3) as ex: S = dict(x for r in ex.map(grab, [(p, w, 'si') for p, w in sorted(pg.items())]) for x in r)
+        for s in batch:
+            v = pick[s]; a, b = (np.median(np.stack([S[k] for k in h]), axis=0).astype(np.float32) / 200 for h in (v[::2], v[1::2])); g = gap(edge(a), edge(b)); out[s] = [len(v), round(float(np.sqrt((g ** 2).mean()) / 2 ** .5 / 2 ** .5), 2)]
+            if want: cv2.imwrite(f'work/half_{s}.png', np.stack([1 - b, 1 - np.maximum(a, b) * .0 - b * .5 - a * .5, 1 - a], 2).clip(0, 1) * 255); print(s, out[s], 'max', g.max().round(1))
     if want: out = {**json.load(open('research/halves.json')), **out}
     json.dump(dict(sorted(out.items())), open('research/halves.json', 'w'), indent=0)
     if not want: print(sorted((v[1], k, v[0]) for k, v in out.items())[-25:])

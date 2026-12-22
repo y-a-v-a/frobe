@@ -1,0 +1,51 @@
+{
+ "B": {
+  "narrow": 118,
+  "wide": 80,
+  "wider_by": 18,
+  "within": 2.0,
+  "between": 3.2
+ },
+ "M": {
+  "narrow": 261,
+  "wide": 124,
+  "wider_by": 25,
+  "within": 1.8,
+  "between": 2.5
+ },
+ "Q": {
+  "narrow": 558,
+  "wide": 160,
+  "wider_by": 46,
+  "within": 2.1,
+  "between": 6.1
+ },
+ "S": {
+  "narrow": 577,
+  "wide": 334,
+  "wider_by": 33,
+  "within": 1.6,
+  "between": 4.0
+ },
+ "p_ro": {
+  "narrow": 242,
+  "wide": 42,
+  "wider_by": 31,
+  "within": 2.7,
+  "between": 5.1
+ },
+ "q_stroke": {
+  "narrow": 212,
+  "wide": 114,
+  "wider_by": 32,
+  "within": 2.1,
+  "between": 5.3
+ },
+ "u": {
+  "narrow": 46832,
+  "wide": 2879,
+  "wider_by": 39,
+  "within": 1.3,
+  "between": 4.5
+ }
+}

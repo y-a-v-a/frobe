@@ -5,7 +5,7 @@
     <key>ascender</key>
     <integer>700</integer>
     <key>capHeight</key>
-    <integer>708</integer>
+    <integer>705</integer>
     <key>descender</key>
     <integer>-300</integer>
     <key>familyName</key>
@@ -46,9 +46,9 @@
     <key>openTypeOS2WidthClass</key>
     <integer>5</integer>
     <key>openTypeOS2WinAscent</key>
-    <integer>758</integer>
+    <integer>756</integer>
     <key>openTypeOS2WinDescent</key>
-    <integer>313</integer>
+    <integer>314</integer>
     <key>postscriptFontName</key>
     <string>Frobe-Regular</string>
     <key>postscriptFullName</key>
@@ -70,6 +70,6 @@
     <key>versionMinor</key>
     <integer>0</integer>
     <key>xHeight</key>
-    <integer>417</integer>
+    <integer>415</integer>
   </dict>
 </plist>

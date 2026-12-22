@@ -24,6 +24,7 @@ def page(a):
     return out
 
 
+SIGNATURE_X = 5.5                                                           # second opinion on the X: heavy stroke of the signature X's in both copies, less the extra ink of those lines, against that of the averaged X
 REF = {'si': 'a b c d e f g h i l m n o p q r s t u I E A V H N longs'.split(), 'top': [c + '.sc' for c in 'ACDEGHILMNOPRSTV']}
 
 
@@ -35,10 +36,18 @@ def measure(copy):
     bypage = defaultdict(list); rng = np.random.default_rng(3)
     for k, i in enumerate(I):
         if i['sort'] in REF[copy] and i.get('q', 0) > .93: bypage[i['page']].append(k)
+    numeral = defaultdict(list)                                             # also the ones too heavily inked to look like the average: leaving those out would hide what is measured here
+    for k, i in enumerate(I):
+        if i['sort'] in ('I', 'V') and i.get('q', 0) > .85: numeral[i['page']].append(k)
     need = {}
     for c in G:
         for k in (ids[c] if len(ids[c]) <= 40 else rng.choice(ids[c], 40, replace=False)):
-            i = I[int(k)]; cand = bypage[i['page']]; d = [abs(I[j]['base'] - i['base']) + .35 * abs(I[j]['x'] - i['x']) for j in cand]; need[(c, int(k))] = [cand[q] for q in np.argsort(d)[:14] if cand[q] != k]
+            i = I[int(k)]; cand = bypage[i['page']]
+            if c == 'X':                                                    # most stand in chapter numbers in the margin: compare with the I and V of the same number, not with the text beside it
+                own = [j for j in numeral[i['page']] if abs(I[j]['base'] - i['base']) < 8 and abs(I[j]['x'] - i['x']) < 160]
+                if own: need[(c, int(k))] = own
+                continue
+            d = [abs(I[j]['base'] - i['base']) + .35 * abs(I[j]['x'] - i['x']) for j in cand]; need[(c, int(k))] = [cand[q] for q in np.argsort(d)[:14] if cand[q] != k]
     use = {j for v in need.values() for j in v}; pages = defaultdict(list)
     for j in use: pages[I[j]['page']].append((j, I[j]))
     g = {}
@@ -48,6 +57,6 @@ def measure(copy):
 
 
 if __name__ == '__main__':
-    res = measure('si'); res.update(measure('top'))
-    res['X'] = 8.7                                                          # measured against the I and V of the same marginal chapter numbers (12 places), not the text beside them
+    res = measure('si'); res.update(measure('top')); print('X from chapter numbers', res['X'])
+    res['X'] = round((res['X'] + SIGNATURE_X) / 2, 2)
     json.dump(dict(sorted(res.items())), open('research/impression.json', 'w'), indent=0); print(sorted(res.items(), key=lambda t: t[1]))

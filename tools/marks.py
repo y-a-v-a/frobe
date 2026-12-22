@@ -2,6 +2,7 @@
 import sys, os, numpy as np, cv2
 from concurrent.futures import ProcessPoolExecutor
 from blobs import *
+from pages import usable
 MW, MH = 60, 44                                                            # window: 60 wide, from 24 to 68 above baseline
 
 def one(cp):
@@ -28,7 +29,7 @@ def classify(F):
 if __name__ == '__main__':
     copy = sys.argv[1]; pages = []
     for r in sys.argv[2:]:
-        s, e = (map(int, r.split('-')) if '-' in r else (int(r), int(r))); pages += [p for p in range(s, e + 1) if os.path.exists(f'work/seg/{copy}_{p:04d}.json')]
+        s, e = (map(int, r.split('-')) if '-' in r else (int(r), int(r))); pages += [p for p in range(s, e + 1) if usable(copy, p)]
     with ProcessPoolExecutor(4) as ex: r = [x for x in ex.map(one, [(copy, p) for p in pages]) if len(x[0])]
     F = np.concatenate([x for x, _ in r]); R = np.concatenate([y for _, y in r]); t, q = classify(F)
     np.savez_compressed(f'work/marks_{copy}.npz', R=R, type=t, q=q); u, c = np.unique(t[q > .8], return_counts=True); print(len(F), 'marks', dict(zip(u, c)), 'unclear', (q <= .8).sum())

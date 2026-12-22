@@ -60,8 +60,8 @@ def main():
     for c in 'KZ': (cs, w), adv = make_small(c, k); to_glyph(glyph(c.lower() + '.sc', None, f'the text capital, scaled to {k:.2f} with its weight restored', adv), cs)
     parts('j.sc', None, 'the small I', [('i.sc',)]); parts('u.sc', None, 'the small V', [('v.sc',)]); parts('w.sc', None, 'two small V side by side', [('v.sc',), ('v.sc',)])
     xh = f['x'].getBounds(f).yMax; p = f['period'].getBounds(f); c = f['comma'].getBounds(f); pw, cw = f['period'].width, f['comma'].width; asc = f['l'].getBounds(f).yMax
-    parts('colon.alt', None, 'two periods, 302 units apart: the colon on scan 577, the only one of its kind', [('period',), ('period', (1, 0, 0, 1, 0, 302))], pw)
-    parts('semicolon', 0x3B, 'comma with a period above it, as high as in the colon; no semicolon was found in the Latin', [('comma',), ('period', (1, 0, 0, 1, (cw - pw) / 2, 234))], cw)
+    parts('colon.alt', None, 'two periods, 247 units apart, as in the clean colons on scans 300 and 335', [('period',), ('period', (1, 0, 0, 1, 5, 247))], pw)
+    f['semicolon'].unicodes = [0x3B, 0x37E]                                   # which is what it is: the Greek question mark
     up = asc - c.yMax; parts('quoteright', 0x2019, 'a raised comma', [('comma', (1, 0, 0, 1, 0, up))], cw)
     parts('quoteleft', 0x2018, 'a raised comma, turned', [('comma', (-1, 0, 0, -1, cw, asc + c.yMin))], cw)
     d = cw * .8; parts('quotedblright', 0x201D, 'two raised commas', [('comma', (1, 0, 0, 1, 0, up)), ('comma', (1, 0, 0, 1, d, up))], cw + d)
