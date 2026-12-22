@@ -233,9 +233,10 @@ A gap analysis put this first: the font could set Latin and English, but not *ca
 
 ## 16. The video
 
-`docs/frobe-video.mp4`, 16.9 seconds, for X: the page, one g from 360 prints, ink and font on top of each other, both spellings, twelve languages, the editor, the address. Made by `tools/video.py` (the pictures of the g, needs the scans) and `tools/video.cjs` (everything else).
+`docs/frobe-video.mp4`, 26.4 seconds, for X: the page, one g from 360 prints, ink and font on top of each other, the O laid over the Q, both spellings, twelve languages, the editor, the address. Made by `tools/video.py` (the pictures of the g, needs the scans) and `tools/video.cjs` (everything else).
 
 - **Nothing in it is mocked up.** The g is the same crop from 360 places in the book, each new print fading into the mean of those before it. The outline drawn over it is the glyph in the font. The editor is the real one, driven by a mouse.
+- **Length.** The first version took 16.9 seconds and was too fast to read. Of the ten seconds added, six went to longer shots and almost four to a new one, the O that is a Q without its tail.
 - **Trade-offs:** 4:5 portrait, because it fills more of a phone than a wide picture, at the cost of narrow borders on a desktop. No sound, so every shot has to explain itself in a caption. The first picture is a complete one, since it can end up as the still. The captions are set in Frobe and avoid w, J and U, which Froben did not have.
 
 ## 17. Open ends
