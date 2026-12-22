@@ -6,7 +6,7 @@ One roman, regular weight, measured from one book: Erasmus's *Novum Instrumentum
 
 Red is the ink of 1516, blue is the font, black is where they agree. The text of this page was not used to make the font.
 
-Nothing was corrected for readability. The outlines are the median of up to 360 prints of each letter, ink spread included. The widths are the widths of Froben's metal, solved from 209,125 pairs of neighboring letters. What he did not have (J, U, W, v, j, colon) is assembled from pieces of what he had.
+Nothing was corrected for readability. The outlines are the median of up to 360 prints of each letter, ink spread included. The widths are the widths of Froben's metal, solved from 209,125 pairs of neighboring letters. What he did not have (J, U, W, v, j, semicolon) is assembled from pieces of what he had.
 
 ## Use
 
@@ -26,7 +26,7 @@ The fonts are in `fonts/`: OTF for the desktop, WOFF2 for the web, TTF for progr
 | `ss02` | contractions: que, quam, qui, quod, per, pro, -rum, -us, -tur, tildes for m and n |
 | `ss03` | the other -rum |
 | `ss04`, `ss06` | steep hyphen, long sloped hyphen |
-| `ss05` | second castings of H and que |
+| `ss05` | second castings of H, que and the colon |
 | `smcp`, `c2sc` | capitals of the heading fount |
 | `dlig` | ae and oe as æ and œ |
 | `salt` | all alternates of a letter |

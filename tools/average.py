@@ -1,10 +1,11 @@
-"""High-resolution median impression per sort. Output work/avg/<sort>.npz: med, mean, lo, hi (ink quantiles), n, and sample crops."""
+"""High-resolution median impression per sort. Output work/avg/<sort>.npz: med, mean, lo, hi (ink quantiles), n, and sample crops.
+usage: average.py [si|top] [sort,sort..]   (with a list: only these are averaged again)"""
 import os, sys, pickle, numpy as np, cv2
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 import register as R
 AOS, MAXN, ALEAD = 6, 360, 24                                             # wider lead than register.LEAD: some tildes overhang far to the left
-DROP = {'quam', 'f_f_i', 'ij-nodots', 'n`', 'o`', 'colon', 'semicolon'}       # misreadings, or Greek
+DROP = {'quam', 'f_f_i', 'ij-nodots', 'n`', 'o`', 'semicolon'}                # misreadings, or Greek
 ONLY = {'K': (141, 145)}                                                      # K has lost its upper arm in the other two signatures
 
 
@@ -26,8 +27,9 @@ if __name__ == '__main__':
         c = i['sort']
         if c in DROP or (copy == 'si' and c.endswith('.sc') and c != 'R_rum.sc') or (c in ONLY and i['page'] not in ONLY[c]): continue
         if i.get('q', 0) > 0: by[i['sort']].append(k)
-    pick = {}
+    only = set(sys.argv[2].split(',')) if len(sys.argv) > 2 else None; pick = {}
     for c, v in by.items():
+        if only and c not in only: continue
         q = np.array([I[k]['q'] for k in v]); n = len(v)
         cut = np.percentile(q, 50 if n > 400 else 25 if n > 12 else 0); v = [k for k, qq in zip(v, q) if qq >= cut]
         if len(v) > MAXN: v = list(rng.choice(v, MAXN, replace=False))
@@ -40,7 +42,7 @@ if __name__ == '__main__':
         for r in ex.map(grab, [(p, v, copy) for p, v in sorted(pages.items())]):
             for k, P in r: st[I[k]['sort']].append((k, P))
     os.makedirs('work/avg', exist_ok=True)
-    if copy == 'si': [os.remove(f'work/avg/{f}') for f in os.listdir('work/avg')]
+    if copy == 'si' and not only: [os.remove(f'work/avg/{f}') for f in os.listdir('work/avg')]
     for c, v in st.items():
         S = np.stack([P for _, P in v]); f = S.astype(np.float32) / 200
         q = np.percentile(S, [15, 50, 85], axis=0) / 200 if len(S) > 2 else np.stack([f.mean(0)] * 3)

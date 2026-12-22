@@ -32,7 +32,7 @@ Surveyed 80+ pages of SI and 22 of ROMA.
 - Ligatures: ct, ſt, ſſ, ff, fl, and ij for a final -ii.
 - Vowels and m n p q with the tilde cast on: ã ẽ ĩ õ ũ m̃ ñ p̃ q̃.
 - Scribal sorts: que, quam, qui ꝗ, quod ꝙ, Quod (a Q with a hook in its tail), per ꝑ, pro ꝓ, ver ꝟ, two forms of -rum (ꝝ and a small capital ꝶ), -us ꝰ, -tur, d and l with a hook, đ.
-- Punctuation: period (a lozenge), comma, question mark, parentheses, and several hyphens, sloped and steep, which stand only at line ends. **There is no colon and no semicolon in the Latin of this book.**
+- Punctuation: period (a lozenge), comma, question mark, parentheses, and several hyphens, sloped and steep, which stand only at line ends. A colon turns up 19 times, a semicolon never (section 6).
 - Old-style numerals, only in the folio numbers, much smaller than one would expect: the 1 is shorter than the x-height.
 
 ## 3. Network and sources: what was and was not used
@@ -78,6 +78,7 @@ Letters in a word stood body against body. So the distance between two neighbors
 - **There were two kinds of H.** In 185 of 261 cases the serifs on the left are cut off flush with the stem and the body is 66 units narrower. The common one is the default `H`; the one with whole serifs is `H.alt` (stylistic set 5).
 - **Two kinds of *que*,** one with a curved foot and one with a flat foot. Same treatment.
 - **There were five kinds of hyphen**, and I first saw only two. Setting an unseen page (folio 192) with the font showed all its hyphens in the wrong place, which led to a separate search through all line ends (`tools/hyphens.py`, 1,803 found): short sloped (560), middle sloped (159), long sloped (146), short steep (367), long steep (571). My first version had averaged different ones together. The short sloped one is now the default hyphen, the long steep one is stylistic set 4, the long sloped one set 6 and also the en dash. All five are in the font under `salt`.
+- **The colon exists after all.** For most of the work this log said the Latin has none. Then I looked again at the linked Jerome page, saw *abuti : nempe*, and searched all lines and running heads for one lozenge above another: 19 finds (`tools/colons.py`), such as *dicẽs:*, *Hic est Christus:*, SECVNDVM MARCVM:. In 18 of them the left half of the upper dot did not print, each time in the same way: a badly cast sort. On the Jerome page the same colon is whole. The 19th, on scan 577, is a different one with clean lozenges set wider apart. **Trade-off:** the default colon has the bitten upper dot, because that is what the book shows; the clean one is in stylistic set 5. The colon hangs about 60 units below the feet of the heading capitals but stands level with the text, so it came from the text case, and the two founts did not share a baseline.
 - **One sort was misread by me.** A Q with a small hook in its tail, found 12 times, I first took for *Quia*. All contexts say *Quod*: *Quod si sal infatuatum* (Luke 14), *Quod si filii* (Romans 8), *Quod si quis non obedit* (2 Thessalonians 3). Once it carries a tilde and means *Quam*.
 - All other letters split into one cloud, not two: one punch each.
 - The two -rum sorts are used side by side for no visible reason. ꝝ is the default, ꝶ is stylistic set 3.
@@ -92,7 +93,7 @@ The font has to survive modern text, but any new drawing would be invention. The
 | v | the y, tail cut at the baseline |
 | w, W | two v, two V, as printers did it |
 | J, U | the I and the V. In 1516 these were the same letter |
-| : ; | period twice; period above comma |
+| ; | comma with a period above it, as high as the upper dot of the colon |
 | ' " and curly quotes | raised commas |
 | ! | long steep hyphen above a period, as the *punctus admirativus* was written |
 | en and em dash | the long sloped hyphen, once and twice |
@@ -109,7 +110,7 @@ Typing modern text gives the letters you typed. The spelling of 1516 is a switch
 - `liga` (on): ct, ſt, ſſ, ff, fl.
 - `ss01` / `hist`: long s except at word ends, u for v, i for j, final ii as ij.
 - `ss02`: scribal contractions (que, quam, qui, quod, Quod, per, pro, -rum, -us, -tur, tilde for m and n). **Trade-off:** Froben's compositors used these to fill lines, not by rule. The feature applies them everywhere, which is denser than any page of the book.
-- `ss03` other -rum, `ss04` steep hyphen, `ss05` second castings, `ss06` long sloped hyphen, `salt` all alternates.
+- `ss03` other -rum, `ss04` steep hyphen, `ss05` second castings (H, que, colon), `ss06` long sloped hyphen, `salt` all alternates.
 - `smcp` / `c2sc`: the capitals of the heading fount. **Trade-off:** calling them small caps is a modern idea. They are a different fount, 0.7 of the height of the text capitals. In the running heads they are spaced by 60 units, so `letter-spacing: .06em` gives the original look.
 - Numerals are at their printed size relative to the text. **Trade-off:** they look small next to the lower case. Scaling them would have been a readability fix.
 - `dlig`: ae and oe become æ and œ. Off by default because the font cannot know that *aer* has two syllables.

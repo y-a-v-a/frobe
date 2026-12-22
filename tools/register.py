@@ -13,9 +13,10 @@ _pg = {}
 
 
 def page(p, copy='si'):
-    if p not in _pg:
-        _pg.clear(); z = np.load(f'work/seg/{copy}_{p:04d}.npz'); _pg[p] = (z['ink'].astype(np.float32) / 255 * 1.2, z['lab'])
-    return _pg[p]
+    if p >= 10000: copy, p = 'top', p - 10000                               # a colon from a running head, see colons.py
+    if (copy, p) not in _pg:
+        _pg.clear(); z = np.load(f'work/seg/{copy}_{p:04d}.npz'); _pg[copy, p] = (z['ink'].astype(np.float32) / 255 * 1.2, z['lab'])
+    return _pg[copy, p]
 
 
 def source(ink, lab, it, m=16):

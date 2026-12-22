@@ -82,6 +82,8 @@
     <string>c_t.glif</string>
     <key>colon</key>
     <string>colon.glif</string>
+    <key>colon.alt</key>
+    <string>colon.alt.glif</string>
     <key>comma</key>
     <string>comma.glif</string>
     <key>d</key>

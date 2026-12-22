@@ -26,7 +26,9 @@ def files(names):
 
 def crop(a):
     """Colour crops from the scan, one em tall and as wide as the sort's window, baseline level."""
-    copy, p, items = a; m = json.load(open(f'work/seg/{copy}_{p:04d}.json')); im = cv2.imread(f'scans/{copy}/{p:04d}.jpg'); h, w = im.shape[:2]
+    copy, p, items = a
+    if p >= 10000: copy, p = 'top', p - 10000
+    m = json.load(open(f'work/seg/{copy}_{p:04d}.json')); im = cv2.imread(f'scans/{copy}/{p:04d}.jpg'); h, w = im.shape[:2]
     if m.get('angle'): im = cv2.warpAffine(im, cv2.getRotationMatrix2D((w / 2, h / 2), m['angle'], 1), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     out = []
     for key, x, y, k, wid in items:                                           # x: glyph origin, y: baseline, k: px per unit
@@ -54,7 +56,7 @@ def evidence(f):
             if n in ('K',): v = [i for i in v if i['page'] in (141, 145)]
             v = [v[j] for j in sorted(rng.choice(len(v), min(10, len(v)), replace=False))]; t['pages'] = []; L = -200 if n in ('tur',) else 0
             for j, i in enumerate(v):
-                k = i['s'] / 1000; X = i['x'] + i['dx'] * i['s'] / 84 - m['left'] * k; Y = i['base'] + i['dy'] * i['s'] / 84 - m['base'] * k * 0; jobs[copy, i['page']].append(((n, j), X, Y, k, g.width)); t['pages'].append(i['page'] if copy == 'si' or i['page'] < 1000 else (i['page'] - 1000) // 50)
+                k = i['s'] / 1000; X = i['x'] + i['dx'] * i['s'] / 84 - m['left'] * k; Y = i['base'] + i['dy'] * i['s'] / 84 - m['base'] * k * 0; jobs[copy, i['page']].append(((n, j), X, Y, k, g.width)); t['pages'].append(i['page'] % 10000 if copy == 'si' or i['page'] < 1000 else (i['page'] - 1000) // 50)
         T[n] = t
     with ProcessPoolExecutor(4) as ex: C = dict(x for r in ex.map(crop, [(c, p, v) for (c, p), v in sorted(jobs.items())]) for x in r)
     for n, t in T.items():

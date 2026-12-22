@@ -24,6 +24,9 @@ def baselines(I, it=6):
     """Alternate: per-line smooth baseline <-> per-sort vertical offset. Returns offsets (pt84) and residuals."""
     off = defaultdict(float); L = defaultdict(list)
     for i in I: L[(i['page'], i['line'])].append(i)
+    for v in L.values():                                                    # heading capitals stand on a higher line than the text: such lines say nothing about text sorts
+        t = sum(not i['sort'].endswith('.sc') and i['sort'] != 'colon' for i in v) < 3
+        for i in v: i['alone'] = t
     for _ in range(it):
         for ln, v in L.items():
             k = v[0]['s'] / PITCH; x = np.array([i['X'] for i in v]); y = np.array([i['Y'] / 1 - off[i['sort']] * k for i in v])
@@ -38,7 +41,8 @@ def baselines(I, it=6):
             b = np.polyval(c, u)
             for i, bb in zip(v, b): i['by'] = bb
         by = defaultdict(list)
-        for i in I: by[i['sort']].append((i['Y'] - i['by']) / (i['s'] / PITCH))
+        for i in I:
+            if not i.get('alone'): by[i['sort']].append((i['Y'] - i['by']) / (i['s'] / PITCH))
         off = defaultdict(float, {c: float(np.median(v)) for c, v in by.items()})
         g = off['n']; off = defaultdict(float, {c: o - g for c, o in off.items()})
     res = {c: float(1.4826 * np.median(np.abs(np.array(v) - np.median(v)))) for c, v in by.items()}
@@ -102,8 +106,8 @@ def heads():
 
 SYM = 'o x l n u H I O M T V A'.split()                                     # letters whose two sides are alike
 
-# never set next to another letter in the book, so the bearings are borrowed from sides of the same shape (left like, right like)
-BORROW = {'k': ('h', 'x'), 'K': ('H', 'R'), 'X': ('A', 'A'), 'Y': ('V', 'V'), 'Z': ('E', 'E')}
+# never (the colon: twice) set next to another letter in the book, so the bearings are borrowed from sides of the same shape (left like, right like)
+BORROW = {'colon': ('period', 'period'), 'k': ('h', 'x'), 'K': ('H', 'R'), 'X': ('A', 'A'), 'Y': ('V', 'V'), 'Z': ('E', 'E')}
 
 
 def report(sorts=None):
@@ -112,7 +116,7 @@ def report(sorts=None):
     for p in Q: cnt['L' + p[1]] += 1; cnt['R' + p[0]] += 1
     good = sorted(c for c in E if not c.startswith('#') and (not c.endswith('.sc') or c == 'R_rum.sc') and c not in BORROW and cnt['L' + c] + cnt['R' + c] >= 4)
     G = set(good); Q = [p for p in Q if p[0] in G and p[1] in G]; a, b, e, sig = solve(Q, good); ix = {c: i for i, c in enumerate(good)}
-    per = defaultdict(list)
+    per = defaultdict(list); cnt = Counter(['L' + p[1] for p in Q] + ['R' + p[0] for p in Q])
     for p, r in zip(Q, e): per['R' + p[0]].append(r); per['L' + p[1]].append(r)
     # a: origin -> right body edge, b: left body edge -> origin
     M = {}
