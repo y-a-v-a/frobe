@@ -40,6 +40,17 @@ Open `web/index.html` in a browser. No server needed.
 - **Evidence**: every letter next to ten random prints of it, with its numbers.
 - **Editor**: change points, curves and spacing on top of the averaged print, with a live preview.
 
+## Host
+
+The repository is the website: no build step, only relative paths. On GitHub Pages:
+
+1. *Settings → Pages → Build and deployment → Source*: **Deploy from a branch**.
+2. Pick the branch and the folder **/ (root)**, then *Save*.
+
+After a minute or so the site is at `https://y-a-v-a.github.io/frobe/`, and every push to that branch updates it. On a free plan the repository has to be public. The site is public in any case.
+
+Any other static host works the same way: upload `index.html`, `web/`, `fonts/`, `LICENSE` and `OFL.txt`. In the hosted editor, edits stay in the visitor's browser; *Save to sources* only appears on the local server.
+
 ## Edit
 
 `web/editor.html` also works straight from disk. Edits stay in that browser until you export them as OTF, WOFF, UFO or JSON.

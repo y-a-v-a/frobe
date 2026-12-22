@@ -4,7 +4,6 @@
  * four pages, and a few lines in each page (inner.js) pass links and files to it. The pages themselves stay as they are. */
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), out = path.resolve(process.argv[2] || 'artifact'), PAGES = { specimen: 'index', making: 'making', evidence: 'evidence', editor: 'editor' };
-const LOG = 'https://github.com/y-a-v-a/frobe/blob/claude/optimistic-feynman-c34x3g/PROGRESS.md';
 await rm(out, { recursive: true, force: true }); await mkdir(out, { recursive: true });
 for (const d of ['data', 'img', 'js']) await cp(path.join(root, 'web', d), path.join(out, d), { recursive: true });
 await cp(path.join(root, 'fonts'), path.join(out, 'fonts'), { recursive: true }); await rm(path.join(out, 'img/overlay.png'), { force: true }); await cp(path.join(root, 'LICENSE'), path.join(out, 'LICENSE.txt'));
@@ -13,7 +12,7 @@ const packs = []; for (const d of ['avg', 'seen']) { const L = (await readdir(pa
 const inline = s => s.replace(/img\/(avg|seen)\/\$\{([^}]+)\}\.webp/g, '${FROBE_IMG.$1[$2]}');
 await writeFile(path.join(out, 'js/editor.js'), inline(await readFile(path.join(out, 'js/editor.js'), 'utf8')));
 await writeFile(path.join(out, 'style.css'), (await readFile(path.join(root, 'web/style.css'), 'utf8')).replaceAll('../fonts/', 'fonts/'));
-for (const [to, from] of Object.entries(PAGES)) await writeFile(path.join(out, to + '.html'), inline(await readFile(path.join(root, 'web', from + '.html'), 'utf8')).replace('<script src="data/font.js">', (to === 'specimen' ? '' : packs.map(p => `<script src="${p}"></script>`).join('')) + '<script src="data/font.js">').replaceAll('../fonts/', 'fonts/').replaceAll('../PROGRESS.md', LOG).replace('<link rel="stylesheet"', '<script src="inner.js"></script>\n<link rel="stylesheet"'));
+for (const [to, from] of Object.entries(PAGES)) await writeFile(path.join(out, to + '.html'), inline(await readFile(path.join(root, 'web', from + '.html'), 'utf8')).replace('<script src="data/font.js">', (to === 'specimen' ? '' : packs.map(p => `<script src="${p}"></script>`).join('')) + '<script src="data/font.js">').replaceAll('../fonts/', 'fonts/').replace('<link rel="stylesheet"', '<script src="inner.js"></script>\n<link rel="stylesheet"'));
 
 await writeFile(path.join(out, 'inner.js'), `/* Runs inside each page: hands links between pages and files to save to the frame around it. */
 { const wait = new Map(); let n = 0;
