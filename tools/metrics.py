@@ -166,7 +166,7 @@ def finish():
     for (c, s), (d, n) in new.items():
         a, b = ('left', 'lsb') if s == 'L' else ('right', 'rsb'); M[c][a] += d; M[c][b] += d; M[c]['f' + s] = n
     d = M['ampersand']['right'] - (E['ampersand'][1] + 0); M['ampersand']['right'] -= d; M['ampersand']['rsb'] = 0.          # always followed by a space: see PROGRESS.md
-    for c in ('hyphen', 'slash'): M[c]['right'] = E[c][1] + M[c]['lsb']; M[c]['rsb'] = M[c]['lsb']                          # only ever at line ends
+    for c in ('hyphen', 'hyphen_2', 'hyphen_3', 'slash', 'slash_2'): M[c]['right'] = E[c][1] + M[c]['lsb']; M[c]['rsb'] = M[c]['lsb']                          # only ever at line ends
     w = M['dotlessi']; M['i~'].update(left=w['left'], lsb=w['left'] + E['i~'][0])
     for c, (l, r) in BORROW.items():
         a, b, o = M[l]['lsb'], M[r]['rsb'], E[c]; M[c] = dict(left=a - o[0], right=b + o[1], lsb=a, rsb=b, nL=0, nR=0, base=off.get(c, 0.), base_sd=res.get(c, 0.), borrowed=f'{l} {r}')

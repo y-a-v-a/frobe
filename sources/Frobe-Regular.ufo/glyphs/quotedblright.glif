@@ -4,8 +4,8 @@
   <unicode hex="201D"/>
   <unicode hex="0022"/>
   <outline>
-    <component base="comma" yOffset="578"/>
-    <component base="comma" xOffset="156.8" yOffset="578"/>
+    <component base="comma" yOffset="579"/>
+    <component base="comma" xOffset="156.8" yOffset="579"/>
   </outline>
   <lib>
     <dict>

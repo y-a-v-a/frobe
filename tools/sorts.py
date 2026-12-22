@@ -19,7 +19,8 @@ SORT.update({
     'd_stroke': ('dcroat', 0x111, 'd with stroke, in qd = quod'), 'l_hook': ('l_er', None, 'l with hook, in epla = epistola, pplo = populo'), 't^': ('tur', None, 't with hook, -tur / ter'), 'v_er': ('ver', 0xA75F, 'ver'), 'Q_z': ('Que', None, 'Q + et, Quia'),
     'H_2': ('H.alt', None, 'second casting of H, with its left serifs whole'), 'que_2': ('que.alt', None, 'second que sort, flat foot'),
     'period': ('period', 0x2E, ''), 'comma': ('comma', 0x2C, ''), 'colon': ('colon', 0x3A, ''), 'semicolon': ('semicolon', 0x3B, ''), 'question': ('question', 0x3F, ''),
-    'parenleft': ('parenleft', 0x28, ''), 'parenright': ('parenright', 0x29, ''), 'dotlessi': ('dotlessi', 0x131, ''), 'hyphen': ('hyphen', 0x2D, 'short sloped hyphen'), 'slash': ('slash', 0x2F, 'steep hyphen used at line ends'),
+    'parenleft': ('parenleft', 0x28, ''), 'parenright': ('parenright', 0x29, ''), 'dotlessi': ('dotlessi', 0x131, ''), 'hyphen': ('hyphen', 0x2D, 'the common short sloped hyphen'), 'hyphen_2': ('hyphen.mid', None, 'sloped hyphen, middle length'), 'hyphen_3': ('hyphen.long', None, 'long sloped hyphen'),
+    'slash': ('slash', 0x2F, 'long steep hyphen; the usual one next to the short sloped one'), 'slash_2': ('slash.short', None, 'short steep hyphen'),
 })
 for d, n in zip('0123456789', 'zero one two three four five six seven eight nine'.split()): SORT['#' + d] = (n, 0x30 + int(d), 'from folio numerals')
 for c in 'ABCDEFGHIKLMNOPQRSTVXYZ': SORT[c + '.sc'] = (c.lower() + '.sc', None, 'capital of the heading fount')

@@ -124,6 +124,8 @@
       <string>f.sc</string>
       <string>g.sc</string>
       <string>h.sc</string>
+      <string>hyphen.long</string>
+      <string>hyphen.mid</string>
       <string>i.sc</string>
       <string>j.sc</string>
       <string>k.sc</string>
@@ -142,6 +144,7 @@
       <string>que.alt</string>
       <string>r.sc</string>
       <string>s.sc</string>
+      <string>slash.short</string>
       <string>t.sc</string>
       <string>tur</string>
       <string>u.sc</string>

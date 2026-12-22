@@ -68,7 +68,7 @@ def main():
     parts('quotedblleft', 0x201C, 'two raised commas, turned', [('comma', (-1, 0, 0, -1, cw, asc + c.yMin)), ('comma', (-1, 0, 0, -1, cw + d, asc + c.yMin))], cw + d)
     f['quoteright'].unicodes = [0x2019, 0x27]; f['quotedblright'].unicodes = [0x201D, 0x22]
     s = f['slash'].getBounds(f); parts('exclam', 0x21, 'the steep hyphen over a period, after the "punctus admirativus" of the time', [('period',), ('slash', (1, 0, 0, 1, (pw - f['slash'].width) / 2 + 24, asc - s.yMax))], pw + 20)
-    f['hyphen'].unicodes = [0x2D, 0x2010, 0xAD]; parts('endash', 0x2013, 'the hyphen', [('hyphen',)]); parts('emdash', 0x2014, 'two hyphens', [('hyphen',), ('hyphen',)])
+    f['hyphen'].unicodes = [0x2D, 0x2010, 0xAD]; parts('endash', 0x2013, 'the long sloped hyphen', [('hyphen.long',)]); parts('emdash', 0x2014, 'two long sloped hyphens', [('hyphen.long',), ('hyphen.long',)])
     for name, uni, src, note in (('tildecomb', 0x303, 'mtilde', 'the stroke of the m-tilde sort'), ('urcomb', 0x1DD1, 'tur', 'the hook of the -tur sort'), ('zigzagcomb', 0x35B, 'tur', 'the hook of the -tur sort')):
         top = max(f[src].contours, key=lambda q: min(p.y for p in q.points)); g = glyph(name, uni, note, 0); xs = [p.x for p in top.points if p.type]; dx = -round((min(xs) + max(xs)) / 2) - 180
         q = top.copy() if hasattr(top, 'copy') else __import__('copy').deepcopy(top); [setattr(p, 'x', p.x + dx) for p in q.points]; g.contours.append(q)

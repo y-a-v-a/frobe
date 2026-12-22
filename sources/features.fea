@@ -6,6 +6,7 @@ languagesystem latn dflt;
          atilde etilde itilde otilde utilde ntilde mtilde ptilde qtilde dotlessi];
 @cap  = [A B C D E F G H I J K L M N O P Q R S T U V W X Y Z];
 @letter = [@low @cap H.alt que.alt c_t longs_t longs_longs f_f f_l ij que quam per pro qui quod rum rum.alt us d_er dcroat l_er tur ver Que];
+@hyphen = [hyphen hyphen.mid hyphen.long slash slash.short];
 @stop = [d t c q g s longs f p b r l];
 
 # scribal marks typed as Unicode sequences go to the sorts that were cast with them
@@ -48,7 +49,7 @@ feature ss02 {
 # --- ss01 / hist: Froben's spelling. One letter for u and v, one for i and j, long s everywhere but at the end of a word.
 lookup spelling_ij { ignore sub i' i' @letter;  sub @letter i' i' by ij;  ignore sub i' j' @letter;  sub @letter i' j' by ij; } spelling_ij;
 lookup spelling_uv { sub v by u;  sub j by i; } spelling_uv;
-lookup spelling_s  { sub s' [@letter hyphen] by longs; } spelling_s;
+lookup spelling_s  { sub s' [@letter @hyphen] by longs; } spelling_s;
 feature ss01 {
     featureNames { name "Spelling of 1516 (long s, u for v, i for j, final ij)"; };
     lookup spelling_ij; lookup spelling_uv; lookup spelling_s;
@@ -58,7 +59,9 @@ feature hist { lookup spelling_ij; lookup spelling_uv; lookup spelling_s; } hist
 # --- digraphs and the second -rum
 feature dlig { sub a e by ae; sub o e by oe; } dlig;
 feature ss03 { featureNames { name "Other -rum"; }; sub rum by rum.alt; } ss03;
-feature ss04 { featureNames { name "Steep line-end hyphen"; }; sub hyphen by slash; } ss04;
+feature ss04 { featureNames { name "Steep hyphen"; }; sub hyphen by slash; } ss04;
+feature ss06 { featureNames { name "Long sloped hyphen"; }; sub hyphen by hyphen.long; } ss06;
+feature salt { sub hyphen from [slash hyphen.long hyphen.mid slash.short]; sub H from [H.alt]; sub que from [que.alt]; sub rum from [rum.alt]; } salt;
 
 # --- heading fount
 feature smcp { sub [a b c d e f g h i j k l m n o p q r s t u v w x y z] by [a.sc b.sc c.sc d.sc e.sc f.sc g.sc h.sc i.sc j.sc k.sc l.sc m.sc n.sc o.sc p.sc q.sc r.sc s.sc t.sc u.sc v.sc w.sc x.sc y.sc z.sc]; } smcp;

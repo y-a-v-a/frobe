@@ -20,7 +20,7 @@ if __name__ == '__main__':
     I = pickle.load(open('work/reg.pkl', 'rb')); by = defaultdict(list); rng = np.random.default_rng(5)
     for k, i in enumerate(I):
         if i.get('q', 0) > .945: by[i['sort']].append(k)
-    by = {c: (v if len(v) <= N else list(rng.choice(v, N, replace=False))) for c, v in by.items() if len(v) >= 60 and c not in ('dotlessi', 'zgreek', 'period', 'comma', 'slash', 'hyphen') and not c.endswith('.sc')}
+    by = {c: (v if len(v) <= N else list(rng.choice(v, N, replace=False))) for c, v in by.items() if len(v) >= 60 and c not in ('dotlessi', 'zgreek', 'period', 'comma', 'slash', 'slash_2', 'hyphen', 'hyphen_2', 'hyphen_3') and not c.endswith('.sc')}
     pages = defaultdict(list)
     for v in by.values():
         for k in v: pages[I[k]['page']].append((k, I[k]))
