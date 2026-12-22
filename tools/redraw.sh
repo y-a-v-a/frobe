@@ -1,6 +1,7 @@
 #!/bin/sh
 # from averaged sorts to fonts (a minute or so)
 set -e
+cd "$(dirname "$0")/.."
 export OPENBLAS_NUM_THREADS=2
 python3 tools/metrics.py
 python3 tools/draw.py

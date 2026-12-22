@@ -671,9 +671,9 @@
   "nodes": 27,
   "borrowed": "O.sc Q"
  },
- "Que": {
+ "Quod": {
   "sort": "Q_z",
-  "note": "Q + et, Quia",
+  "note": "Quod, in all but one case \"Quod si\"",
   "status": "attested",
   "seen": 12,
   "averaged": 12,

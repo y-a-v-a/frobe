@@ -16,7 +16,7 @@ SORT.update({
     'n~': ('ntilde', 0xF1, 'nn, or a contraction'), 'm~': ('mtilde', None, 'mm, or a contraction'), 'p~': ('ptilde', None, 'prae / pre'), 'q~': ('qtilde', None, 'quae / qua'),
     'que': ('que', 0xE8BF, 'que (q + et)'), 'que~': ('quam', None, 'quam (q + et with double tilde)'), 'p_per': ('per', 0xA751, 'per / par'), 'p_ro': ('pro', 0xA753, 'pro'),
     'q_stroke': ('qui', 0xA757, 'qui'), 'q_uod': ('quod', 0xA759, 'quod'), 'rum': ('rum', 0xA75D, '-rum'), 'usmod': ('us', 0xA770, '-us'), 'd_hook': ('d_er', None, 'd with hook, in qd = quod'),
-    'd_stroke': ('dcroat', 0x111, 'd with stroke, in qd = quod'), 'l_hook': ('l_er', None, 'l with hook, in epla = epistola, pplo = populo'), 't^': ('tur', None, 't with hook, -tur / ter'), 'v_er': ('ver', 0xA75F, 'ver'), 'Q_z': ('Que', None, 'Q + et, Quia'),
+    'd_stroke': ('dcroat', 0x111, 'd with stroke, in qd = quod'), 'l_hook': ('l_er', None, 'l with hook, in epla = epistola, pplo = populo'), 't^': ('tur', None, 't with hook, -tur / ter'), 'v_er': ('ver', 0xA75F, 'ver'), 'Q_z': ('Quod', None, 'Quod, in all but one case "Quod si"'),
     'H_2': ('H.alt', None, 'second casting of H, with its left serifs whole'), 'que_2': ('que.alt', None, 'second que sort, flat foot'),
     'period': ('period', 0x2E, ''), 'comma': ('comma', 0x2C, ''), 'colon': ('colon', 0x3A, ''), 'semicolon': ('semicolon', 0x3B, ''), 'question': ('question', 0x3F, ''),
     'parenleft': ('parenleft', 0x28, ''), 'parenright': ('parenright', 0x29, ''), 'dotlessi': ('dotlessi', 0x131, ''), 'hyphen': ('hyphen', 0x2D, 'the common short sloped hyphen'), 'hyphen_2': ('hyphen.mid', None, 'sloped hyphen, middle length'), 'hyphen_3': ('hyphen.long', None, 'long sloped hyphen'),

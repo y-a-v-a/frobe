@@ -5,7 +5,7 @@ languagesystem latn dflt;
 @low  = [a b c d e f g h i j k l m n o p q r s t u v w x y z longs ae oe
          atilde etilde itilde otilde utilde ntilde mtilde ptilde qtilde dotlessi];
 @cap  = [A B C D E F G H I J K L M N O P Q R S T U V W X Y Z];
-@letter = [@low @cap H.alt que.alt c_t longs_t longs_longs f_f f_l ij que quam per pro qui quod rum rum.alt us d_er dcroat l_er tur ver Que];
+@letter = [@low @cap H.alt que.alt c_t longs_t longs_longs f_f f_l ij que quam per pro qui quod rum rum.alt us d_er dcroat l_er tur ver Quod];
 @hyphen = [hyphen hyphen.mid hyphen.long slash slash.short];
 @stop = [d t c q g s longs f p b r l];
 
@@ -22,6 +22,7 @@ feature ccmp {
 # --- ss02: the contractions, only where the book itself makes them. Looked up before the spelling rules, so typed v and s still match.
 lookup contract_words {
     ignore sub @letter q' u' o' d', q' u' o' d' @letter;   sub q' u' o' d' by quod;
+    ignore sub Q' u' o' d' @letter;                        sub Q' u' o' d' by Quod;
     ignore sub @letter q' u' a' m', q' u' a' m' @letter;   sub q' u' a' m' by quam;
     ignore sub @letter q' u' i', q' u' i' @letter;         sub q' u' i' by qui;
     ignore sub q' u' e' @letter;                           sub @letter q' u' e' by que;

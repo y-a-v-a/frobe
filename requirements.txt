@@ -1,0 +1,14 @@
+# to build the font from sources/ (also what "Save to sources" in the editor runs)
+fonttools[woff]>=4.60
+ufoLib2>=0.18
+ufo2ft>=3.5
+skia-pathops>=0.9
+
+# only for measuring the scans again (tools/run.sh)
+numpy>=2.0
+opencv-python-headless>=4.10
+scipy>=1.14
+scikit-image>=0.24
+scikit-learn>=1.5
+numba>=0.61
+uharfbuzz>=0.50

@@ -1,7 +1,8 @@
 """sources/Frobe-Regular.ufo + sources/features.fea -> fonts/Frobe-Regular.{otf,ttf,woff2}"""
 import datetime, json, os, sys, ufoLib2
 from ufo2ft import compileOTF, compileTTF
-from fontTools.ttLib import TTFont
+from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.tables.ttProgram import Program
 VERSION = (1, 0)
 
 
@@ -28,6 +29,9 @@ if __name__ == '__main__':
     f.save(path, overwrite=True); os.makedirs('fonts', exist_ok=True)
     os.environ.setdefault('SOURCE_DATE_EPOCH', str(int(datetime.datetime(2026, 1, 1).timestamp())))
     otf = compileOTF(f, removeOverlaps=True, optimizeCFF=0); otf.save('fonts/Frobe-Regular.otf')
-    ttf = compileTTF(f, removeOverlaps=True); ttf.save('fonts/Frobe-Regular.ttf')
+    ttf = compileTTF(f, removeOverlaps=True)
+    # no hinting, but let rasterizers smooth at every size and keep thin strokes from dropping out
+    gasp = newTable('gasp'); gasp.gaspRange = {0xFFFF: 15}; prep = newTable('prep'); prep.program = Program(); prep.program.fromAssembly(['PUSHW[]', '511', 'SCANCTRL[]', 'PUSHB[]', '4', 'SCANTYPE[]']); ttf['gasp'], ttf['prep'] = gasp, prep
+    ttf.save('fonts/Frobe-Regular.ttf')
     for ext in ('otf',): w = TTFont(f'fonts/Frobe-Regular.{ext}'); w.flavor = 'woff2'; w.save('fonts/Frobe-Regular.woff2')
     print(len(f), 'glyphs', {e: os.path.getsize(f'fonts/Frobe-Regular.{e}') for e in ('otf', 'ttf', 'woff2')}, 'x', f.info.xHeight, 'H', f.info.capHeight)

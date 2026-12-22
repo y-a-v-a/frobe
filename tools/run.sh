@@ -1,7 +1,12 @@
 #!/bin/sh
-# full extraction, from segmented pages to averaged sorts
+# The whole way from the scans to the fonts. Slow, and it wants 8 GB of memory and a few GB of disk. Needs requirements.txt and
+# a case-sensitive file system (H.npz next to h.npz): on macOS use a case-sensitive volume for this folder.
 set -e
+cd "$(dirname "$0")/.."; mkdir -p scans work
 export OPENBLAS_NUM_THREADS=1
+python3 tools/fetch.py
+python3 tools/segment.py si 5-588
+# sorts are named with the templates in research/, which were labelled by eye (cluster.py, seeds.py, research/labels_pass*.txt)
 OPENBLAS_NUM_THREADS=4 python3 tools/label.py front si 6-36
 OPENBLAS_NUM_THREADS=4 python3 tools/label.py body si 37-588
 python3 tools/marks.py si 6-588
