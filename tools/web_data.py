@@ -80,6 +80,53 @@ def athens():
     cv2.imwrite(f'{WEB}/img/athens.webp', im[2278:2388, 1650:2560], [cv2.IMWRITE_WEBP_QUALITY, 82])
 
 
+def level(p):
+    """A scan turned level, in the coordinates of work/seg."""
+    m = json.load(open(f'work/seg/si_{p:04d}.json')); im = cv2.imread(f'scans/si/{p:04d}.jpg'); h, w = im.shape[:2]
+    return cv2.warpAffine(im, cv2.getRotationMatrix2D((w / 2, h / 2), m['angle'], 1), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
+def making(P=501, LINE=33, N=7):
+    """Pictures and numbers for the making-of page: one word on its way from photograph to outline, and the finds."""
+    from castings import split
+    I = pickle.load(open('work/reg.pkl', 'rb')); M = json.load(open('research/metrics.json'))['sorts']; save = lambda n, a, q=82: cv2.imwrite(f'{WEB}/img/{n}.webp', a, [cv2.IMWRITE_WEBP_QUALITY, q]); count = defaultdict(int)
+    for i in I: count[i['sort']] += 1
+    at = lambda i: (i['x'] + i['dx'] * i['s'] / 84 - M[i['sort']]['left'] * i['s'] / 1000, i['base'] + i['dy'] * i['s'] / 84)
+    # the word: photograph, ink, shapes with their places in thousandths of the type size
+    v = sorted((i for i in I if i['page'] == P and i['line'] == LINE and i['x'] > 1200), key=lambda i: i['x'])[:N]; k = float(np.median([i['s'] for i in v])) / 1000; x0, y0 = at(v[0])[0], float(np.median([at(i)[1] for i in v])); box = [-70, -780, 2570, 1040]; z = 1160 / box[2]; blob = {b[0]: b[1:5] for b in json.load(open(f'work/seg/si_{P:04d}.json'))['blobs']}
+    T = np.float32([[k / z, 0, x0 + box[0] * k], [0, k / z, y0 + box[1] * k]]); warp = lambda a: cv2.warpAffine(a, T, (int(box[2] * z), int(box[3] * z)), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP)
+    save('word-photo', warp(level(P))); a = np.clip((warp(np.load(f'work/seg/si_{P:04d}.npz')['ink'].astype(np.float32) / 255 * 1.2) - .12) / .88, 0, 1); r = np.zeros((*a.shape, 4), np.uint8); r[..., 3] = a * 255; r[..., 2] = 255; r[..., 1] = 40; r[..., 0] = 24; save('word-ink', r)
+    word = dict(box=box, scan=P, px=round(k * 1000), shapes=[dict(g=SORT[i['sort']][0], n=count[i['sort']], x=round((at(i)[0] - x0) / k, 1), box=[[round(float(t), 1) for t in ((b[0] - x0) / k, (b[1] - y0) / k, b[2] / k, b[3] / k)] for b in map(blob.get, i['ids'])]) for i in v])
+    # f followed by i, ten places in the book
+    L = defaultdict(list); rng = np.random.default_rng(1516); [L[i['page'], i['line']].append(i) for i in I]; fi = []; off = defaultdict(list)
+    for w in L.values():
+        w.sort(key=lambda i: i['x'])
+        for a, b in zip(w, w[1:]):
+            if a['sort'] in ('f', 'longs', 'f_f') and b['sort'] == 'i' and b['x'] - a['right'] < 9 and min(a.get('q', 0), b.get('q', 0)) > .85:
+                off[a['sort']].append(((at(b)[0] - at(a)[0]) / a['s'] * 1000) - M[a['sort']]['left'] - M[a['sort']]['right'])
+                if a['sort'] == 'f' and min(a['q'], b['q']) > .95: fi.append(a)
+    pick = [fi[j] for j in sorted(rng.choice(len(fi), 10, replace=False))]; save('fi', np.hstack([crop(('si', i['page'], [(0, *at(i), i['s'] / 1000, 440)]))[0][1] for i in pick]), 76); fit = {s: [len(o), round(float(np.median(o)), 1)] for s, o in off.items()}
+    # Quod si, three times; the colon of a running head; three page numbers in a row
+    cut = lambda p, x, y, w, h: level(p)[y:y + h, x:x + w]
+    save('quod', np.vstack([cut(p, x - 26, y - 78, 620, 112) for p, x, y in ((57, 1443, 1386), (375, 1197, 3469), (485, 1899, 1010))])); H = heads(I); save('head', np.hstack([level(p)[b - 92:b + 38, x - 330:x + 40] for p, x, b in H])); save('folios', np.hstack([cut(*f) for f in FOLIO]))
+    # S: how far the next letter stands off; mixes of the case per ten pages
+    n, w = split()['S']; mid = np.median([e for _, e in n]); h, _ = np.histogram([e - mid for _, e in n + w], bins=np.arange(-30, 61, 3)); C = json.load(open('research/cases.json')); B = np.arange(7, 587, 10)
+    mix = {t: [[int(sum(q[0] for q in v[a:a + 10])), int(sum(q[1] for q in v[a:a + 10]))] for a in B] for t, v in C['series'].items()}
+    dump('making', dict(word=word, fit=fit, s=h.tolist(), s0=-30, sw=3, wide=[len(w), len(n) + len(w)], mix=mix, first=7, step=10, paul=[357, 516], found=C['scans']))
+
+
+def heads(I, n=5):
+    """Running heads that end in a colon: page, colon, foot of the capitals; the clearest ones."""
+    L = defaultdict(list); [L[i['page'], i['line']].append(i) for i in I if i['sort'] == 'colon' or i['sort'].endswith('.sc')]; out = []
+    for (p, _), v in L.items():
+        c = [i for i in v if i['sort'] == 'colon']; o = [i for i in v if i['sort'] != 'colon' and c and 0 < c[0]['x'] - i['x'] < 400]
+        if c and len(o) > 3: out.append((c[0].get('q', 0), p, int(c[0]['right']), int(round(np.median([i['base'] for i in o])))))
+    return sorted(t[1:] for t in sorted(out)[-n:])
+
+
+FOLIO = ((515, 2330, 300, 240, 110), (516, 555, 271, 240, 110), (517, 2235, 373, 240, 110))
+
+
 def stack(sort='g', steps=(1, 3, 10, 30, 100, 360)):
     """What averaging does: the median of 1, 3, 10 ... impressions of one letter, taken in random order."""
     from average import grab
@@ -108,5 +155,5 @@ def study():
 
 
 if __name__ == '__main__':
-    os.makedirs(f'{WEB}/data', exist_ok=True); os.makedirs(f'{WEB}/img', exist_ok=True); f = font(); T = evidence(f); john(); athens(); study()
+    os.makedirs(f'{WEB}/data', exist_ok=True); os.makedirs(f'{WEB}/img', exist_ok=True); f = font(); T = evidence(f); john(); athens(); making(); study()
     print(len(T), 'glyphs'); os.system(f'du -sh {WEB}/data {WEB}/img/*; ls {WEB}/img/avg | wc -l')
