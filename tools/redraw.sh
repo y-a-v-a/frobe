@@ -7,5 +7,6 @@ python3 tools/metrics.py
 python3 tools/draw.py
 python3 tools/supplement.py
 python3 tools/build.py
+[ -f research/castings.json ] || python3 tools/castings.py
 python3 tools/web_data.py
 python3 tools/verify.py 8 14 34 190 262

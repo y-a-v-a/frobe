@@ -40,7 +40,7 @@ def crop(a):
 
 
 def evidence(f):
-    hv = json.load(open('research/halves.json')); ev = json.load(open('research/evidence.json')); M = json.load(open('research/metrics.json'))['sorts']; fn = files(f.glyphOrder); back = {v[0]: k for k, v in SORT.items()}; T = {}; rng = np.random.default_rng(1516); jobs = defaultdict(list)
+    hv = json.load(open('research/halves.json')); ev = json.load(open('research/evidence.json')); M = json.load(open('research/metrics.json'))['sorts']; second = json.load(open('research/castings.json')); fn = files(f.glyphOrder); back = {v[0]: k for k, v in SORT.items()}; T = {}; rng = np.random.default_rng(1516); jobs = defaultdict(list)
     for d in ('avg', 'seen'): shutil.rmtree(f'{WEB}/img/{d}', ignore_errors=True); os.makedirs(f'{WEB}/img/{d}')
     I = {'si': pickle.load(open('work/reg.pkl', 'rb')), 'top': pickle.load(open('work/reg_top.pkl', 'rb')), 'rome': pickle.load(open('work/reg_rome.pkl', 'rb'))}; by = {c: defaultdict(list) for c in I}
     for c in I:
@@ -54,7 +54,8 @@ def evidence(f):
             rgba = np.zeros((y1 - y0, x1 - x0, 4), np.uint8); rgba[..., 3] = np.clip(a[y0:y1, x0:x1], 0, 1) * 255; rgba[..., 2] = 255; rgba[..., 1] = 40; rgba[..., 0] = 24   # red ink on nothing
             cv2.imwrite(f'{WEB}/img/avg/{fn[n]}.webp', cv2.resize(rgba, None, fx=.75, fy=.75, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82])
             u = U / AOS; t.update(img=[round(float((x0 - .0) * u - ALEAD * U + m['left']), 1), round(float(R.UP * U - y0 * u - m['base']), 1), round(float((x1 - x0) * u), 1), round(float((y1 - y0) * u), 1)], file=fn[n], seen=e['seen'], avg=e['averaged'], nl=e['left'], nr=e['right'], bor=e.get('borrowed'), fit=e['fit'], err=hv.get(s, [0, round(9.5 / e['averaged'] ** .5, 1)])[1], gain=round(e['gain'], 1), sd=round(e['base_sd'], 1))
-            copy = 'top' if (n.endswith('.sc') or n in ('one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'zero') or not by['si'].get(s)) and by['top'].get(s) else 'si'; v = [(copy, i) for i in by[copy][s]] + ([('rome', i) for i in by['rome'][s]] if s in RARE else [])
+            if s in second: c = second[s]; t['cast'] = [c['wider_by'], round(100 * c['wide'] / (c['wide'] + c['narrow']))]
+            copy = 'top' if (n.endswith('.sc') or n in ('one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'nine.alt', 'zero') or not by['si'].get(s)) and by['top'].get(s) else 'si'; v = [(copy, i) for i in by[copy][s]] + ([('rome', i) for i in by['rome'][s]] if s in RARE else [])
             v = [v[j] for j in sorted(rng.choice(len(v), min(10, len(v)), replace=False))]; t['pages'] = []; L = -200 if n in ('tur',) else 0
             for j, (copy, i) in enumerate(v):
                 k = i['s'] / 1000; X = i['x'] + i['dx'] * i['s'] / 84 - m['left'] * k; Y = i['base'] + i['dy'] * i['s'] / 84 - m['base'] * k * 0; jobs[copy, i['page']].append(((n, j), X, Y, k, g.width)); t['pages'].append(f"Rome {i['page']}" if copy == 'rome' else i['page'] if copy == 'si' or i['page'] < 1000 else (i['page'] - 1000) // 50)

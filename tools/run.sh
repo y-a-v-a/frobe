@@ -23,6 +23,8 @@ python3 tools/semicolon.py
 python3 tools/register.py 5 si H,H_2,que,que_2,hyphen,hyphen_2,hyphen_3,slash,slash_2,colon,semicolon
 python3 tools/average.py
 python3 tools/register.py 5 top
+python3 tools/nines.py                                                    # a turned 6 is not a 9
+python3 tools/register.py 5 top '#9,#9_2'
 python3 tools/average.py top
 python3 tools/impression.py
 python3 tools/rome.py label

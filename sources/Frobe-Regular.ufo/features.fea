@@ -62,7 +62,7 @@ feature dlig { sub a e by ae; sub o e by oe; } dlig;
 feature ss03 { featureNames { name "Other -rum"; }; sub rum by rum.alt; } ss03;
 feature ss04 { featureNames { name "Steep hyphen"; }; sub hyphen by slash; } ss04;
 feature ss06 { featureNames { name "Long sloped hyphen"; }; sub hyphen by hyphen.long; } ss06;
-feature salt { sub hyphen from [slash hyphen.long hyphen.mid slash.short]; sub H from [H.alt]; sub que from [que.alt]; sub rum from [rum.alt]; sub colon from [colon.alt]; } salt;
+feature salt { sub hyphen from [slash hyphen.long hyphen.mid slash.short]; sub H from [H.alt]; sub nine from [nine.alt]; sub que from [que.alt]; sub rum from [rum.alt]; sub colon from [colon.alt]; } salt;
 
 # --- heading fount
 feature smcp { sub [a b c d e f g h i j k l m n o p q r s t u v w x y z] by [a.sc b.sc c.sc d.sc e.sc f.sc g.sc h.sc i.sc j.sc k.sc l.sc m.sc n.sc o.sc p.sc q.sc r.sc s.sc t.sc u.sc v.sc w.sc x.sc y.sc z.sc]; } smcp;
@@ -72,4 +72,4 @@ feature c2sc { sub [A B C D E F G H I J K L M N O P Q R S T U V W X Y Z] by [a.s
 lookup lig_fl { sub f l by f_l; } lig_fl;
 lookup lig { sub c t by c_t;  sub longs t by longs_t;  sub longs longs by longs_longs;  sub f f by f_f; } lig;
 feature liga { lookup lig_fl; lookup lig; } liga;
-feature ss05 { featureNames { name "Second castings (H, que, colon)"; }; sub H by H.alt; sub que by que.alt; sub colon by colon.alt; } ss05;
+feature ss05 { featureNames { name "Second castings (H, que, 9, colon)"; }; sub H by H.alt; sub nine by nine.alt; sub que by que.alt; sub colon by colon.alt; } ss05;

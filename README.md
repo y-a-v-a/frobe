@@ -6,7 +6,7 @@ One roman, regular weight, measured from one book: Erasmus's *Novum Instrumentum
 
 Red is the ink of 1516, blue is the font, black is where they agree. The text of this page was not used to make the font.
 
-Nothing was corrected for readability. The outlines are the median of up to 360 prints of each letter, ink spread included. The widths are the widths of Froben's metal, solved from 209,125 pairs of neighboring letters. What he did not have (J, U, W, v, j, semicolon) is assembled from pieces of what he had.
+Nothing was corrected for readability. The outlines are the median of up to 360 prints of each letter, ink spread included. The widths are the widths of Froben's metal, solved from nearly 500,000 pairs of neighboring letters. What he did not have (J, U, W, v, j) is assembled from pieces of what he had.
 
 ## Use
 
@@ -26,7 +26,7 @@ The fonts are in `fonts/`: OTF for the desktop, WOFF2 for the web, TTF for progr
 | `ss02` | contractions: que, quam, qui, quod, per, pro, -rum, -us, -tur, tildes for m and n |
 | `ss03` | the other -rum |
 | `ss04`, `ss06` | steep hyphen, long sloped hyphen |
-| `ss05` | second castings of H, que and the colon |
+| `ss05` | second castings of H and que, the clean colon, and the 9 that is a turned 6 |
 | `smcp`, `c2sc` | capitals of the heading fount |
 | `dlig` | ae and oe as æ and œ |
 | `salt` | all alternates of a letter |
@@ -57,7 +57,7 @@ node web/serve.mjs                  # http://localhost:1516/web/editor.html
 
 ## Rebuild from the scans
 
-`tools/run.sh` does everything: it downloads the scans, finds and names nearly 300,000 letters, averages them and draws the font. It is slow and needs a case-sensitive file system, which a standard macOS volume is not. You do not need it to change the font.
+`tools/run.sh` does everything: it downloads the scans, finds and names some 700,000 letters, averages them and draws the font. It is slow and needs a case-sensitive file system, which a standard macOS volume is not. You do not need it to change the font.
 
 ## Tests
 
@@ -70,4 +70,4 @@ NODE_PATH=$(npm root -g) node --test web/test/editor.test.cjs      # needs Playw
 
 [PROGRESS.md](PROGRESS.md) has the method, the findings and every trade-off.
 
-Scans: Smithsonian Libraries, through the [Internet Archive](https://archive.org/details/nouuminstrument00eras). A second copy, from the national library in Rome, served as a check. No license has been chosen for the font yet.
+Scans: Smithsonian Libraries, through the [Internet Archive](https://archive.org/details/nouuminstrument00eras). A second copy, from the national library in Rome, served as a check and added prints of K, k and Y. No license has been chosen for the font yet.

@@ -23,5 +23,6 @@ SORT.update({
     'slash': ('slash', 0x2F, 'long steep hyphen; the usual one next to the short sloped one'), 'slash_2': ('slash.short', None, 'short steep hyphen'),
 })
 for d, n in zip('0123456789', 'zero one two three four five six seven eight nine'.split()): SORT['#' + d] = (n, 0x30 + int(d), 'from folio numerals')
+SORT['#9_2'] = ('nine.alt', None, 'a 6 turned upside down; more than half of the nines in the folio numbers are')
 for c in 'ABCDEFGHIKLMNOPQRSTVXYZ': SORT[c + '.sc'] = (c.lower() + '.sc', None, 'capital of the heading fount')
 SORT['R_rum.sc'] = ('rum.alt', 0xA776, 'second -rum sort, a small capital R; mixed freely with the other')

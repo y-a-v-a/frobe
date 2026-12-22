@@ -176,6 +176,8 @@
     <string>n.sc.glif</string>
     <key>nine</key>
     <string>nine.glif</string>
+    <key>nine.alt</key>
+    <string>nine.alt.glif</string>
     <key>ntilde</key>
     <string>ntilde.glif</string>
     <key>o</key>
