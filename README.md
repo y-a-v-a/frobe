@@ -88,3 +88,7 @@ Scans: Smithsonian Libraries, through the [Internet Archive](https://archive.org
 - **The font** is under the [SIL Open Font License 1.1](OFL.txt): `fonts/`, `sources/`, and the copy of the font inside `web/data/font.js`. No font name is reserved.
 - **Everything else** is under the [MIT License](LICENSE): the site and editor in `web/`, the scripts in `tools/`, the measurements in `research/` and the documentation.
 - **The scans** are in the public domain, according to both libraries. The crops of them in `web/img/` stay that way.
+
+---
+
+Opus 5.6 and Vincent Bruijn, December 2026
