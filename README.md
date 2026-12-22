@@ -1,0 +1,73 @@
+# Frobe
+
+One roman, regular weight, measured from one book: Erasmus's *Novum Instrumentum omne*, printed by Johann Froben in Basel in 1516.
+
+![Folio 192 as printed, in red, and the same words set in Frobe, in blue](web/img/overlay.png)
+
+Red is the ink of 1516, blue is the font, black is where they agree. The text of this page was not used to make the font.
+
+Nothing was corrected for readability. The outlines are the median of up to 360 prints of each letter, ink spread included. The widths are the widths of Froben's metal, solved from 209,125 pairs of neighboring letters. What he did not have (J, U, W, v, j, colon) is assembled from pieces of what he had.
+
+## Use
+
+The fonts are in `fonts/`: OTF for the desktop, WOFF2 for the web, TTF for programs that insist.
+
+```css
+@font-face { font-family: Frobe; src: url(Frobe-Regular.woff2) format("woff2"); }
+.page { font: 24px/1 Frobe; font-feature-settings: "ss01"; }
+```
+
+`line-height: 1` is Froben's own setting. Everything historical is a switch, except the ligatures:
+
+| Feature | What it does |
+|---|---|
+| `liga` (on) | ct, ſt, ſſ, ff, fl |
+| `ss01`, `hist` | spelling of 1516: long s, u for v, i for j, final ij |
+| `ss02` | contractions: que, quam, qui, quod, per, pro, -rum, -us, -tur, tildes for m and n |
+| `ss03` | the other -rum |
+| `ss04`, `ss06` | steep hyphen, long sloped hyphen |
+| `ss05` | second castings of H and que |
+| `smcp`, `c2sc` | capitals of the heading fount |
+| `dlig` | ae and oe as æ and œ |
+| `salt` | all alternates of a letter |
+
+## Pages
+
+Open `web/index.html` in a browser. No server needed.
+
+- **Specimen**: type your own text, the title page reset line for line, all characters.
+- **Making of**: how it was measured and what turned up along the way.
+- **Evidence**: every letter next to ten random prints of it, with its numbers.
+- **Editor**: change points, curves and spacing on top of the averaged print, with a live preview.
+
+## Edit
+
+`web/editor.html` also works straight from disk. Edits stay in that browser until you export them as OTF, WOFF, UFO or JSON.
+
+To write changes back into the sources, start the local server first:
+
+```sh
+pip install -r requirements.txt     # first block is enough
+node web/serve.mjs                  # http://localhost:1516/web/editor.html
+```
+
+*Export → Save to sources* then writes the glyphs into `sources/Frobe-Regular.ufo` and rebuilds the fonts. The UFO opens in Glyphs, RoboFont, FontForge or any other font editor too. After editing it there, run `python3 tools/build.py && python3 tools/web_font.py`.
+
+**Careful:** `tools/redraw.sh` and `tools/run.sh` draw all letters again from the measurements and overwrite manual edits.
+
+## Rebuild from the scans
+
+`tools/run.sh` does everything: it downloads the scans, finds and names nearly 300,000 letters, averages them and draws the font. It is slow and needs a case-sensitive file system, which a standard macOS volume is not. You do not need it to change the font.
+
+## Tests
+
+```sh
+node --test web/test/core.test.cjs
+NODE_PATH=$(npm root -g) node --test web/test/editor.test.cjs      # needs Playwright
+```
+
+## More
+
+[PROGRESS.md](PROGRESS.md) has the method, the findings and every trade-off.
+
+Scans: Smithsonian Libraries, through the [Internet Archive](https://archive.org/details/nouuminstrument00eras). A second copy, from the national library in Rome, served as a check. No license has been chosen for the font yet.

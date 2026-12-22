@@ -82,7 +82,7 @@ pre { margin: 14px 0; padding: 16px; background: var(--tint); overflow-x: auto; 
 <script>{
 const $ = s => document.querySelector(s), F = FROBE_FONT, E = FROBE_EVIDENCE, esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 $('#n').textContent = FROBE_STUDY.total.toLocaleString('en-US');
-const p = plate($('#plate'), { to: 1130, off: [26, 15] }); document.fonts.load('80px Frobe').then(() => setTimeout(() => p.glide([5, 3], 1600), 900));
+const p = plate($('#plate'), { to: 1130, off: [26, 15] }); document.fonts.load('80px Frobe').then(() => setTimeout(() => p.glide([0, 0], 1600), 900));
 
 /* tester */
 const TEXTS = { 'John 1': 'In principio erat verbum, & verbum erat apud deum, & deus erat verbum. Hoc erat in principio apud deum. Omnia per ipsum facta sunt, & sine ipso factum est nihil, quod factum est.', Adages: 'Festina lente. Dulce bellum inexpertis. Homo bulla. Ne quid nimis. Nosce teipsum.', English: 'A compositor in Basel lifts the letters from his case one by one, and never sees the book he is making the right way round.', Alphabet: 'abcdefghilmnopqrstuxyz æœ & ABCDEFGHIKLMNOPQRSTVXYZ 1234567890' };
