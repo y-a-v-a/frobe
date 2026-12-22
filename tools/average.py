@@ -3,13 +3,15 @@ import os, sys, pickle, numpy as np, cv2
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 import register as R
-AOS, MAXN = 6, 360
+AOS, MAXN, ALEAD = 6, 360, 24                                             # wider lead than register.LEAD: some tildes overhang far to the left
+DROP = {'quam', 'f_f_i', 'ij-nodots', 'n`', 'o`', 'colon', 'semicolon'}       # misreadings, or Greek
+ONLY = {'K': (141, 145)}                                                      # K has lost its upper arm in the other two signatures
 
 
 def grab(a):
     p, items, copy = a; ink, lab = R.page(p, copy); out = []
     for k, it in items:
-        src, x0, y0 = R.source(ink, lab, it); P = R.warp(src, x0, y0, it, it['W'], it['dx'], it['dy'], os=AOS)
+        src, x0, y0 = R.source(ink, lab, it, m=ALEAD + 4); P = R.warp(src, x0, y0, it, it['W'] + 12, it['dx'], it['dy'], os=AOS, lead=ALEAD)
         core = P[P > .55]; g = np.median(core) if core.size > 50 else 1.
         out.append((k, (np.clip(P / g, 0, 1.25) * 200).astype(np.uint8)))
     return out
@@ -21,6 +23,8 @@ def shape_offset(a, b): return float(np.sum(a) - np.sum(b))
 if __name__ == '__main__':
     copy = sys.argv[1] if len(sys.argv) > 1 else 'si'; I = pickle.load(open(f'work/reg{R.sfx(copy)}.pkl', 'rb')); by = defaultdict(list); rng = np.random.default_rng(7)
     for k, i in enumerate(I):
+        c = i['sort']
+        if c in DROP or (copy == 'si' and c.endswith('.sc') and c != 'R_rum.sc') or (c in ONLY and i['page'] not in ONLY[c]): continue
         if i.get('q', 0) > 0: by[i['sort']].append(k)
     pick = {}
     for c, v in by.items():
@@ -36,6 +40,7 @@ if __name__ == '__main__':
         for r in ex.map(grab, [(p, v, copy) for p, v in sorted(pages.items())]):
             for k, P in r: st[I[k]['sort']].append((k, P))
     os.makedirs('work/avg', exist_ok=True)
+    if copy == 'si': [os.remove(f'work/avg/{f}') for f in os.listdir('work/avg')]
     for c, v in st.items():
         S = np.stack([P for _, P in v]); f = S.astype(np.float32) / 200
         q = np.percentile(S, [15, 50, 85], axis=0) / 200 if len(S) > 2 else np.stack([f.mean(0)] * 3)

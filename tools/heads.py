@@ -15,6 +15,11 @@ def folio(n):
     return ''
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['extra']:                                              # B F Q X Y: read by eye from the front matter lines (work/capblobs.npz)
+        z = np.load('work/capblobs.npz'); T = np.load('research/templates_heads.npz'); keep = [i for i, n in enumerate(T['names']) if n[0] not in 'BFQXY']
+        X = {'B': [5, 9, 15, 22, 24, 68, 114], 'F': [16, 17, 18, 23, 25, 26, 30, 50, 79, 116], 'Q': [7, 8, 40], 'X': [6, 10, 11, 19, 20, 21, 56], 'Y': [1]}
+        A = [(np.clip(z['F'][z['ii'][i]], 0, 1.2) * 200).astype(np.uint8) for c in X for i in X[c]]; N = [c + '.sc' for c in X for i in X[c]]
+        np.savez_compressed('research/templates_heads.npz', T=np.concatenate([T['T'][keep], np.array(A)]), names=np.concatenate([T['names'][keep], N])); sys.exit()
     if sys.argv[1:] == ['templates']:
         z = np.load('work/cl_top.npz'); T = []; N = []
         for c, ids in LAB.items():
@@ -28,7 +33,7 @@ if __name__ == '__main__':
     for p in pages:
         ii = np.where((R[:, 0] == p) & (R[:, 6] > 45))[0]
         if len(ii) == 0: continue
-        w = cv2.imread(f'scans/top/{p:04d}.jpg', 0).shape[1]; ii = ii[np.argsort(R[ii, 2])]; S = folio(p)
+        w = cv2.imread(f'scans/top/{p:04d}.jpg', 0).shape[1]; ii = ii[np.argsort(R[ii, 2])]; S = folio(p) if p < 1000 else ''
         big = [i for i in ii if R[i, 5] > 17 and R[i, 4] > 7 and R[i, 5] < 60]
         grp = big[-len(S):] if p % 2 else big[:len(S)]; ok = len(S) > 0 and len(grp) == len(S)
         if ok:                                                              # the folio must stand apart from the heading and be tight itself
@@ -41,12 +46,13 @@ if __name__ == '__main__':
                 out.append((i, t, float(q)))
         used = {i for i in grp} if ok else set()
         for i in ii:
-            if i not in used and R[i, 2] > .5 * w and best[i] > .92 and cls[i][0] != '#': out.append((i, str(cls[i]), float(best[i])))
+            if i not in used and (p > 1000 or R[i, 2] > .5 * w) and best[i] > (.92 if cls[i][0] not in 'BFQXY' else {'F': .95}.get(cls[i][0], .88)) and cls[i][0] != '#': out.append((i, str(cls[i]), float(best[i])))
     from blobs import load
     inst = []
     for i, c, q in out:
         p, b, x, y, wd, h, a, j, base = R[i]; inst.append(dict(sort=c, copy='top', page=int(p), line=0, x=x, y=y, w=wd, h=h, area=a, base=base, s=83.35, ids=[int(b)], score=q, margin=0, right=x + wd, dotdx=None))
     pickle.dump(inst, open('work/inst_top.pkl', 'wb')); print(len(inst), Counter(i['sort'] for i in inst).most_common(), 'rejected', dict(miss))
+    Z = [i for i, c, q in out if c[0] in 'BFQXY']; sheet([F[i] for i in Z], [f'{cls[i]} {int(R[i, 0])} {best[i]:.2f}' for i in Z], 'work/heads_rare.png')
     M = {}
     for i, c, q in out: M.setdefault(c, []).append(F[i])
     ks = sorted(M); sheet([np.mean(M[c], 0) for c in ks], [f'{c} {len(M[c])}' for c in ks], 'work/heads.png')

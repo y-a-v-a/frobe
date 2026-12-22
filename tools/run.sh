@@ -7,4 +7,12 @@ OPENBLAS_NUM_THREADS=4 python3 tools/label.py body si 37-588
 python3 tools/marks.py si 6-588
 python3 tools/assemble.py
 python3 tools/register.py 5
+python3 tools/register.py 5 si slash
 python3 tools/average.py
+# running heads: folio numerals and the capitals of the heading fount
+python3 tools/capital_lines.py
+python3 tools/segment_strips.py
+python3 tools/heads.py
+python3 tools/register.py 5 top
+python3 tools/average.py top
+python3 tools/impression.py

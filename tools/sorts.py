@@ -18,7 +18,7 @@ SORT.update({
     'q_stroke': ('qui', 0xA757, 'qui'), 'q_uod': ('quod', 0xA759, 'quod'), 'rum': ('rum', 0xA75D, '-rum'), 'usmod': ('us', 0xA770, '-us'), 'd_hook': ('d_er', None, 'd with hook, in qd = quod'),
     'd_stroke': ('dcroat', 0x111, 'd with stroke, in qd = quod'), 'l_hook': ('l_er', None, 'l with hook, in epla = epistola, pplo = populo'), 't^': ('tur', None, 't with hook, -tur / ter'), 'v_er': ('ver', 0xA75F, 'ver'), 'Q_z': ('Que', None, 'Q + et, Quia'),
     'period': ('period', 0x2E, ''), 'comma': ('comma', 0x2C, ''), 'colon': ('colon', 0x3A, ''), 'semicolon': ('semicolon', 0x3B, ''), 'question': ('question', 0x3F, ''),
-    'parenleft': ('parenleft', 0x28, ''), 'parenright': ('parenright', 0x29, ''), 'hyphen': ('hyphen', 0x2D, 'short sloped hyphen'), 'slash': ('slash', 0x2F, 'steep hyphen used at line ends'),
+    'parenleft': ('parenleft', 0x28, ''), 'parenright': ('parenright', 0x29, ''), 'dotlessi': ('dotlessi', 0x131, ''), 'hyphen': ('hyphen', 0x2D, 'short sloped hyphen'), 'slash': ('slash', 0x2F, 'steep hyphen used at line ends'),
 })
 for d, n in zip('0123456789', 'zero one two three four five six seven eight nine'.split()): SORT['#' + d] = (n, 0x30 + int(d), 'from folio numerals')
 for c in 'ABCDEFGHIKLMNOPQRSTVXYZ': SORT[c + '.sc'] = (c.lower() + '.sc', None, 'capital of the heading fount')

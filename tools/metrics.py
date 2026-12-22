@@ -69,3 +69,56 @@ def solve(P, sorts, prior=None, it=12, reg=1e-3):
         x = lsqr(M, np.concatenate([d * s, reg * x]), x0=x, atol=1e-10, btol=1e-10, iter_lim=4000)[0]
         e = d - x[A] - x[n + B]; sig = max(1.4826 * np.median(np.abs(e)), .15); w = 1 / np.maximum(1, np.abs(e) / (1.2 * sig)) * (np.abs(e) < 6 * sig)
     return x[:n], x[n:], e, sig
+
+
+def ink_edges():
+    """Horizontal extent of the 50 % contour of every averaged sort, in pt84 relative to its template origin."""
+    import glob, register as R; from average import AOS, ALEAD
+    out = {}
+    for f in glob.glob('work/avg/*.npz'):
+        z = np.load(f); m = z['med'] > .5; u = np.where(m.sum(0) > 1)[0]; v = np.where(m.sum(1) > 1)[0]
+        if len(u): out[str(z['sort'])] = ((u[0] / AOS) - ALEAD, ((u[-1] + 1) / AOS) - ALEAD, R.UP - v[0] / AOS, R.UP - (v[-1] + 1) / AOS)
+    return out
+
+
+def heads():
+    """Same system for the running heads. Numerals are set solid; capitals carry one constant thin space between all letters."""
+    I = [i for i in pickle.load(open('work/reg_top.pkl', 'rb')) if i.get('q', 0) > .85]; L = defaultdict(list); P = []
+    for i in I: i['X'] = i['x'] / (i['s'] / PITCH) + i['dx']; L[i['page']].append(i)
+    for p, v in L.items():
+        v.sort(key=lambda i: i['X']); P += [(a['sort'], b['sort'], b['X'] - a['X'], (b['x'] - a['right']) * PITCH / a['s']) for a, b in zip(v[:-1], v[1:]) if (a['sort'][0] == '#') == (b['sort'][0] == '#')]
+    # vertical position: median foot of the letters of a line is the baseline
+    off = {}; R = {}
+    for p, v in L.items():
+        cap = [i for i in v if i['sort'][0] != '#' and i['sort'][0] in 'AEHILMNPRT']
+        if len(cap) >= 5:
+            x = np.array([i['x'] for i in cap]); y = np.array([i['base'] + i['dy'] * i['s'] / PITCH for i in cap]); c = np.polyfit(x, y, 1) if np.ptp(x) > 300 else [0, np.median(y)]; R[p] = c
+    by = defaultdict(list)
+    for p, v in L.items():
+        if p in R:
+            for i in v: by[i['sort']].append((i['base'] + i['dy'] * i['s'] / PITCH - np.polyval(R[p], i['x'])) / (i['s'] / PITCH))
+    return P, {c: (float(np.median(v)), float(1.4826 * np.median(np.abs(np.array(v) - np.median(v)))), len(v)) for c, v in by.items()}
+
+
+SYM = 'o x l n u H I O M T V A'.split()                                     # letters whose two sides are alike
+
+# never set next to another letter in the book, so the bearings are borrowed from sides of the same shape (left like, right like)
+BORROW = {'k': ('h', 'x'), 'K': ('H', 'R'), 'X': ('A', 'A'), 'Y': ('V', 'V'), 'Z': ('E', 'E')}
+
+
+def report(sorts=None):
+    I = load(); off, res = baselines(I); P = pairs(I); E = ink_edges(); cnt = Counter()
+    Q = [p for p in P if p[3] < 9]
+    for p in Q: cnt['L' + p[1]] += 1; cnt['R' + p[0]] += 1
+    good = sorted(c for c in E if not c.startswith('#') and not c.endswith('.sc') and c not in BORROW and cnt['L' + c] + cnt['R' + c] >= 4)
+    G = set(good); Q = [p for p in Q if p[0] in G and p[1] in G]; a, b, e, sig = solve(Q, good); ix = {c: i for i, c in enumerate(good)}
+    per = defaultdict(list)
+    for p, r in zip(Q, e): per['R' + p[0]].append(r); per['L' + p[1]].append(r)
+    # a: origin -> right body edge, b: left body edge -> origin
+    M = {}
+    for c in good:
+        l, r, t, d = E[c]; n = min(cnt['L' + c], cnt['R' + c])
+        M[c] = dict(left=b[ix[c]], right=a[ix[c]], lsb=b[ix[c]] + l, rsb=a[ix[c]] - r, nL=cnt['L' + c], nR=cnt['R' + c], base=off.get(c, 0.), base_sd=res.get(c, 0.))
+    g = np.median([(M[c]['rsb'] - M[c]['lsb']) / 2 for c in SYM])
+    for m in M.values(): m['left'] += g; m['lsb'] += g; m['right'] -= g; m['rsb'] -= g
+    return M, E, P, Q, e, sig, off, res, g
