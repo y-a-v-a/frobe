@@ -1,0 +1,70 @@
+# Frobe: how a Basel compositor of 1516 would set the text you type.
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+@low  = [a b c d e f g h i j k l m n o p q r s t u v w x y z longs ae oe
+         atilde etilde itilde otilde utilde ntilde mtilde ptilde qtilde dotlessi];
+@cap  = [A B C D E F G H I J K L M N O P Q R S T U V W X Y Z];
+@letter = [@low @cap c_t longs_t longs_longs f_f f_l ij que quam per pro qui quod rum rum.alt us d_er dcroat l_er tur ver Que];
+@stop = [d t c q g s longs f p b r l];
+
+# scribal marks typed as Unicode sequences go to the sorts that were cast with them
+feature ccmp {
+    sub a tildecomb by atilde;  sub e tildecomb by etilde;  sub i tildecomb by itilde;
+    sub o tildecomb by otilde;  sub u tildecomb by utilde;  sub n tildecomb by ntilde;
+    sub m tildecomb by mtilde;  sub p tildecomb by ptilde;  sub q tildecomb by qtilde;
+    sub que tildecomb by quam;
+    sub t urcomb by tur;        sub t zigzagcomb by tur;
+    sub d zigzagcomb by d_er;   sub l zigzagcomb by l_er;   sub v zigzagcomb by ver;
+} ccmp;
+
+# --- ss02: the contractions, only where the book itself makes them. Looked up before the spelling rules, so typed v and s still match.
+lookup contract_words {
+    ignore sub @letter q' u' o' d', q' u' o' d' @letter;   sub q' u' o' d' by quod;
+    ignore sub @letter q' u' a' m', q' u' a' m' @letter;   sub q' u' a' m' by quam;
+    ignore sub @letter q' u' i', q' u' i' @letter;         sub q' u' i' by qui;
+    ignore sub q' u' e' @letter;                           sub @letter q' u' e' by que;
+    ignore sub t' u' r' @letter;                           sub @letter t' u' r' by tur;
+    ignore sub r' u' m' @letter;                           sub @letter r' u' m' by rum;
+    ignore sub @letter p' e' r', @letter p' r' o';         sub p' e' r' by per;   sub p' r' o' by pro;
+    sub @low p' e' r' by per;
+} contract_words;
+lookup contract_us {
+    ignore sub u' s' @letter;                              sub @letter u' s' by us;
+} contract_us;
+lookup contract_nasal {
+    ignore sub a' m' @letter;  sub a' m' by atilde;  sub a' n' @stop by atilde;
+    ignore sub e' m' @letter;  sub e' m' by etilde;  sub e' n' @stop by etilde;
+    ignore sub i' m' @letter;  sub i' m' by itilde;
+    ignore sub o' m' @letter;  sub o' m' by otilde;  sub o' n' @stop by otilde;
+    ignore sub u' m' @letter;  sub u' m' by utilde;  sub u' n' @stop by utilde;
+    sub n' n' by ntilde;       sub m' m' by mtilde;
+} contract_nasal;
+feature ss02 {
+    featureNames { name "Scribal contractions"; };
+    lookup contract_words; lookup contract_us; lookup contract_nasal;
+} ss02;
+
+# --- ss01 / hist: Froben's spelling. One letter for u and v, one for i and j, long s everywhere but at the end of a word.
+lookup spelling_ij { ignore sub i' i' @letter;  sub @letter i' i' by ij;  ignore sub i' j' @letter;  sub @letter i' j' by ij; } spelling_ij;
+lookup spelling_uv { sub v by u;  sub j by i; } spelling_uv;
+lookup spelling_s  { sub s' [@letter hyphen] by longs; } spelling_s;
+feature ss01 {
+    featureNames { name "Spelling of 1516 (long s, u for v, i for j, final ij)"; };
+    lookup spelling_ij; lookup spelling_uv; lookup spelling_s;
+} ss01;
+feature hist { lookup spelling_ij; lookup spelling_uv; lookup spelling_s; } hist;
+
+# --- digraphs and the second -rum
+feature dlig { sub a e by ae; sub o e by oe; } dlig;
+feature ss03 { featureNames { name "Other -rum"; }; sub rum by rum.alt; } ss03;
+feature ss04 { featureNames { name "Steep line-end hyphen"; }; sub hyphen by slash; } ss04;
+
+# --- heading fount
+feature smcp { sub [a b c d e f g h i j k l m n o p q r s t u v w x y z] by [a.sc b.sc c.sc d.sc e.sc f.sc g.sc h.sc i.sc j.sc k.sc l.sc m.sc n.sc o.sc p.sc q.sc r.sc s.sc t.sc u.sc v.sc w.sc x.sc y.sc z.sc]; } smcp;
+feature c2sc { sub [A B C D E F G H I J K L M N O P Q R S T U V W X Y Z] by [a.sc b.sc c.sc d.sc e.sc f.sc g.sc h.sc i.sc j.sc k.sc l.sc m.sc n.sc o.sc p.sc q.sc r.sc s.sc t.sc u.sc v.sc w.sc x.sc y.sc z.sc]; } c2sc;
+
+# --- the ligatures Froben always used. fi, ffi and long-s + i are not among them: there the hook simply hangs over the i.
+lookup lig_fl { sub f l by f_l; } lig_fl;
+lookup lig    { sub c t by c_t;  sub longs t by longs_t;  sub longs longs by longs_longs;  sub f f by f_f; } lig;
+feature liga { lookup lig_fl; lookup lig; } liga;

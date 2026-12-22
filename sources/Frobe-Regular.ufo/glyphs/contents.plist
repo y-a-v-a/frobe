@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
   <dict>
+    <key>.notdef</key>
+    <string>_notdef.glif</string>
     <key>A</key>
     <string>A_.glif</string>
     <key>B</key>
@@ -20,6 +22,8 @@
     <string>H_.glif</string>
     <key>I</key>
     <string>I_.glif</string>
+    <key>J</key>
+    <string>J_.glif</string>
     <key>K</key>
     <string>K_.glif</string>
     <key>L</key>
@@ -42,8 +46,12 @@
     <string>S_.glif</string>
     <key>T</key>
     <string>T_.glif</string>
+    <key>U</key>
+    <string>U_.glif</string>
     <key>V</key>
     <string>V_.glif</string>
+    <key>W</key>
+    <string>W_.glif</string>
     <key>X</key>
     <string>X_.glif</string>
     <key>Y</key>
@@ -70,6 +78,8 @@
     <string>c.sc.glif</string>
     <key>c_t</key>
     <string>c_t.glif</string>
+    <key>colon</key>
+    <string>colon.glif</string>
     <key>comma</key>
     <string>comma.glif</string>
     <key>d</key>
@@ -88,8 +98,14 @@
     <string>e.sc.glif</string>
     <key>eight</key>
     <string>eight.glif</string>
+    <key>emdash</key>
+    <string>emdash.glif</string>
+    <key>endash</key>
+    <string>endash.glif</string>
     <key>etilde</key>
     <string>etilde.glif</string>
+    <key>exclam</key>
+    <string>exclam.glif</string>
     <key>f</key>
     <string>f.glif</string>
     <key>f.sc</key>
@@ -120,8 +136,14 @@
     <string>ij.glif</string>
     <key>itilde</key>
     <string>itilde.glif</string>
+    <key>j</key>
+    <string>j.glif</string>
+    <key>j.sc</key>
+    <string>j.sc.glif</string>
     <key>k</key>
     <string>k.glif</string>
+    <key>k.sc</key>
+    <string>k.sc.glif</string>
     <key>l</key>
     <string>l.glif</string>
     <key>l.sc</key>
@@ -190,6 +212,14 @@
     <string>qui.glif</string>
     <key>quod</key>
     <string>quod.glif</string>
+    <key>quotedblleft</key>
+    <string>quotedblleft.glif</string>
+    <key>quotedblright</key>
+    <string>quotedblright.glif</string>
+    <key>quoteleft</key>
+    <string>quoteleft.glif</string>
+    <key>quoteright</key>
+    <string>quoteright.glif</string>
     <key>r</key>
     <string>r.glif</string>
     <key>r.sc</key>
@@ -202,6 +232,8 @@
     <string>s.glif</string>
     <key>s.sc</key>
     <string>s.sc.glif</string>
+    <key>semicolon</key>
+    <string>semicolon.glif</string>
     <key>seven</key>
     <string>seven.glif</string>
     <key>six</key>
@@ -216,20 +248,32 @@
     <string>t.sc.glif</string>
     <key>three</key>
     <string>three.glif</string>
+    <key>tildecomb</key>
+    <string>tildecomb.glif</string>
     <key>tur</key>
     <string>tur.glif</string>
     <key>two</key>
     <string>two.glif</string>
     <key>u</key>
     <string>u.glif</string>
+    <key>u.sc</key>
+    <string>u.sc.glif</string>
+    <key>urcomb</key>
+    <string>urcomb.glif</string>
     <key>us</key>
     <string>us.glif</string>
     <key>utilde</key>
     <string>utilde.glif</string>
+    <key>v</key>
+    <string>v.glif</string>
     <key>v.sc</key>
     <string>v.sc.glif</string>
     <key>ver</key>
     <string>ver.glif</string>
+    <key>w</key>
+    <string>w.glif</string>
+    <key>w.sc</key>
+    <string>w.sc.glif</string>
     <key>x</key>
     <string>x.glif</string>
     <key>x.sc</key>
@@ -240,7 +284,11 @@
     <string>y.sc.glif</string>
     <key>z</key>
     <string>z.glif</string>
+    <key>z.sc</key>
+    <string>z.sc.glif</string>
     <key>zero</key>
     <string>zero.glif</string>
+    <key>zigzagcomb</key>
+    <string>zigzagcomb.glif</string>
   </dict>
 </plist>

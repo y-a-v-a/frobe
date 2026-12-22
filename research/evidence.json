@@ -1907,5 +1907,101 @@
   "status": "attested",
   "note": "median of the word spaces",
   "seen": 20748
+ },
+ "j": {
+  "status": "supplement",
+  "note": "head of the i, tail of the ij sort"
+ },
+ "v": {
+  "status": "supplement",
+  "note": "the y without its tail"
+ },
+ "w": {
+  "status": "supplement",
+  "note": "two v side by side, the printers' way of making a w"
+ },
+ "W": {
+  "status": "supplement",
+  "note": "two V side by side"
+ },
+ "J": {
+  "status": "supplement",
+  "note": "the I: one capital served for both letters"
+ },
+ "U": {
+  "status": "supplement",
+  "note": "the V: one capital served for both letters"
+ },
+ "k.sc": {
+  "status": "supplement",
+  "note": "the text capital, scaled to 0.70 with its weight restored"
+ },
+ "z.sc": {
+  "status": "supplement",
+  "note": "the text capital, scaled to 0.70 with its weight restored"
+ },
+ "j.sc": {
+  "status": "supplement",
+  "note": "the small I"
+ },
+ "u.sc": {
+  "status": "supplement",
+  "note": "the small V"
+ },
+ "w.sc": {
+  "status": "supplement",
+  "note": "two small V side by side"
+ },
+ "colon": {
+  "status": "supplement",
+  "note": "two periods; the Latin text of the book has no colon"
+ },
+ "semicolon": {
+  "status": "supplement",
+  "note": "period above comma; in this book only the Greek uses it"
+ },
+ "quoteright": {
+  "status": "supplement",
+  "note": "a raised comma"
+ },
+ "quoteleft": {
+  "status": "supplement",
+  "note": "a raised comma, turned"
+ },
+ "quotedblright": {
+  "status": "supplement",
+  "note": "two raised commas"
+ },
+ "quotedblleft": {
+  "status": "supplement",
+  "note": "two raised commas, turned"
+ },
+ "exclam": {
+  "status": "supplement",
+  "note": "the steep hyphen over a period, after the \"punctus admirativus\" of the time"
+ },
+ "endash": {
+  "status": "supplement",
+  "note": "the hyphen"
+ },
+ "emdash": {
+  "status": "supplement",
+  "note": "two hyphens"
+ },
+ "tildecomb": {
+  "status": "supplement",
+  "note": "the stroke of the m-tilde sort"
+ },
+ "urcomb": {
+  "status": "supplement",
+  "note": "the hook of the -tur sort"
+ },
+ "zigzagcomb": {
+  "status": "supplement",
+  "note": "the hook of the -tur sort"
+ },
+ ".notdef": {
+  "status": "supplement",
+  "note": "empty box"
  }
 }
