@@ -7,7 +7,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), out 
 const LOG = 'https://github.com/y-a-v-a/frobe/blob/claude/optimistic-feynman-c34x3g/PROGRESS.md';
 await rm(out, { recursive: true, force: true }); await mkdir(out, { recursive: true });
 for (const d of ['data', 'img', 'js']) await cp(path.join(root, 'web', d), path.join(out, d), { recursive: true });
-await cp(path.join(root, 'fonts'), path.join(out, 'fonts'), { recursive: true }); await rm(path.join(out, 'img/overlay.png'), { force: true });
+await cp(path.join(root, 'fonts'), path.join(out, 'fonts'), { recursive: true }); await rm(path.join(out, 'img/overlay.png'), { force: true }); await cp(path.join(root, 'LICENSE'), path.join(out, 'LICENSE.txt'));
 // the 250 small pictures of letters go into four scripts, so that the whole thing is a few dozen files
 const packs = []; for (const d of ['avg', 'seen']) { const L = (await readdir(path.join(out, 'img', d))).sort(); for (const half of [0, 1]) { const o = {}; for (const f of L.filter((_, i) => i % 2 === half)) o[f.slice(0, -5)] = 'data:image/webp;base64,' + (await readFile(path.join(out, 'img', d, f))).toString('base64'); packs.push(`data/${d}-${half + 1}.js`); await writeFile(path.join(out, packs.at(-1)), `(window.FROBE_IMG ??= {}).${d} = { ...window.FROBE_IMG.${d}, ...${JSON.stringify(o)} };\n`); } await rm(path.join(out, 'img', d), { recursive: true }); }
 const inline = s => s.replace(/img\/(avg|seen)\/\$\{([^}]+)\}\.webp/g, '${FROBE_IMG.$1[$2]}');

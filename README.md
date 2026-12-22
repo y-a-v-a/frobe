@@ -70,4 +70,10 @@ NODE_PATH=$(npm root -g) node --test web/test/editor.test.cjs      # needs Playw
 
 [PROGRESS.md](PROGRESS.md) has the method, the findings and every trade-off.
 
-Scans: Smithsonian Libraries, through the [Internet Archive](https://archive.org/details/nouuminstrument00eras). A second copy, from the national library in Rome, served as a check and added prints of K, k and Y. No license has been chosen for the font yet.
+Scans: Smithsonian Libraries, through the [Internet Archive](https://archive.org/details/nouuminstrument00eras). A second copy, from the national library in Rome, served as a check and added prints of K, k and Y.
+
+## License
+
+- **The font** is under the [SIL Open Font License 1.1](OFL.txt): `fonts/`, `sources/`, and the copy of the font inside `web/data/font.js`. No font name is reserved.
+- **Everything else** is under the [MIT License](LICENSE): the site and editor in `web/`, the scripts in `tools/`, the measurements in `research/` and the documentation.
+- **The scans** are in the public domain, according to both libraries. The crops of them in `web/img/` stay that way.

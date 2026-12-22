@@ -1,5 +1,5 @@
 """sources/Frobe-Regular.ufo + sources/features.fea -> fonts/Frobe-Regular.{otf,ttf,woff2}"""
-import datetime, json, os, sys, ufoLib2
+import datetime, json, os, shutil, sys, ufoLib2
 from ufo2ft import compileOTF, compileTTF
 from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables.ttProgram import Program
@@ -16,6 +16,7 @@ def info(f):
     i.postscriptFontName = 'Frobe-Regular'; i.postscriptFullName = 'Frobe Regular'; i.postscriptUnderlinePosition = -120; i.postscriptUnderlineThickness = 40
     i.openTypeNameDescription = 'The text roman of Johann Froben, Basel, measured and averaged from the Novum Instrumentum omne of 1516. Outlines follow the printed impression without correction.'
     i.openTypeNameDesigner = 'After the types of Johann Froben, 1516'; i.openTypeOS2FamilyClass = [1, 0]
+    i.copyright = open('OFL.txt').readline().strip(); i.openTypeNameLicense = 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org'; i.openTypeNameLicenseURL = 'https://openfontlicense.org'
 
 
 def order(f, ev):
@@ -26,7 +27,7 @@ if __name__ == '__main__':
     path = sys.argv[1] if len(sys.argv) > 1 else 'sources/Frobe-Regular.ufo'; f = ufoLib2.Font.open(path); ev = json.load(open('research/evidence.json')); info(f); order(f, ev); f.features.text = open('sources/features.fea').read()
     # colour every glyph by origin, so any font editor shows at a glance what is Froben's and what is not
     for g in f: g.markColor = '0.55,0.75,0.55,1' if ev.get(g.name, {}).get('status') == 'attested' else '0.9,0.65,0.35,1'
-    f.save(path, overwrite=True); os.makedirs('fonts', exist_ok=True)
+    f.save(path, overwrite=True); os.makedirs('fonts', exist_ok=True); shutil.copyfile('OFL.txt', 'fonts/OFL.txt')   # the license travels with the fonts
     os.environ.setdefault('SOURCE_DATE_EPOCH', str(int(datetime.datetime(2026, 1, 1).timestamp())))
     otf = compileOTF(f, removeOverlaps=True, optimizeCFF=0); otf.save('fonts/Frobe-Regular.otf')
     ttf = compileTTF(f, removeOverlaps=True)

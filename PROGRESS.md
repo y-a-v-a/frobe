@@ -164,9 +164,15 @@ The first version was finished with one admitted weakness: rare letters that res
 - **Nothing left to find.** I grouped the 26,661 shapes that fit no known letter well and looked at all 256 groups: touching letters, broken letters, folio numerals and Greek. Two looked new and were not (the top of the question mark, and the Greek psi). So the font has every sort of the Latin text that this method can find.
 - **What did not change:** the score on the unseen page, 77 % and 82 %. What is left there is the edge of the ink on one particular page, and no font can predict that.
 
-## 13. Open ends
+## 13. License
 
-- **License.** None chosen. The scans are of a book in the public domain; the outlines are new. Your call.
+- The font is under the SIL Open Font License 1.1, the site and all supporting code under MIT. The license is stated in `OFL.txt` and `LICENSE`, inside the font files, in the UFO and on the pages.
+- **The copyright line** names "The Frobe Project Authors", the usual form for open fonts, so that later contributors are covered. It claims the outlines and the code, not Froben's design, which is in the public domain.
+- **Trade-off:** no reserved font name. With one, nobody could call a changed version Frobe, but that also covers subsets and conversions, which every web font service makes. Without one, a changed font may carry the same name.
+- **The scans:** Smithsonian marks its copy "Public domain", the copy from Rome carries the Public Domain Mark. The crops on the pages are therefore not claimed under either license.
+
+## 14. Open ends
+
 - **Greek.** Half the book. A second font by the same method would be possible.
 - **The big capitals** of the title page and the smaller roman of the *Annotationes* are different types and not included.
 - **Weakest letters**, where a third copy would help most: Y (7 prints), K and k (8), ver and the parentheses (12 or 13), the colon (19). In the heading fount: Q (3) and X (7). The evidence page has a filter for them.

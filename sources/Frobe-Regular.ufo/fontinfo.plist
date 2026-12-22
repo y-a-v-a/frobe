@@ -6,6 +6,8 @@
     <integer>700</integer>
     <key>capHeight</key>
     <integer>705</integer>
+    <key>copyright</key>
+    <string>Copyright 2026 The Frobe Project Authors (https://github.com/y-a-v-a/frobe)</string>
     <key>descender</key>
     <integer>-300</integer>
     <key>familyName</key>
@@ -22,6 +24,10 @@
     <string>The text roman of Johann Froben, Basel, measured and averaged from the Novum Instrumentum omne of 1516. Outlines follow the printed impression without correction.</string>
     <key>openTypeNameDesigner</key>
     <string>After the types of Johann Froben, 1516</string>
+    <key>openTypeNameLicense</key>
+    <string>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org</string>
+    <key>openTypeNameLicenseURL</key>
+    <string>https://openfontlicense.org</string>
     <key>openTypeOS2FamilyClass</key>
     <array>
       <integer>1</integer>
