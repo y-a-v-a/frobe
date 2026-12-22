@@ -5,7 +5,7 @@
   <unicode hex="0022"/>
   <outline>
     <component base="comma" yOffset="579"/>
-    <component base="comma" xOffset="156.8" yOffset="579"/>
+    <component base="comma" xOffset="157" yOffset="579"/>
   </outline>
   <lib>
     <dict>

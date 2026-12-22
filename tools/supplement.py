@@ -50,7 +50,7 @@ def main():
     def parts(name, uni, note, comps, width=None):
         x = 0; g = glyph(name, uni, note, 0); g.width = round(sum(f[c[0]].width for c in comps) if width is None else width)
         for c in comps:
-            base, t = c[0], (c[1] if len(c) > 1 else None); g.getPen().addComponent(base, t or (1, 0, 0, 1, x, 0)); x += f[base].width
+            base, t = c[0], (c[1] if len(c) > 1 else None); g.getPen().addComponent(base, (*t[:4], round(t[4]), round(t[5])) if t else (1, 0, 0, 1, round(x), 0)); x += f[base].width
         return g
     (cs, w), adv = make_j(); to_glyph(glyph('j', 0x6A, 'head of the i, tail of the ij sort', adv), cs)
     (cs, w), adv = make_v(); to_glyph(glyph('v', 0x76, 'the y without its tail', adv), cs)
