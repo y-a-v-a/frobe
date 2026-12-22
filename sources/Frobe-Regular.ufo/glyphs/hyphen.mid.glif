@@ -4,32 +4,29 @@
   <outline>
     <contour>
       <point x="30" y="38" type="curve" smooth="yes"/>
-      <point x="35" y="38"/>
-      <point x="50" y="48"/>
-      <point x="54" y="51" type="curve" smooth="yes"/>
-      <point x="105" y="93"/>
-      <point x="171" y="114"/>
-      <point x="227" y="148" type="curve" smooth="yes"/>
-      <point x="261" y="168"/>
-      <point x="341" y="180"/>
-      <point x="352" y="223" type="curve" smooth="yes"/>
-      <point x="355" y="235"/>
-      <point x="355" y="246"/>
-      <point x="355" y="257" type="curve" smooth="yes"/>
-      <point x="355" y="276"/>
-      <point x="348" y="314"/>
-      <point x="324" y="314" type="curve" smooth="yes"/>
-      <point x="302" y="314"/>
-      <point x="241" y="262"/>
-      <point x="221" y="248" type="curve" smooth="yes"/>
-      <point x="173" y="216"/>
-      <point x="125" y="183"/>
-      <point x="77" y="149" type="curve" smooth="yes"/>
-      <point x="47" y="128"/>
-      <point x="12" y="123"/>
-      <point x="12" y="78" type="curve" smooth="yes"/>
-      <point x="12" y="67"/>
-      <point x="13" y="38"/>
+      <point x="46" y="38"/>
+      <point x="78" y="70"/>
+      <point x="94" y="79" type="curve" smooth="yes"/>
+      <point x="161" y="114"/>
+      <point x="228" y="150"/>
+      <point x="298" y="178" type="curve" smooth="yes"/>
+      <point x="331" y="191"/>
+      <point x="355" y="205"/>
+      <point x="355" y="245" type="curve" smooth="yes"/>
+      <point x="355" y="267"/>
+      <point x="354" y="314"/>
+      <point x="321" y="314" type="curve" smooth="yes"/>
+      <point x="299" y="314"/>
+      <point x="231" y="256"/>
+      <point x="210" y="242" type="curve" smooth="yes"/>
+      <point x="159" y="206"/>
+      <point x="108" y="170"/>
+      <point x="56" y="136" type="curve" smooth="yes"/>
+      <point x="27" y="118"/>
+      <point x="13" y="111"/>
+      <point x="13" y="74" type="curve" smooth="yes"/>
+      <point x="13" y="63"/>
+      <point x="14" y="38"/>
     </contour>
   </outline>
   <lib>

@@ -23,10 +23,13 @@ button, .btn, input, select, textarea { font: inherit; color: inherit }
 button, .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; background: none; border: 1px solid var(--ink); border-radius: 0; cursor: pointer; text-decoration: none; white-space: nowrap }
 button:hover, .btn:hover { background: var(--ink); color: var(--bg) } button[aria-pressed=true], .btn.main { background: var(--ink); color: var(--bg) } button:disabled { opacity: .35; pointer-events: none }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+.night { display: none } :root[data-theme=dark] :is(.day) { display: none } :root[data-theme=dark] .night { display: inline }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .day { display: none } :root:not([data-theme=light]) .night { display: inline } }
 .row { display: flex; flex-wrap: wrap; gap: 8px }
 .red { background: var(--red); color: #0b0b0c } .blue { background: #00b4e6; color: #0b0b0c }
 .plate { position: relative; isolation: isolate; background: var(--bg); overflow: hidden } .plate img, .plate svg { position: absolute; inset: 0; width: 100%; height: auto; display: block }
 .plate .font, .over { mix-blend-mode: var(--mix); fill: var(--blue) } .plate text { font-family: Frobe; fill: var(--blue) }
+@media (max-width: 600px) { .top { gap: 4px 11px; font-size: 14px } .top a:first-child { font-size: 26px } }
 footer { padding: 40px var(--pad) 56px; border-top: 1px solid var(--line) }
 input[type=range] { accent-color: var(--ink); height: 44px; width: 100% }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }

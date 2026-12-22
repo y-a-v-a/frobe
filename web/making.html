@@ -7,12 +7,12 @@
 <meta name="claude:search" content="An illustrated account of how the Frobe typeface was recovered from a book printed in Basel in 1516: averaging hundreds of impressions, measuring the metal behind the spacing, and the odd things that came to light, such as an O that is a Q without its tail. Diagrams in red, blue and black on white.">
 <link rel="stylesheet" href="style.css">
 <style>
-.intro { padding-top: 24px } h1 { font-size: clamp(54px, 9.4vw, 150px); line-height: .92; max-width: 11em; margin-bottom: 36px } h2 + p { margin-top: 20px }
+.intro { padding-top: 24px } h1 { font-size: clamp(54px, 9.4vw, 150px); line-height: .92; max-width: 11em; margin-bottom: 36px } h2 + p { margin-top: 20px } .cols > p + p, .cols > h2 + p { margin-top: 0 }
 .fig { position: relative; isolation: isolate; background: var(--bg) } .fig svg { display: block; width: 100%; height: auto; overflow: visible }
-.ink { fill: var(--red) } .out { fill: var(--blue); mix-blend-mode: var(--mix) } svg text { font: 14px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: var(--ink) } svg .axis { stroke: var(--ink); fill: none } .bar { fill: var(--ink) }
+.ink { fill: var(--red) } .out { fill: var(--blue); mix-blend-mode: var(--mix) } #gaps text, #hyph text { font: 14px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: var(--ink) } svg .axis { stroke: var(--ink); fill: none } .bar { fill: var(--ink) }
 .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 8px } .steps button { min-width: 58px; padding: 0 10px } .big { font: clamp(56px, 8vw, 128px)/1 Frobe, serif; display: block }
 figcaption { margin-top: 14px } .choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 34px clamp(16px, 2.4vw, 40px); margin-top: 40px } .choice h3 { margin-bottom: 4px } .choice p { font-size: 16px }
-.nums { display: flex; flex-wrap: wrap; gap: 26px 60px; margin-top: 30px } .nums .small { max-width: 220px }
+.nums { display: flex; flex-wrap: wrap; gap: 26px 60px; margin-top: 30px } .nums .small { display: block; max-width: 230px }
 .line { border-top: 1px solid var(--line) } #whole { max-width: 1160px; margin: 34px auto 0 } .opts { margin-top: 24px }
 .crops img { display: block; width: auto; height: 158px; max-width: none; margin-bottom: 6px } .crops { overflow-x: auto }
 </style>
@@ -20,19 +20,19 @@ figcaption { margin-top: 14px } .choice { display: grid; grid-template-columns: 
 <body>
 <nav class="top" aria-label="Pages"><a href="index.html">Frobe</a><a href="index.html">Specimen</a><a href="making.html" aria-current="page">Making of</a><a href="evidence.html">Evidence</a><a href="editor.html">Editor</a></nav>
 
-<section class="intro"><h1>No letter in this font was drawn</h1><div class="cols">
+<section class="intro"><h1>Not one letter is invented</h1><div class="cols">
   <p class="s6">Trace one good-looking letter from a 500-year-old page and you trace paper fiber, one squeeze of the press and one worn piece of metal. So this font traces none of them. It asks what hundreds of prints of the same letter have in common.</p>
   <p class="s6">The source is the copy of Erasmus’s <em>Novum Instrumentum omne</em> in the Smithsonian Libraries, printed by Johann Froben in Basel in 1516. From 232 of its pages, <span id="tot"></span> letters were found, named and measured.</p></div></section>
 
 <section class="line"><div class="cols" style="align-items:center">
-  <figure class="s6"><div class="fig" id="stack"></div></figure>
+  <figure class="s6"><div class="fig" id="stack" style="max-width:560px"></div></figure>
   <div class="s6"><h2>One print is an accident. The median is the type.</h2><p>Each print of a letter is laid on the others to a fraction of a pixel. At every point the median decides: ink, if most prints have ink there. Dirt and broken edges disappear. What all prints share, wear included, stays.</p>
     <div class="steps" id="steps" role="group" aria-label="Number of prints averaged"></div><p class="small soft">Prints of the g averaged. Red is the average, the blue line is the outline in the font.</p>
     <div class="nums" id="err"></div></div>
 </div></section>
 
 <section class="line"><div class="cols">
-  <div class="s5"><h2>The gaps give away the metal</h2><p>In a printed word, block stands against block. The distance between two letters is always the right side of one block plus the left side of the next. With enough pairs, that sum can be solved for every single letter.</p><p>It works almost too well. Over <span id="pairs"></span> neighbors, a typical kind of pair is off by <b id="resid"></b> thousandths of the type size. So there was no kerning, and the font has none.</p><p>The gaps between words then turn up at one width, and again at exactly twice that width. The compositor had one kind of space. To fill a line, he put in two.</p></div>
+  <div class="s5"><h2>The gaps betray the metal</h2><p>In a printed word, block stands against block. The distance between two letters is always the right side of one block plus the left side of the next. With enough pairs, that sum can be solved for every single letter.</p><p>It works almost too well. Over <span id="pairs"></span> neighbors, a typical kind of pair is off by <b id="resid"></b> thousandths of the type size. So there was no kerning, and the font has none.</p><p>The gaps between words then turn up at one width, and again at twice that width. The compositor had one kind of space. To fill a line, he put in two.</p></div>
   <figure class="s7"><svg id="gaps" role="img" aria-label="Histogram of the gaps between neighboring letters, with peaks at 0, 140 and 277 thousandths of an em" style="display:block;width:100%;height:380px"></svg><figcaption class="small soft">Gap between neighboring letters after their own widths are taken out, in thousandths of the type size. Bar height on a logarithmic scale.</figcaption></figure>
 </div></section>
 
@@ -43,18 +43,18 @@ figcaption { margin-top: 14px } .choice { display: grid; grid-template-columns: 
 
 <section><div class="cols" style="align-items:center">
   <figure class="s6"><div class="fig" id="hh"></div><figcaption class="small key"><b style="color:var(--red-text)">Red</b>: the rarer H. <b style="color:var(--blue-text)">Blue</b>: the common one.</figcaption></figure>
-  <div class="s6"><h2>Two kinds of H</h2><p>Averaging hides minorities, so every letter was checked for a second version. Almost none has one. The H does: in most, the serifs on the left are cut short and the block is 66 units narrower. About a quarter still have them whole.</p><p>The common one is the default. The other is one click away, as is a second <span class="f" style="font-size:1.5em">&#xE8BF;</span> with a flat foot.</p></div>
+  <div class="s6"><h2>Not every H is the same</h2><p>Averaging hides minorities, so every letter was checked for a second version. Almost none has one. The H does: in most, the serifs on the left are cut short and the block is 66 units narrower. About a quarter still have them whole.</p><p>The common one is the default. The other is one click away, as is a second <span class="f" style="font-size:1.5em">&#xE8BF;</span> with a flat foot.</p></div>
 </div></section>
 
 <section class="line"><div class="cols">
-  <div class="s5"><h2>Five hyphens, not two</h2><p>The first version of the font had two hyphens. Set over a page it had never seen, everything fell into place except the hyphens. A search along every line end turned up <span id="hy"></span> strokes, and they fall into five clumps: two steep kinds, three sloped ones.</p><p>Why five? Perhaps leftovers from other cases. The compositor took whatever came to hand.</p></div>
+  <div class="s5"><h2>Five different hyphens</h2><p>The first version of the font had two hyphens. Set over a page it had never seen, everything fell into place except the hyphens. A search along every line end turned up <span id="hy"></span> strokes, and they fall into five clumps: two steep kinds, three sloped ones.</p><p>Why five? Perhaps leftovers from other cases. The compositor took whatever came to hand.</p></div>
   <figure class="s7"><svg id="hyph" role="img" aria-label="Scatter plot of slope against length of all line-end strokes, in five clusters" style="display:block;width:100%;height:440px"></svg><figcaption class="small soft">One dot per stroke at a line end. Loose dots are dirt and damaged pieces.</figcaption></figure>
 </div></section>
 
-<section class="line"><div class="cols"><h2 class="s6">The test: a page it had never seen</h2><p class="s6">Folio 192 was kept out of the measurements. Its words were typed by hand in Frobe. Only the start of each word is placed on the scan. Everything inside a word comes from the font. Pull the blue layer away to compare.</p></div>
+<section class="line"><div class="cols"><h2 class="s6">The test: a page it had never seen</h2><p class="s6">The text of folio 192 played no part in the measurements. Its words were typed by hand in Frobe. Only the start of each word is placed on the scan. Everything inside a word comes from the font. Pull the blue layer away to compare.</p></div>
   <div class="row opts" role="group" aria-label="Layers" id="layers"></div><div id="whole"></div></section>
 
-<section class="red"><h2>What was decided, and what it costs</h2><div class="choice" id="choice"></div></section>
+<section class="red"><h2>The decisions and their price</h2><div class="choice" id="choice"></div></section>
 
 <section class="line"><p>Every step, with the numbers behind it, is in <a href="../PROGRESS.md">the progress log</a>. The scripts are in the <code>tools</code> folder.</p></section>
 <footer class="small soft"><p>Scans: Smithsonian Libraries, through the Internet Archive (<a href="https://archive.org/details/nouuminstrument00eras">nouuminstrument00eras</a>).</p></footer>
@@ -73,10 +73,10 @@ const ro = new ResizeObserver(() => { gaps(); hyph(); });
 function gaps() {
   const s = $('#gaps'), W = s.clientWidth, H = 380, a = 34, X = v => (v + 40) / 380 * W, top = Math.log10(Math.max(...S.gaps)), Y = v => H - a - Math.log10(Math.max(v, 1)) / top * (H - a - 62); s.setAttribute('viewBox', `0 0 ${W} ${H}`);
   s.innerHTML = S.gaps.map((v, i) => { const x = S.gap0 + i * S.gapw; return x < -40 || x > 336 || v < 2 ? '' : `<rect class="bar" x="${X(x)}" y="${Y(v)}" width="${Math.max(1, X(S.gapw) - X(0) - 1)}" height="${H - a - Y(v)}"/>`; }).join('') + `<path class="axis" d="M0 ${H - a + .5}H${W}"/>` +
-    [[0, 'inside a word', 0], [S.space, 'one space', 1], [2 * S.space, 'two spaces', 1]].map(([v, t, c]) => { const m = Math.max(...S.gaps.filter((_, i) => Math.abs(S.gap0 + i * S.gapw - v) < 12)); return `<text x="${X(v) + (c ? 0 : 12)}" y="${Y(m) - (c ? 12 : -4)}" text-anchor="${c ? 'middle' : 'start'}" ${c ? '' : `dx="${X(12) - X(0)}"`} style="font-weight:700">${t}</text><text x="${X(v)}" y="${H - 10}" text-anchor="middle">${v}</text>`; }).join('');
+    [[0, 'inside a word', 0], [Math.round(S.space), 'one space', 1], [277, 'two spaces', 1]].map(([v, t, c]) => { const m = Math.max(...S.gaps.filter((_, i) => Math.abs(S.gap0 + i * S.gapw - v) < 12)); return `<text x="${X(v) + (c ? 0 : 12)}" y="${Y(m) - (c ? 12 : -4)}" text-anchor="${c ? 'middle' : 'start'}" ${c ? '' : `dx="${X(12) - X(0)}"`} style="font-weight:700">${t}</text><text x="${X(v)}" y="${H - 10}" text-anchor="middle">${v}</text>`; }).join('');
 }
 function hyph() {
-  const s = $('#hyph'), W = s.clientWidth, H = 440, X = v => (v - 160) / 400 * W, Y = v => H - 40 - (v - 12) / 74 * (H - 70); s.setAttribute('viewBox', `0 0 ${W} ${H}`); const lab = [['hyphen', 262, 31, 0, 40], ['hyphen.mid', 368, 32, -14, 48], ['hyphen.long', 448, 30, 8, 52], ['slash.short', 384, 60, -30, 50], ['slash', 488, 72, 14, -26]];
+  const s = $('#hyph'), W = s.clientWidth, H = 440, X = v => (v - 160) / 400 * W, Y = v => H - 40 - (v - 12) / 74 * (H - 70); s.setAttribute('viewBox', `0 0 ${W} ${H}`); const lab = [['hyphen', 262, 31, 0, 40], ['hyphen.mid', 368, 32, -14, 48], ['hyphen.long', 448, 30, 8, 52], ['slash.short', 384, 60, -12, 56], ['slash', 488, 72, 0, 62]];
   s.innerHTML = S.strokes.filter(p => p[1] > 165 && p[1] < 555 && p[0] > 13 && p[0] < 84).map(([a, l]) => `<circle cx="${X(l).toFixed(1)}" cy="${Y(a).toFixed(1)}" r="2.6" fill="var(--ink)" fill-opacity=".34"/>`).join('') + `<path class="axis" d="M.5 0V${H - 40}H${W}"/>` + [200, 300, 400, 500].map(v => `<text x="${X(v)}" y="${H - 20}" text-anchor="middle">${v}</text>`).join('') + [20, 40, 60, 80].map(v => `<text x="8" y="${Y(v) + 5}">${v}°</text>`).join('') + `<text x="${W}" y="${H - 4}" text-anchor="end">length</text><text x="8" y="12">slope</text>` +
     lab.map(([n, l, a, dx, dy]) => `<path transform="translate(${X(l) + dx} ${Y(a) + dy + 40}) scale(.17 -.17)" d="${d(n)}" fill="var(--red)"/>`).join('');
 }

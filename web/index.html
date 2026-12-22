@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Type specimen for Frobe, a revival of the roman type that Johann Froben used in Basel in 1516. Shows the font laid over a scan of the original page, a text tester with historical spelling, a reset title page and the full character set. Black, red and blue on white, like a Swiss poster.">
 <link rel="stylesheet" href="style.css">
 <style>
-.hero { padding-top: 8px; padding-bottom: 0 } .hero h1 { font-size: clamp(110px, 15.6vw, 290px); line-height: .8; margin: .12em 0 auto -.02em } .hero .cols { row-gap: 32px } .hero .s5 { display: flex; flex-direction: column } .hero .lead { margin-top: 36px }
+.hero { padding-top: 8px; padding-bottom: 0 } .hero h1 { font-size: clamp(110px, 18vw, 340px); line-height: .8; margin: .12em 0 .2em -.02em } .hero .abc { font: clamp(28px, 3vw, 52px)/1.04 Frobe, serif; margin-bottom: auto; max-width: none } @media (max-width: 859px) { .hero h1 { font-size: 43vw } } .hero .cols { row-gap: 32px } .hero .s5 { display: flex; flex-direction: column } .hero .lead { margin-top: 36px }
 .hero .lead { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.38 } .hero .row { margin: 26px 0 34px } .key b { font-weight: 700 }
 #plate { max-height: min(84vh, 900px); min-height: 380px }
 #text { display: block; width: 100%; min-height: 4em; padding: .06em 0 .3em; border: 0; border-bottom: 1px solid var(--ink); background: none; font-family: Frobe, serif; line-height: 1; resize: none; overflow: hidden; outline-offset: 8px }
@@ -27,12 +27,13 @@ pre { margin: 14px 0; padding: 16px; background: var(--tint); overflow-x: auto; 
 <section class="hero"><div class="cols">
   <div class="s5">
     <h1>Frobe</h1>
+    <p class="abc" aria-hidden="true">abcdefghiklmnopqrſstuxyzæœ& ſſ ſt ct ﬀ ﬂ ĳ ã ẽ ĩ õ ũ m̃ ñ p̃ ꝑ ꝓ ꝗ ꝙ ꝝ ꝟ ꝰ</p>
     <p class="lead">The roman that Johann Froben used in Basel in 1516, measured from <span id="n"></span> printed letters of Erasmus’s <em>Novum Instrumentum</em>. One weight, no corrections: ink spread, uneven stems and all.</p>
     <div class="row" style="margin-bottom:0"><a class="btn main" href="../fonts/Frobe-Regular.otf" download>Download OTF</a><a class="btn" href="../fonts/Frobe-Regular.woff2" download>WOFF2</a><a class="btn" href="../fonts/Frobe-Regular.ttf" download>TTF</a></div>
   </div>
   <figure class="s7">
     <div id="plate"></div>
-    <figcaption class="small key" style="padding:12px 0 28px"><b style="color:var(--red-text)">Red</b> is the ink of 1516, folio 192, the opening of John. <b style="color:var(--blue-text)">Blue</b> is the same text typed in Frobe. Black is where they agree. Drag the blue layer. This page was not used to make the font.</figcaption>
+    <figcaption class="small key" style="padding:12px 0 28px"><b style="color:var(--red-text)">Red</b> is the ink of 1516, folio 192, the opening of John. <b style="color:var(--blue-text)">Blue</b> is the same text typed in Frobe. <span class="day">Black</span><span class="night">White</span> is where they agree. Drag the blue layer. This text was not used to make the font.</figcaption>
   </figure>
 </div></section>
 
@@ -55,9 +56,9 @@ pre { margin: 14px 0; padding: 16px; background: var(--tint); overflow-x: auto; 
 
 <section class="sizes" id="sizes"></section>
 
-<section style="border-top:1px solid var(--line)"><h2>What the case holds</h2><p style="margin:18px 0 40px">Black letters come from the book. <span style="color:var(--blue-text)">Blue ones</span> did not exist in Froben’s case and are assembled from parts of his letters. Pick one to see its evidence.</p><div id="set"></div></section>
+<section style="border-top:1px solid var(--line)"><h2>Inside the case</h2><p style="margin:18px 0 40px"><span class="day">Black</span><span class="night">White</span> letters come from the book. <span style="color:var(--blue-text)">Blue ones</span> did not exist in Froben’s case and are assembled from parts of his letters. Pick one to see its evidence.</p><div id="set"></div></section>
 
-<section class="blue"><h2>How a compositor of 1516 types</h2><div class="pairs" id="pairs"></div></section>
+<section class="blue"><h2>Typing like a compositor of 1516</h2><div class="pairs" id="pairs"></div></section>
 
 <section><div class="cols"><div class="s6"><h2>Use it</h2>
 <p style="margin-top:18px">Historical spelling is off by default, so what you type is what you get. Switch it on per element:</p>

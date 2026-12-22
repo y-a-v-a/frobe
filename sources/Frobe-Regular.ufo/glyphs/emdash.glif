@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="emdash" format="2">
-  <advance width="826"/>
+  <advance width="830"/>
   <unicode hex="2014"/>
   <outline>
     <component base="hyphen.long"/>
-    <component base="hyphen.long" xOffset="413"/>
+    <component base="hyphen.long" xOffset="415"/>
   </outline>
   <lib>
     <dict>
