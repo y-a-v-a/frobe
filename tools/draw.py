@@ -4,6 +4,7 @@ Every outline is the 50 % ink edge of the median impression. Nothing is straight
 """
 import glob, json, sys, numpy as np, cv2, ufoLib2
 from concurrent.futures import ProcessPoolExecutor
+import accents
 from outline import contours, area, fit
 from average import AOS, ALEAD
 import register as R
@@ -60,6 +61,7 @@ if __name__ == '__main__':
             to_glyph(g, cs); z = np.load([f for q, f, _, _ in jobs if q == s][0])
             ev[name] = dict(sort=s, note=note, status='attested', seen=int(z['total']), averaged=int(z['n']), left=m['nL'], right=m['nR'], lsb=m['lsb'], rsb=m['rsb'], base_sd=m['base_sd'], gain=G.get(s, 0.), fit=round(w, 2), nodes=sum(map(len, cs)), borrowed=m.get('borrowed'))
     sp = font.newGlyph('space'); sp.width = round(M['space']); sp.unicodes = [32, 0xA0]; ev['space'] = dict(status='attested', note='median of the word spaces', seen=20748)
+    accents.draw(font, ev, outline, to_glyph)                                 # the Greek accents and the mu
     font.save('sources/Frobe-Regular.ufo', overwrite=True); json.dump(ev, open('research/evidence.json', 'w'), indent=1)
     print(len(font), 'glyphs, worst fit', max(e.get('fit', 0) for e in ev.values()), 'nodes', sum(e.get('nodes', 0) for e in ev.values()))
     b = {g.name: g.getBounds(font) for g in font if len(g.contours)}

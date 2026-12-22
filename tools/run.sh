@@ -26,6 +26,11 @@ python3 tools/register.py 5 top
 python3 tools/nines.py                                                    # a turned 6 is not a 9
 python3 tools/register.py 5 top '#9,#9_2'
 python3 tools/average.py top
+python3 tools/greek.py find                                               # the accents and the mu of the facing Greek
+python3 tools/greek.py label
+python3 tools/greek.py more
+python3 tools/register.py 4 greek
+python3 tools/average.py greek
 python3 tools/impression.py
 python3 tools/rome.py label
 python3 tools/rome.py average

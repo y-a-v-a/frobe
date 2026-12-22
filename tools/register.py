@@ -14,7 +14,7 @@ _pg = {}
 
 def page(p, copy='si'):
     if (copy, p) not in _pg:
-        _pg.clear(); z = np.load(f'work/seg/{copy}_{p:04d}.npz'); _pg[copy, p] = (z['ink'].astype(np.float32) / 255 * 1.2, z['lab'])
+        _pg.clear(); z = np.load(f'work/seg/{"si" if copy == "greek" else copy}_{p:04d}.npz'); _pg[copy, p] = (z['ink'].astype(np.float32) / 255 * 1.2, z['lab'])
     return _pg[copy, p]
 
 
