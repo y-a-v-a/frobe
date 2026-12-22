@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ogonek" format="2">
-  <advance width="227"/>
+  <advance width="235"/>
   <unicode hex="02DB"/>
   <outline>
-    <component base="ogonekcomb" xOffset="379"/>
+    <component base="ogonekcomb" xOffset="387"/>
   </outline>
   <lib>
     <dict>

@@ -5,7 +5,7 @@
   <outline>
     <component base="hyphen.long" xScale="0.859" xyScale="-0.513" yxScale="0.513" yScale="0.859" xOffset="-53" yOffset="115"/>
     <component base="dotaccentcomb" xOffset="460" yOffset="-205"/>
-    <component base="dotaccentcomb" xOffset="460" yOffset="-431"/>
+    <component base="dotaccentcomb" xOffset="460" yOffset="-432"/>
   </outline>
   <lib>
     <dict>

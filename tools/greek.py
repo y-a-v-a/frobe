@@ -1,7 +1,9 @@
 """The accents of the Greek type, which faces the Latin on every page: marks above (and hooks below) the Greek letters.
 greek.py find     every loose mark in the Greek column -> work/greek.npz (patches and places)
 greek.py label    names letter and accent with research/greek_templates.npz (means of clusters named by eye) -> work/inst_greek.pkl
-then register.py 5 greek and average.py greek, as for the Latin. A letter and its accent are one sort: over the same letter the accent does not move.
+                  (one letter with one accent can be several sorts: a_smooth, a_smooth_2 ...) and says so in research/greek_versions.json
+then register.py 4 greek and average.py greek, as for the Latin
+greek.py compare  checks those versions by shape: letters and accents of two averages laid over each other
 """
 import sys, json, pickle, numpy as np, cv2
 from collections import defaultdict, Counter
@@ -55,8 +57,8 @@ def pairs(a):
         for u, v, a, b in ((x, y, w, h), r[2:6]):
             q = Q[int(v) - y0:int(v + b) - y0, int(u) - x0:int(u + a) - x0]; q = q[q > 0]; ids.append(int(np.bincount(q).argmax()) if q.size else 0)
         if 0 in ids or ids[0] == ids[1]: continue
-        part = [S * cv2.dilate((Q == i).astype(np.float32), np.ones((3, 3))) for i in ids]; L, X, _ = centred(part[0], c, 64, 72, y=r[7] - y0 - 44 * c); A, U, V = centred(part[1], c, 40, 48)
-        out.append((L.ravel(), A.ravel(), dict(page=p, line=int(r[15]), x=int(min(x, r[2])), y=int(min(y, r[3])), right=int(max(x + w, r[2] + r[4])), base=float(r[7]), s=float(r[8]), ids=ids, off=((U - X) * k, (r[7] - y0 - V) * k))))
+        part = [S * cv2.dilate((Q == i).astype(np.float32), np.ones((3, 3))) for i in ids]; L, X, Y = centred(part[0], c, 64, 72, y=r[7] - y0 - 44 * c); A, U, V = centred(part[1], c, 40, 48)
+        out.append((L.ravel(), A.ravel(), dict(page=p, line=int(r[15]), x=int(min(x, r[2])), y=int(min(y, r[3])), right=int(max(x + w, r[2] + r[4])), base=float(r[7]), s=float(r[8]), ids=ids, off=((U - X) * k, (Y - V) * k))))
     return out
 
 
@@ -68,9 +70,39 @@ def label():
             if not o: continue
             a, b = (unit(np.array([t[n] for t in o], np.float32)) for n in (0, 1)); a, b = a @ tl.T, b @ ta.T; n = Counter(t[2]['ids'][0] for t in o)
             for t, u, v in zip(o, a, b): t[2].update(sort=f"{T['letter_names'][u.argmax()]}_{T['mark_names'][v.argmax()]}", ql=float(u.max()), qa=float(v.max()), alone=n[t[2]['ids'][0]] == 1); I.append(t[2])
-    ok = [i for i in I if i['alone'] and i['ql'] > .9 and i['qa'] > .85 and '?' not in i['sort']]; json.dump(dict(sorted(Counter(i['sort'] for i in ok).items())), open('research/greek.json', 'w'), indent=0); by = defaultdict(list); rng = np.random.default_rng(2)
+    ok = [i for i in I if i['alone'] and i['ql'] > .9 and i['qa'] > .85 and '?' not in i['sort']]; by = defaultdict(list); rng = np.random.default_rng(2); found = {}
     for i in ok: by[i['sort']].append(i)
+    np.savez('work/greek_off.npz', **{s: np.array([i['off'] for i in v]) * 1000 / PITCH for s, v in by.items()})      # for the picture on the making-of page
+    for s, v in sorted(by.items()):
+        if len(v) > 300: found[s] = versions(s, v)
+    json.dump(found, open('research/greek_versions.json', 'w'), indent=0); ok = [i for i in ok if i['sort']]; by = defaultdict(list); [by[i['sort']].append(i) for i in ok]; json.dump({s: len(v) for s, v in sorted(by.items())}, open('research/greek.json', 'w'), indent=0)
     few = [v[j] for v in by.values() if len(v) > 40 for j in sorted(rng.permutation(len(v))[:MOST])]; pickle.dump(few, open('work/inst_greek.pkl', 'wb')); print(len(few), 'to average;', len(I), 'pairs,', len(ok), 'kept', sorted(Counter(i['sort'] for i in ok).items(), key=lambda t: -t[1]))
+
+
+def mixture(X, k):
+    """k round clumps of one common spread, plus 3 % litter. Returns the Bayesian information criterion, centres, spread, shares."""
+    best = None
+    for seed in range(6):
+        r = np.random.default_rng(seed); m = X[r.choice(len(X), 1)]
+        while len(m) < k: q = ((X[:, None] - m[None]) ** 2).sum(2).min(1); m = np.vstack([m, X[r.choice(len(X), p=q / q.sum())]])      # start with centres that lie apart
+        v = 100.; w = np.full(k, .97 / k)
+        for _ in range(150):
+            d = ((X[:, None] - m[None]) ** 2).sum(2); P = w * np.exp(-d / 2 / v) / (2 * np.pi * v); t = P.sum(1) + .03 / 4e4; R = P / t[:, None]; n = R.sum(0) + 1e-9; m = R.T @ X / n[:, None]; v = max((R * d).sum() / n.sum() / 2, 16.); w = .97 * n / n.sum()
+        b = 3 * k * np.log(len(X)) - 2 * np.log(t).sum()
+        if best is None or b < best[0]: best = b, m, v ** .5, w / .97
+    return best
+
+
+def versions(sort, v):
+    """One letter with one accent can be several sorts. In each, the accent has a place of its own, fixed to a few thousandths: the places
+    form clumps. The largest clump keeps the name, the others become _2 and _3, prints in no clump are dropped."""
+    A = np.array([i['off'] for i in v]) * 1000 / PITCH; near = np.hypot(*(A - np.median(A, 0)).T) < 120; X = A[near]; X = X[np.random.default_rng(0).choice(len(X), min(2500, len(X)), replace=False)]; fit = mixture(X, 1)
+    for k in (2, 3, 4):
+        f = mixture(X, k); gap = min(np.hypot(*(p - q)) for i, p in enumerate(f[1]) for q in f[1][:i])
+        if fit[0] - f[0] > 40 and f[3].min() > .05 and gap > 2.2 * f[2]: fit = f      # must explain more, be more than litter, and stand apart
+    o = np.argsort(-fit[3]); d = np.hypot(*(A[:, None] - fit[1][o][None]).transpose(2, 0, 1)); j = d.argmin(1); hit = d.min(1) < 2.5 * fit[2]
+    for i, a, b in zip(v, j, hit): i['sort'] = (sort + (f'_{a + 1}' if a else '')) if b else ''
+    return dict(spread=round(float(fit[2]), 1), at=fit[1][o].round(1).tolist(), n=[int((hit & (j == a)).sum()) for a in range(len(o))], loose=int((~hit).sum()))
 
 
 def loose(a):
@@ -106,7 +138,24 @@ def more():
     old = [i for i in pickle.load(open('work/inst_greek.pkl', 'rb')) if i['sort'] not in ('dots', 'mu')]; pickle.dump(old + I, open('work/inst_greek.pkl', 'wb')); print(Counter(i['sort'] for i in I))
 
 
+def compare():
+    """Overlap (common ink through all ink) of letter and accent between the averages of two versions, each moved to its best fit. Halves of one version agree to about .95."""
+    from accents import parts
+    V = json.load(open('research/greek_versions.json')); Q = lambda s: [cv2.warpAffine((z > .5).astype(np.uint8) * m, np.float32([[1, 0, 200 - np.average(np.where(z * m > .5)[1])], [0, 1, 200 - np.average(np.where(z * m > .5)[0])]]), (400, 400)) for z in [np.load(f'work/avg/{s}.npz')['med'].astype(np.float32)] for m, _ in parts(z)]
+    def fit(a, b): return max((lambda c: np.minimum(a, c).sum() / np.maximum(a, c).sum())(np.roll(b, (y, x), (0, 1))) for y in range(-6, 7) for x in range(-6, 7))
+    for s, v in V.items():
+        v.pop('same', None); punch = [1]                                     # a punch of its own if the letter differs too; the same letter under another accent is a worn accent
+        names = [s] + [f'{s}_{j + 1}' for j in range(1, len(v['n'])) if v['n'][j] > 40]
+        if len(names) > 1: P = [Q(n) for n in names]; v['same'] = [[i + 1, j + 1, *(round(float(fit(P[i][w], P[j][w])), 2) for w in (1, 0))] for j in range(len(P)) for i in range(j)]; print(s, v['n'], 'first, second, letter, accent:', v['same'])
+        for j in range(2, len(names) + 1):
+            if all(l < .9 for a, b, l, _ in v.get('same', []) if b == j and a in punch): punch.append(j)
+        v['punches'] = len(punch)
+    k = [v['punches'] for v in V.values()]; print(len(k), 'accented letters,', sum(n > 1 for n in k), 'cut more than once,', sum(n > 2 for n in k), 'three times,', sum(k), 'punches')
+    json.dump(V, open('research/greek_versions.json', 'w'), indent=0)
+
+
 if __name__ == '__main__':
+    if sys.argv[1] == 'compare': compare()
     if sys.argv[1] == 'label': label()
     if sys.argv[1] == 'more': more()
     if sys.argv[1] == 'find':

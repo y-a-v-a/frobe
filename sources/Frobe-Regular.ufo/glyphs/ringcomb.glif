@@ -2,8 +2,8 @@
 <glyph name="ringcomb" format="2">
   <unicode hex="030A"/>
   <outline>
-    <component base="dasiacomb.w" xOffset="80" yOffset="-57"/>
-    <component base="psilicomb.o" xOffset="39" yOffset="-80"/>
+    <component base="dasiacomb.w" xOffset="80" yOffset="-55"/>
+    <component base="psilicomb.o" xOffset="38" yOffset="-79"/>
   </outline>
   <lib>
     <dict>

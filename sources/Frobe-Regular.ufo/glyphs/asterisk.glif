@@ -4,11 +4,11 @@
   <unicode hex="002A"/>
   <outline>
     <component base="acutecomb.i" xScale="0.906" xyScale="0.423" yxScale="-0.423" yScale="0.906" xOffset="611" yOffset="159"/>
-    <component base="acutecomb.i" xScale="0.087" xyScale="0.996" yxScale="-0.996" yScale="0.087" xOffset="740" yOffset="697"/>
-    <component base="acutecomb.i" xScale="-0.819" xyScale="0.574" yxScale="-0.574" yScale="-0.819" xOffset="339" yOffset="1078"/>
+    <component base="acutecomb.i" xScale="0.087" xyScale="0.996" yxScale="-0.996" yScale="0.087" xOffset="741" yOffset="696"/>
+    <component base="acutecomb.i" xScale="-0.819" xyScale="0.574" yxScale="-0.574" yScale="-0.819" xOffset="340" yOffset="1078"/>
     <component base="acutecomb.i" xScale="-0.906" xyScale="-0.423" yxScale="0.423" yScale="-0.906" xOffset="-191" yOffset="921"/>
-    <component base="acutecomb.i" xScale="-0.087" xyScale="-0.996" yxScale="0.996" yScale="-0.087" xOffset="-320" yOffset="383"/>
-    <component base="acutecomb.i" xScale="0.819" xyScale="-0.574" yxScale="0.574" yScale="0.819" xOffset="81" yOffset="2"/>
+    <component base="acutecomb.i" xScale="-0.087" xyScale="-0.996" yxScale="0.996" yScale="-0.087" xOffset="-321" yOffset="384"/>
+    <component base="acutecomb.i" xScale="0.819" xyScale="-0.574" yxScale="0.574" yScale="0.819" xOffset="80" yOffset="2"/>
   </outline>
   <lib>
     <dict>

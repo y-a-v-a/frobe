@@ -4,7 +4,7 @@
   <unicode hex="0176"/>
   <outline>
     <component base="Y"/>
-    <component base="circumflexcomb" xOffset="558" yOffset="294"/>
+    <component base="circumflexcomb" xOffset="556" yOffset="292"/>
   </outline>
   <lib>
     <dict>

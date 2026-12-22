@@ -6,7 +6,7 @@ One roman, regular weight, measured from one book: Erasmus's *Novum Instrumentum
 
 Red is the ink of 1516, blue is the font, black is where they agree. The text of this page was not used to make the font.
 
-Nothing was corrected for readability. The outlines are the median of up to 360 prints of each letter, ink spread included. The widths are the widths of Froben's metal, solved from nearly 500,000 pairs of neighboring letters. What he did not have (J, U, W, v, j) is assembled from pieces of what he had.
+Nothing was corrected for readability. The outlines are the median of up to 360 prints of each letter, ink spread included. The widths are the widths of Froben's metal, solved from nearly 500,000 pairs of neighboring letters. What he did not have (J, U, W, v, j, accented letters, signs such as @ and €) is assembled from pieces of what he had. The accents are those of his Greek.
 
 ## Use
 
@@ -30,6 +30,8 @@ The fonts are in `fonts/`: OTF for the desktop, WOFF2 for the web, TTF for progr
 | `smcp`, `c2sc` | capitals of the heading fount |
 | `dlig` | ae and oe as æ and œ |
 | `salt` | all alternates of a letter |
+
+The font has 567 glyphs: enough for every language of the European Union that is written in Latin letters, and for Icelandic, Norwegian, Turkish and Welsh. Vietnamese, Greek and Cyrillic are not in it. In the UFO, green marks what was measured and orange what was assembled.
 
 ## Pages
 

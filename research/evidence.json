@@ -2041,17 +2041,17 @@
   "note": "the acute over alpha",
   "status": "attested",
   "greek": true,
-  "seen": 5247,
+  "seen": 2740,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.43,
-  "nodes": 6,
+  "fit": 1.11,
+  "nodes": 7,
   "shift": [
-   -365.7,
-   95.6
+   -366.7,
+   91.6
   ]
  },
  "acutecomb.e": {
@@ -2059,17 +2059,17 @@
   "note": "the acute over epsilon",
   "status": "attested",
   "greek": true,
-  "seen": 6018,
+  "seen": 3417,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 0.95,
+  "fit": 0.59,
   "nodes": 6,
   "shift": [
-   -297.2,
-   109.4
+   -296.2,
+   111.4
   ]
  },
  "acutecomb.i": {
@@ -2077,16 +2077,16 @@
   "note": "the acute over iota",
   "status": "attested",
   "greek": true,
-  "seen": 4103,
+  "seen": 3504,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.06,
+  "fit": 1.28,
   "nodes": 6,
   "shift": [
-   -252.6,
+   -251.6,
    121.3
   ]
  },
@@ -2095,17 +2095,17 @@
   "note": "the acute over omicron",
   "status": "attested",
   "greek": true,
-  "seen": 4332,
+  "seen": 1746,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.14,
-  "nodes": 7,
+  "fit": 1.36,
+  "nodes": 6,
   "shift": [
-   -309.1,
-   119.4
+   -314.1,
+   115.4
   ]
  },
  "acutecomb.u": {
@@ -2113,17 +2113,17 @@
   "note": "the acute over upsilon",
   "status": "attested",
   "greek": true,
-  "seen": 2567,
+  "seen": 1384,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.19,
+  "fit": 1.35,
   "nodes": 7,
   "shift": [
-   -320.0,
-   97.5
+   -321.0,
+   101.5
   ]
  },
  "acutecomb": {
@@ -2131,13 +2131,13 @@
   "note": "the acute over eta",
   "status": "attested",
   "greek": true,
-  "seen": 2527,
+  "seen": 2305,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 0.89,
+  "fit": 1.02,
   "nodes": 6,
   "shift": [
    -310.1,
@@ -2149,16 +2149,16 @@
   "note": "the acute over omega",
   "status": "attested",
   "greek": true,
-  "seen": 1044,
-  "averaged": 360,
+  "seen": 590,
+  "averaged": 295,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.33,
+  "fit": 1.48,
   "nodes": 7,
   "shift": [
-   -380.6,
+   -378.6,
    105.5
   ]
  },
@@ -2167,17 +2167,17 @@
   "note": "the grave over alpha",
   "status": "attested",
   "greek": true,
-  "seen": 2773,
+  "seen": 1730,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.47,
+  "fit": 1.16,
   "nodes": 7,
   "shift": [
    -361.7,
-   109.4
+   107.5
   ]
  },
  "gravecomb.e": {
@@ -2185,17 +2185,17 @@
   "note": "the grave over epsilon",
   "status": "attested",
   "greek": true,
-  "seen": 646,
-  "averaged": 323,
+  "seen": 552,
+  "averaged": 276,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.23,
+  "fit": 1.58,
   "nodes": 6,
   "shift": [
    -306.2,
-   101.5
+   103.5
   ]
  },
  "gravecomb.i": {
@@ -2203,17 +2203,17 @@
   "note": "the grave over iota",
   "status": "attested",
   "greek": true,
-  "seen": 2184,
+  "seen": 1437,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.03,
+  "fit": 1.05,
   "nodes": 6,
   "shift": [
-   -263.5,
-   71.7
+   -262.5,
+   73.7
   ]
  },
  "gravecomb.o": {
@@ -2221,17 +2221,17 @@
   "note": "the grave over omicron",
   "status": "attested",
   "greek": true,
-  "seen": 3247,
+  "seen": 1741,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.29,
+  "fit": 1.05,
   "nodes": 6,
   "shift": [
-   -311.1,
-   113.4
+   -310.1,
+   117.4
   ]
  },
  "gravecomb.u": {
@@ -2239,17 +2239,17 @@
   "note": "the grave over upsilon",
   "status": "attested",
   "greek": true,
-  "seen": 1331,
+  "seen": 1005,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.04,
+  "fit": 1.35,
   "nodes": 5,
   "shift": [
    -313.1,
-   75.7
+   73.7
   ]
  },
  "gravecomb": {
@@ -2257,14 +2257,14 @@
   "note": "the grave over eta",
   "status": "attested",
   "greek": true,
-  "seen": 1463,
+  "seen": 1379,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 0.96,
-  "nodes": 7,
+  "fit": 1.34,
+  "nodes": 6,
   "shift": [
    -305.2,
    91.6
@@ -2275,17 +2275,17 @@
   "note": "the grave over omega",
   "status": "attested",
   "greek": true,
-  "seen": 558,
-  "averaged": 279,
+  "seen": 260,
+  "averaged": 195,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.31,
-  "nodes": 9,
+  "fit": 1.29,
+  "nodes": 7,
   "shift": [
-   -376.6,
-   111.4
+   -380.6,
+   103.5
   ]
  },
  "dasiacomb": {
@@ -2293,17 +2293,17 @@
   "note": "the rough breathing over eta",
   "status": "attested",
   "greek": true,
-  "seen": 1483,
+  "seen": 734,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.34,
-  "nodes": 10,
+  "fit": 1.39,
+  "nodes": 9,
   "shift": [
-   -345.8,
-   93.6
+   -358.7,
+   97.5
   ]
  },
  "psilicomb": {
@@ -2329,17 +2329,17 @@
   "note": "the rough breathing over omega",
   "status": "attested",
   "greek": true,
-  "seen": 321,
-  "averaged": 241,
+  "seen": 211,
+  "averaged": 158,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.29,
-  "nodes": 9,
+  "fit": 1.18,
+  "nodes": 10,
   "shift": [
-   -395.4,
-   109.4
+   -394.4,
+   107.5
   ]
  },
  "psilicomb.o": {
@@ -2347,17 +2347,17 @@
   "note": "the smooth breathing over omicron",
   "status": "attested",
   "greek": true,
-  "seen": 2196,
+  "seen": 1331,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.47,
+  "fit": 1.43,
   "nodes": 7,
   "shift": [
-   -322.0,
-   119.4
+   -316.1,
+   117.4
   ]
  },
  "perispomenicomb": {
@@ -2365,13 +2365,13 @@
   "note": "the circumflex over alpha",
   "status": "attested",
   "greek": true,
-  "seen": 1023,
+  "seen": 851,
   "averaged": 360,
   "left": 0,
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.47,
+  "fit": 1.44,
   "nodes": 9,
   "shift": [
    -375.6,
@@ -2389,10 +2389,10 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 0.84,
+  "fit": 1.01,
   "nodes": 8,
   "shift": [
-   -303.4,
+   -303.2,
    108.0
   ]
  },
@@ -2407,10 +2407,10 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.41,
-  "nodes": 22,
+  "fit": 1.46,
+  "nodes": 21,
   "shift": [
-   27.6,
+   27.7,
    0.0
   ]
  },

@@ -2,8 +2,8 @@
 <glyph name="circumflexcomb" format="2">
   <unicode hex="0302"/>
   <outline>
-    <component base="acutecomb.i" xOffset="-80" yOffset="-20"/>
-    <component base="gravecomb.i" xOffset="1" yOffset="-34"/>
+    <component base="acutecomb.i" xOffset="-80" yOffset="-21"/>
+    <component base="gravecomb.i" xOffset="4" yOffset="-35"/>
   </outline>
   <lib>
     <dict>
