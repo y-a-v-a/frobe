@@ -5,7 +5,7 @@ languagesystem latn dflt;
 @low  = [a b c d e f g h i j k l m n o p q r s t u v w x y z longs ae oe
          atilde etilde itilde otilde utilde ntilde mtilde ptilde qtilde dotlessi];
 @cap  = [A B C D E F G H I J K L M N O P Q R S T U V W X Y Z];
-@letter = [@low @cap c_t longs_t longs_longs f_f f_l ij que quam per pro qui quod rum rum.alt us d_er dcroat l_er tur ver Que];
+@letter = [@low @cap H.alt que.alt c_t longs_t longs_longs f_f f_l ij que quam per pro qui quod rum rum.alt us d_er dcroat l_er tur ver Que];
 @stop = [d t c q g s longs f p b r l];
 
 # scribal marks typed as Unicode sequences go to the sorts that were cast with them
@@ -66,5 +66,6 @@ feature c2sc { sub [A B C D E F G H I J K L M N O P Q R S T U V W X Y Z] by [a.s
 
 # --- the ligatures Froben always used. fi, ffi and long-s + i are not among them: there the hook simply hangs over the i.
 lookup lig_fl { sub f l by f_l; } lig_fl;
-lookup lig    { sub c t by c_t;  sub longs t by longs_t;  sub longs longs by longs_longs;  sub f f by f_f; } lig;
+lookup lig { sub c t by c_t;  sub longs t by longs_t;  sub longs longs by longs_longs;  sub f f by f_f; } lig;
 feature liga { lookup lig_fl; lookup lig; } liga;
+feature ss05 { featureNames { name "Second castings (H, que)"; }; sub H by H.alt; sub que by que.alt; } ss05;

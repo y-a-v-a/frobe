@@ -8,6 +8,8 @@ python3 tools/marks.py si 6-588
 python3 tools/assemble.py
 python3 tools/register.py 5
 python3 tools/register.py 5 si slash
+python3 tools/split.py
+python3 tools/register.py 5 si H,H_2,que,que_2
 python3 tools/average.py
 # running heads: folio numerals and the capitals of the heading fount
 python3 tools/capital_lines.py
@@ -16,3 +18,6 @@ python3 tools/heads.py
 python3 tools/register.py 5 top
 python3 tools/average.py top
 python3 tools/impression.py
+
+# drawing
+tools/redraw.sh

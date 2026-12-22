@@ -20,6 +20,8 @@
     <string>G_.glif</string>
     <key>H</key>
     <string>H_.glif</string>
+    <key>H.alt</key>
+    <string>H_.alt.glif</string>
     <key>I</key>
     <string>I_.glif</string>
     <key>J</key>
@@ -206,6 +208,8 @@
     <string>quam.glif</string>
     <key>que</key>
     <string>que.glif</string>
+    <key>que.alt</key>
+    <string>que.alt.glif</string>
     <key>question</key>
     <string>question.glif</string>
     <key>qui</key>
