@@ -17,7 +17,9 @@ def assemble():
         z = np.load(f'work/lab_{name}.npz'); by = defaultdict(list)
         for r, c, b, s in zip(z['R'], z['cls'], z['best'], z['sec']):
             p, i, x, y, w, h, a, j, base = r
-            if b >= MIN[c]: by[(int(p), int(j))].append(dict(c=str(c), sc=float(b), mg=float(b - s), i=int(i), x=x, y=y, w=w, h=h, a=a, base=base))
+            if c == 'Q' and h * PITCH / 83.4 < 72: c = 'O' if b > .89 else c         # a Q without its tail is the text capital O
+            if c == 'O.sc' and h * PITCH / 83.4 < 38: c = '?o'                        # heading O, lower-case o and Greek omicron differ only in size
+            if b >= MIN[c] or c == 'O': by[(int(p), int(j))].append(dict(c=str(c), sc=float(b), mg=float(b - s), i=int(i), x=x, y=y, w=w, h=h, a=a, base=base))
             else: by[(int(p), int(j))].append(dict(c='?' + str(c), sc=float(b), mg=0, i=int(i), x=x, y=y, w=w, h=h, a=a, base=base))
         for (p, j), B in by.items():
             if p not in meta: m_ = json.load(open(f'work/seg/si_{p:04d}.json')); meta[p] = page_scale(m_)[0]

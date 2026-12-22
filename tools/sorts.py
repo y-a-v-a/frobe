@@ -22,4 +22,4 @@ SORT.update({
 })
 for d, n in zip('0123456789', 'zero one two three four five six seven eight nine'.split()): SORT['#' + d] = (n, 0x30 + int(d), 'from folio numerals')
 for c in 'ABCDEFGHIKLMNOPQRSTVXYZ': SORT[c + '.sc'] = (c.lower() + '.sc', None, 'capital of the heading fount')
-SORT['R_rum.sc'] = ('rum.sc', None, 'heading fount, -RVM')
+SORT['R_rum.sc'] = ('rum.alt', 0xA776, 'second -rum sort, a small capital R; mixed freely with the other')

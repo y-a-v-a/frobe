@@ -119,21 +119,22 @@ def extrema(P, T, min_run=10.):
     return out
 
 
-def fit(poly, tol=1.6, lam=1.0, pre=1.6, tan=2.2, cand_step=2, snap=True):
+def fit(poly, tol=1.6, lam=1.0, pre=1.6, tan=2.2, cand_step=2, thin=0.):
     """Closed polyline -> list of (P0, C1, C2) nodes; next node's P0 closes the segment."""
     P = resample(poly); n = len(P); P = smooth(P, min(pre, n / 24)); T = tangents(P, min(tan, n / 30))
+    if thin: P = P + thin * np.stack([-T[:, 1], T[:, 0]], 1); T = tangents(P, min(tan, n / 30))    # ink lies left of the contour: move inwards by `thin`
     ex = extrema(P, T, min_run=max(5., 0.0)); forced = {}
     for i, ax in ex:
         forced[i] = ax
         t = T[i].copy(); t[ax] = 0; T[i] = t / max(np.hypot(*t), 1e-9) if np.hypot(*t) > .3 else T[i]
     fi = sorted(forced)
     keep = []
-    for i in fi:                                                            # two extrema closer than 6 units: keep first
-        if keep and (i - keep[-1]) * STEP < 6: continue
+    for i in fi:                                                            # two extrema closer than 9 units: keep first
+        if keep and (i - keep[-1]) * STEP < 9: continue
         keep.append(i)
-    if len(keep) > 1 and (keep[0] + n - keep[-1]) * STEP < 6: keep.pop()
+    if len(keep) > 1 and (keep[0] + n - keep[-1]) * STEP < 9: keep.pop()
     if len(keep) < 2: keep = [0, n // 2]
-    s0 = keep[0]; F = set((k - s0) % n for k in keep); cand = sorted(F | set(range(0, n, cand_step))); cand = [c for c in cand if c in F or all(abs(c - f) > 1 for f in F)]
+    s0 = keep[0]; F = set((k - s0) % n for k in keep); cand = sorted(F | set(range(0, n, cand_step))); cand = [c for c in cand if c in F or all(min(abs(c - f), n - abs(c - f)) > 4 for f in F)]
     c = np.array([s0 + k for k in cand] + [s0 + n]); f = np.array([k in F for k in cand] + [True])
     cost, prev = dp(P, T, c, f, tol, lam, max(int(520 / STEP), 8)); k = len(c) - 1; seq = []
     while k > 0: seq.append(k); k = prev[k]

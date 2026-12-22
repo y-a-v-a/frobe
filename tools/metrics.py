@@ -110,7 +110,7 @@ def report(sorts=None):
     I = load(); off, res = baselines(I); P = pairs(I); E = ink_edges(); cnt = Counter()
     Q = [p for p in P if p[3] < 9]
     for p in Q: cnt['L' + p[1]] += 1; cnt['R' + p[0]] += 1
-    good = sorted(c for c in E if not c.startswith('#') and not c.endswith('.sc') and c not in BORROW and cnt['L' + c] + cnt['R' + c] >= 4)
+    good = sorted(c for c in E if not c.startswith('#') and (not c.endswith('.sc') or c == 'R_rum.sc') and c not in BORROW and cnt['L' + c] + cnt['R' + c] >= 4)
     G = set(good); Q = [p for p in Q if p[0] in G and p[1] in G]; a, b, e, sig = solve(Q, good); ix = {c: i for i, c in enumerate(good)}
     per = defaultdict(list)
     for p, r in zip(Q, e): per['R' + p[0]].append(r); per['L' + p[1]].append(r)
@@ -122,3 +122,88 @@ def report(sorts=None):
     g = np.median([(M[c]['rsb'] - M[c]['lsb']) / 2 for c in SYM])
     for m in M.values(): m['left'] += g; m['lsb'] += g; m['right'] -= g; m['rsb'] -= g
     return M, E, P, Q, e, sig, off, res, g
+
+
+def left_foot(c):
+    """Lowest ink in the left 40 % of a letter, pt84 above the template baseline (a k has a spur on the right that dips lower)."""
+    import register as R; from average import AOS
+    m = np.load(f'work/avg/{c}.npz')['med'] > .5; u = np.where(m.any(0))[0]; m = m[:, u[0]:u[0] + int(.4 * (u[-1] - u[0]))]; return R.UP - (np.where(m.sum(1) > 3)[0][-1] + 1) / AOS
+
+
+def folio_base():
+    """Digits of one folio share a baseline: alternate folio height <-> digit offset; the foot of the 1 defines zero."""
+    I = [i for i in pickle.load(open('work/reg_top.pkl', 'rb')) if i.get('q', 0) > .85 and i['sort'][0] == '#']; L = defaultdict(list); off = defaultdict(float); E = ink_edges()
+    for i in I: L[i['page']].append((i['sort'], (i['base'] + i['dy'] * i['s'] / PITCH) / (i['s'] / PITCH)))
+    for _ in range(30):
+        by = defaultdict(list)
+        for v in L.values():
+            if len(v) < 2: continue
+            h = np.median([y - off[c] for c, y in v])
+            for c, y in v: by[c].append(y - h)
+        off = defaultdict(float, {c: float(np.median(v)) for c, v in by.items()})
+    sd = {c: float(1.4826 * np.median(np.abs(np.array(v) - np.median(v)))) for c, v in by.items()}; z = off['#1'] - E['#1'][3] - .3
+    return {c: o - z for c, o in off.items()}, sd
+
+
+PRIOR = {('q_uod', 'R'): ('b', 'R'), ('v_er', 'L'): ('y', 'L'), ('parenleft', 'L'): ('d', 'L'), ('L', 'L'): ('I', 'L')}   # side seen fewer than 5 times inside a word
+
+
+def finish():
+    """Everything in font units (1000 per line pitch), written to research/metrics.json."""
+    M, E, P, Q, e, sig, off, res, g = report(); far = [p for p in pairs(load(), 60) if p[0] in M and p[1] in M and p[3] < 45]
+    for (c, s), (d, t) in PRIOR.items(): k = {'L': 'lsb', 'R': 'rsb'}; dv = M[d][k[t]] - M[c][k[s]]; M[c][k[s]] += dv; M[c][{'L': 'left', 'R': 'right'}[s]] += dv
+    lo = set('abcdefghilmnopqrstuxyz'); x = np.array([(p[2] - M[p[0]]['right'] - M[p[1]]['left']) * U for p in far if p[0] in lo and p[1] in lo]); one = x[(x > 90) & (x < 215)]; two = x[(x > 215) & (x < 400)]
+    space = float(np.median(one)); print('word space: median', round(space, 1), 'n', len(one), ' double', round(float(np.median(two)), 1), len(two)); S = space / U
+    # sides with little evidence inside words: use neighbours across one or two spaces as well, folded back by the space
+    new = {}
+    for c in M:
+        for s, n in (('L', 'nL'), ('R', 'nR')):
+            if M[c][n] >= 40: continue
+            v = [p[2] - (M[p[0]]['right'] if s == 'L' else M[p[1]]['left']) for p in far if p[1 if s == 'L' else 0] == c]
+            if not v: continue
+            q = M[c]['left' if s == 'L' else 'right']; r = np.array(v) - q; r = r - np.round(r / S) * S; r = r[np.abs(r) < 45 / U]
+            if len(r) >= 3: new[(c, s)] = (float(np.median(r)), len(r))
+    for (c, s), (d, n) in new.items():
+        a, b = ('left', 'lsb') if s == 'L' else ('right', 'rsb'); M[c][a] += d; M[c][b] += d; M[c]['f' + s] = n
+    d = M['ampersand']['right'] - (E['ampersand'][1] + 0); M['ampersand']['right'] -= d; M['ampersand']['rsb'] = 0.          # always followed by a space: see PROGRESS.md
+    for c in ('hyphen', 'slash'): M[c]['right'] = E[c][1] + M[c]['lsb']; M[c]['rsb'] = M[c]['lsb']                          # only ever at line ends
+    w = M['dotlessi']; M['i~'].update(left=w['left'], lsb=w['left'] + E['i~'][0])
+    for c, (l, r) in BORROW.items():
+        a, b, o = M[l]['lsb'], M[r]['rsb'], E[c]; M[c] = dict(left=a - o[0], right=b + o[1], lsb=a, rsb=b, nL=0, nR=0, base=off.get(c, 0.), base_sd=res.get(c, 0.), borrowed=f'{l} {r}')
+    # heading fount
+    HP, hb = heads(); H = {}
+    for kind in ('#', 'sc'):
+        T = [p for p in HP if (p[0][0] == '#') == (kind == '#') and p[3] < 16]; so = sorted({p[0] for p in T} | {p[1] for p in T}); a, b, ee, s2 = solve(T, so); cn = Counter(p[0] for p in T); cl = Counter(p[1] for p in T)
+        h = {c: dict(left=b[i], right=a[i], lsb=b[i] + E[c][0], rsb=a[i] - E[c][1], nL=cl[c], nR=cn[c]) for i, c in enumerate(so)}
+        sym = ['#0', '#1', '#8'] if kind == '#' else [c + '.sc' for c in 'IHOTVAMN']; gg = np.median([(h[c]['rsb'] - h[c]['lsb']) / 2 for c in sym]); ls = 0
+        for m in h.values(): m['left'] += gg; m['lsb'] += gg; m['right'] -= gg; m['rsb'] -= gg
+        if kind == 'sc':
+            ref = np.mean([M[c]['lsb'] + M[c]['rsb'] for c in 'IHEMNTVA']); ls = np.mean([h[c + '.sc']['lsb'] + h[c + '.sc']['rsb'] for c in 'IHEMNTVA']) - ref
+            for m in h.values(): m['right'] -= ls / 2; m['rsb'] -= ls / 2; m['left'] -= ls / 2; m['lsb'] -= ls / 2
+            H_ls = ls
+        for c, m in h.items(): m['base'], m['base_sd'], _ = hb[c]; M[c] = m
+        if kind == '#':
+            b, sd = folio_base()
+            for c in h: h[c]['base'], h[c]['base_sd'] = b[c], sd[c]
+        print(kind, 'pairs', len(T), 'sigma', round(s2 * U, 1), 'letterspace', round(ls * U, 1))
+    # title page lines are spaced far wider than the running heads, so their rare capitals borrow too
+    for c, l, r in (('Q.sc', M['O.sc']['lsb'], .75 * M['Q']['rsb']), ('X.sc', M['A.sc']['lsb'], M['A.sc']['rsb']), ('F.sc', M['E.sc']['lsb'], .75 * M['F']['rsb'])):
+        M[c].update(lsb=l, rsb=r, left=l - E[c][0], right=r + E[c][1], borrowed={'Q.sc': 'O.sc Q', 'X.sc': 'A.sc A.sc', 'F.sc': 'E.sc F'}[c])
+    w = M['i']['left'] + M['i']['right']; M['dotlessi'].update(left=M['i']['lsb'] - E['dotlessi'][0], lsb=M['i']['lsb']); M['dotlessi']['right'] = w - M['dotlessi']['left']; M['dotlessi']['rsb'] = M['dotlessi']['right'] - E['dotlessi'][1]
+    # sorts from margins and signature lines have no reliable baseline of their own: stand them on their feet
+    for c, ref in (('K', 'H'), ('k', 'h'), ('X', 'H'), ('Y', 'H'), ('Z', 'E'), ('X.sc', 'H.sc'), ('F.sc', 'H.sc'), ('Q.sc', None)):
+        if ref: M[c]['base'] = M[ref]['base'] + left_foot(c) - left_foot(ref); M[c]['feet'] = ref
+        else: M[c]['base'] = 0.
+    out = {}
+    for c, m in sorted(M.items()): out[c] = {k: (round(float(v) * U, 1) if k in ('left', 'right', 'lsb', 'rsb', 'base', 'base_sd') else v) for k, v in m.items()}; out[c]['width'] = round((m['left'] + m['right']) * U, 1)
+    pr = defaultdict(list)
+    for p, r in zip(Q, e): pr[p[:2]].append(r * U)
+    kern = sorted(((a, b, len(v), round(float(np.median(v)), 1)) for (a, b), v in pr.items() if len(v) >= 20), key=lambda t: -abs(t[3]))
+    json.dump(dict(space=round(space, 1), letterspace=round(H_ls * U, 1), pairs=len(Q), pair_types=len(kern), median_abs=round(float(np.median([abs(k[3]) for k in kern])), 2), worst=kern[:25], sorts=out), open('research/metrics.json', 'w'), indent=1)
+    return M, kern
+
+
+if __name__ == '__main__':
+    M, kern = finish(); print(len(kern), 'pair types, median |residual|', np.median([abs(k[3]) for k in kern])); print(kern[:40])
+    for c, m in sorted(M.items()):
+        if c[0] == '#' or c.endswith('.sc') or m['nL'] < 40 or m['nR'] < 40: print(f"{c:11s} lsb {m['lsb'] * U:6.1f} rsb {m['rsb'] * U:6.1f} w {(m['left'] + m['right']) * U:6.1f} n {m['nL']}/{m['nR']} base {m['base'] * U:5.1f}±{m['base_sd'] * U:.1f} {m.get('borrowed', '')}")

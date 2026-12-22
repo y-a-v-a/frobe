@@ -1,0 +1,68 @@
+"""Averaged impressions + recovered metal metrics -> sources/Frobe-Regular.ufo (attested glyphs only; supplement.py adds the rest).
+
+Every outline is the 50 % ink edge of the median impression. Nothing is straightened, harmonised or optically corrected.
+"""
+import glob, json, sys, numpy as np, cv2, ufoLib2
+from concurrent.futures import ProcessPoolExecutor
+from outline import contours, area, fit
+from average import AOS, ALEAD
+import register as R
+from sorts import SORT
+U = 1000 / 84
+MIN_AREA = 350                                                              # specks and pinholes below this many square units are paper, not type
+
+
+def outline(name, dx, dy, thin=0., n=100, img=None):
+    """Average of sort `name` -> list of contours, each a list of (P0, C1, C2) nodes, in font units."""
+    z = np.load(f'work/avg/{name}.npz') if img is None else None; m = z['med'] if img is None else img
+    if n < 25: m = cv2.GaussianBlur(m, (0, 0), 3. if n < 6 else 1.5)
+    cs = contours(m, AOS, R.UP, ALEAD, U, min_area=MIN_AREA)
+    if sum(area(c) for c in cs) < 0: cs = [c[::-1] for c in cs]
+    cs.sort(key=lambda c: -abs(area(c))); out = []; worst = 0.
+    rough = n < 25                                                          # with few impressions paper noise survives the median: smooth more
+    pre, tan, tol = (6., 5., 3.) if n < 6 else (3.6, 3.4, 2.4) if rough else (1.8, 2.2, 1.6)
+    for c in cs:
+        nodes, w = fit(c + np.array([dx, dy]), tol=tol, pre=pre, tan=tan, thin=thin); worst = max(worst, w); out.append(nodes)
+    return out, worst
+
+
+def start_low(nodes):
+    k = min(range(len(nodes)), key=lambda i: (round(nodes[i][0][1]), nodes[i][0][0])); return nodes[k:] + nodes[:k]
+
+
+def to_glyph(g, cs):
+    from ufoLib2.objects import Contour, Point
+    for nodes in cs:
+        nodes = start_low(nodes); n = len(nodes); c = Contour()
+        for i in range(n):
+            p0, c1, c2 = nodes[i]; q1, q2 = nodes[i - 1][1], nodes[i - 1][2]
+            c.points += [Point(round(q1[0]), round(q1[1])), Point(round(q2[0]), round(q2[1])), Point(round(p0[0]), round(p0[1]), 'curve', smooth=True)] if i else [Point(round(p0[0]), round(p0[1]), 'curve', smooth=True)]
+        c.points += [Point(round(nodes[-1][1][0]), round(nodes[-1][1][1])), Point(round(nodes[-1][2][0]), round(nodes[-1][2][1]))]
+        g.contours.append(c)
+
+
+def job(a):
+    sort, f, m, gain = a; n = int(np.load(f)['n'])
+    cs, w = outline(f.split('/')[-1][:-4], m['left'], -m['base'], thin=gain if abs(gain) > 1 and n < 60 else 0., n=n)
+    return sort, cs, w
+
+
+if __name__ == '__main__':
+    M = json.load(open('research/metrics.json')); G = json.load(open('research/impression.json')); jobs = []
+    for f in sorted(glob.glob('work/avg/*.npz')):
+        s = str(np.load(f)['sort'])
+        if s in SORT and s in M['sorts']: jobs.append((s, f, M['sorts'][s], G.get(s, 0.)))
+        else: print('skipped', s)
+    font = ufoLib2.Font(); ev = {}
+    with ProcessPoolExecutor(4) as ex:
+        for s, cs, w in ex.map(job, jobs):
+            name, uni, note = SORT[s]; g = font.newGlyph(name); m = M['sorts'][s]; g.width = round(m['width'])
+            if uni: g.unicodes = [uni]
+            to_glyph(g, cs); z = np.load([f for q, f, _, _ in jobs if q == s][0])
+            ev[name] = dict(sort=s, note=note, status='attested', seen=int(z['total']), averaged=int(z['n']), left=m['nL'], right=m['nR'], lsb=m['lsb'], rsb=m['rsb'], base_sd=m['base_sd'], gain=G.get(s, 0.), fit=round(w, 2), nodes=sum(map(len, cs)), borrowed=m.get('borrowed'))
+    sp = font.newGlyph('space'); sp.width = round(M['space']); sp.unicodes = [32, 0xA0]; ev['space'] = dict(status='attested', note='median of the word spaces', seen=20748)
+    font.save('sources/Frobe-Regular.ufo', overwrite=True); json.dump(ev, open('research/evidence.json', 'w'), indent=1)
+    print(len(font), 'glyphs, worst fit', max(e.get('fit', 0) for e in ev.values()), 'nodes', sum(e.get('nodes', 0) for e in ev.values()))
+    b = {g.name: g.getBounds(font) for g in font if len(g.contours)}
+    print('top', sorted(((round(v.yMax), k) for k, v in b.items()), reverse=True)[:12]); print('bottom', sorted((round(v.yMin), k) for k, v in b.items())[:12])
+    for c in 'xnouHEIOdlbhpq': print(c, b[c].yMin, b[c].yMax, end=' | ')
