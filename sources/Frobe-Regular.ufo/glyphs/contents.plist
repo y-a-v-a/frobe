@@ -28,6 +28,8 @@
     <string>A_tilde.glif</string>
     <key>B</key>
     <string>B_.glif</string>
+    <key>Bdotaccent</key>
+    <string>B_dotaccent.glif</string>
     <key>C</key>
     <string>C_.glif</string>
     <key>Cacute</key>
@@ -46,6 +48,8 @@
     <string>D_caron.glif</string>
     <key>Dcroat</key>
     <string>D_croat.glif</string>
+    <key>Ddotaccent</key>
+    <string>D_dotaccent.glif</string>
     <key>E</key>
     <string>E_.glif</string>
     <key>Eacute</key>
@@ -76,6 +80,8 @@
     <string>E_uro.glif</string>
     <key>F</key>
     <string>F_.glif</string>
+    <key>Fdotaccent</key>
+    <string>F_dotaccent.glif</string>
     <key>G</key>
     <string>G_.glif</string>
     <key>Gbreve</key>
@@ -138,6 +144,8 @@
     <string>L_slash.glif</string>
     <key>M</key>
     <string>M_.glif</string>
+    <key>Mdotaccent</key>
+    <string>M_dotaccent.glif</string>
     <key>N</key>
     <string>N_.glif</string>
     <key>Nacute</key>
@@ -172,6 +180,8 @@
     <string>O_tilde.glif</string>
     <key>P</key>
     <string>P_.glif</string>
+    <key>Pdotaccent</key>
+    <string>P_dotaccent.glif</string>
     <key>Q</key>
     <string>Q_.glif</string>
     <key>Quod</key>
@@ -196,6 +206,8 @@
     <string>S_circumflex.glif</string>
     <key>Scommaaccent</key>
     <string>S_commaaccent.glif</string>
+    <key>Sdotaccent</key>
+    <string>S_dotaccent.glif</string>
     <key>T</key>
     <string>T_.glif</string>
     <key>Tbar</key>
@@ -206,6 +218,8 @@
     <string>T_cedilla.glif</string>
     <key>Tcommaaccent</key>
     <string>T_commaaccent.glif</string>
+    <key>Tdotaccent</key>
+    <string>T_dotaccent.glif</string>
     <key>Thorn</key>
     <string>T_horn.glif</string>
     <key>U</key>
@@ -342,6 +356,10 @@
     <string>backslash.glif</string>
     <key>bar</key>
     <string>bar.glif</string>
+    <key>bdotaccent</key>
+    <string>bdotaccent.glif</string>
+    <key>bdotaccent.sc</key>
+    <string>bdotaccent.sc.glif</string>
     <key>braceleft</key>
     <string>braceleft.glif</string>
     <key>braceright</key>
@@ -434,6 +452,10 @@
     <string>dcroat.glif</string>
     <key>dcroat.sc</key>
     <string>dcroat.sc.glif</string>
+    <key>ddotaccent</key>
+    <string>ddotaccent.glif</string>
+    <key>ddotaccent.sc</key>
+    <string>ddotaccent.sc.glif</string>
     <key>degree</key>
     <string>degree.glif</string>
     <key>dieresis</key>
@@ -522,6 +544,10 @@
     <string>f_f.glif</string>
     <key>f_l</key>
     <string>f_l.glif</string>
+    <key>fdotaccent</key>
+    <string>fdotaccent.glif</string>
+    <key>fdotaccent.sc</key>
+    <string>fdotaccent.sc.glif</string>
     <key>five</key>
     <string>five.glif</string>
     <key>florin</key>
@@ -702,6 +728,10 @@
     <string>macron.glif</string>
     <key>macroncomb</key>
     <string>macroncomb.glif</string>
+    <key>mdotaccent</key>
+    <string>mdotaccent.glif</string>
+    <key>mdotaccent.sc</key>
+    <string>mdotaccent.sc.glif</string>
     <key>minus</key>
     <string>minus.glif</string>
     <key>mtilde</key>
@@ -804,10 +834,16 @@
     <string>p.glif</string>
     <key>p.sc</key>
     <string>p.sc.glif</string>
+    <key>paragraph</key>
+    <string>paragraph.glif</string>
     <key>parenleft</key>
     <string>parenleft.glif</string>
     <key>parenright</key>
     <string>parenright.glif</string>
+    <key>pdotaccent</key>
+    <string>pdotaccent.glif</string>
+    <key>pdotaccent.sc</key>
+    <string>pdotaccent.sc.glif</string>
     <key>per</key>
     <string>per.glif</string>
     <key>percent</key>
@@ -914,6 +950,10 @@
     <string>scommaaccent.glif</string>
     <key>scommaaccent.sc</key>
     <string>scommaaccent.sc.glif</string>
+    <key>sdotaccent</key>
+    <string>sdotaccent.glif</string>
+    <key>sdotaccent.sc</key>
+    <string>sdotaccent.sc.glif</string>
     <key>section</key>
     <string>section.glif</string>
     <key>semicolon</key>
@@ -948,6 +988,10 @@
     <string>tcommaaccent.glif</string>
     <key>tcommaaccent.sc</key>
     <string>tcommaaccent.sc.glif</string>
+    <key>tdotaccent</key>
+    <string>tdotaccent.glif</string>
+    <key>tdotaccent.sc</key>
+    <string>tdotaccent.sc.glif</string>
     <key>thorn</key>
     <string>thorn.glif</string>
     <key>three</key>

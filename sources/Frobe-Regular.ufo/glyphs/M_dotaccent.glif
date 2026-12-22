@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Mdotaccent" format="2">
+  <advance width="880"/>
+  <unicode hex="1E40"/>
+  <outline>
+    <component base="M"/>
+    <component base="dotaccentcomb" xOffset="645" yOffset="253"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

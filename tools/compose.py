@@ -13,7 +13,7 @@ import register as R
 ACUTE, GRAVE, CIRC, TILDE, MACRON, BREVE, DOT, DIER, RING, DACUTE, CARON, TURNED, COMMA, CEDILLA, OGONEK = 0x301, 0x300, 0x302, 0x303, 0x304, 0x306, 0x307, 0x308, 0x30A, 0x30B, 0x30C, 0x312, 0x326, 0x327, 0x328
 NAME = {ACUTE: 'acute', GRAVE: 'grave', CIRC: 'circumflex', TILDE: 'tilde', MACRON: 'macron', BREVE: 'breve', DOT: 'dotaccent', DIER: 'dieresis', RING: 'ring', DACUTE: 'hungarumlaut', CARON: 'caron', TURNED: 'commaturnedabove', COMMA: 'commaaccent', CEDILLA: 'cedilla', OGONEK: 'ogonek'}
 COMB = {m: n + 'comb' for m, n in NAME.items()}
-LETTERS = [chr(c) for c in (*range(0xC0, 0x180), *range(0x218, 0x21C), 0x1E80, 0x1E81, 0x1E82, 0x1E83, 0x1E84, 0x1E85, 0x1EBC, 0x1EBD, 0x1EF2, 0x1EF3)]
+LETTERS = [chr(c) for c in (*range(0xC0, 0x180), *range(0x218, 0x21C), 0x1E80, 0x1E81, 0x1E82, 0x1E83, 0x1E84, 0x1E85, 0x1EBC, 0x1EBD, 0x1EF2, 0x1EF3, *(c + d for c in (0x1E02, 0x1E0A, 0x1E1E, 0x1E40, 0x1E56, 0x1E60, 0x1E6A) for d in (0, 1)))]
 SIBLING = {'a': 'a', 'e': 'e', 'i': 'i', 'o': 'o', 'u': 'u', 'y': 'u', 'w': 'w'}
 CAPITAL_GAP = 42                                                            # above capitals nothing can be measured: Greek capitals carry their accents in front. As close as over eta, the closest
 
@@ -178,7 +178,8 @@ def signs(c):
     k = .62; r = box('r.sc'); put('registered', 0xAE, 'the small capital R, scaled, inside an O', w('O'), ['O'], scaled('R.sc', k, X('O') - k * X('r.sc'), Y('O') - k * Y('r.sc'), 55))
     for n, u, a in (('ordfeminine', 0xAA, 'a'), ('ordmasculine', 0xBA, 'o')): to_glyph(c.glyph(n, u, f'the {a}, scaled to .68 with its weight restored, raised', w(a) * .68 + 15), scaled(a, .68, 5, 420))
     k = .52; t = scaled('T.sc', k, 0, 440, 55); m = scaled('M.sc', k, w('t.sc') * k + 8, 440, 55); to_glyph(c.glyph('trademark', 0x2122, 'T and M of the heading fount, scaled, raised', (w('t.sc') + w('m.sc')) * k + 20), t + m)
-    f['hyphen'].unicodes = [0x2D, 0x2010, 0x2011, 0xAD]
+    k = max(f['q'].contours, key=lambda q: max(z.y for z in q.points) - min(z.y for z in q.points)); q = __import__('copy').deepcopy(k); [setattr(z_, 'y', z_.y + 268) for z_ in q.points]; g = put('paragraph', 0xB6, 'the q, raised, its bowl filled, with two steep hyphens upright', 590, [st(V, 90, 500, 235), st(V, 90, 500, 470), st(S, 0, 440, 660)]); g.contours.append(q)
+    f['hyphen'].unicodes = [0x2D, 0x2010, 0x2011, 0xAD]; f['emdash'].unicodes = [0x2014, 0x2015]
 
 
 BEGIN, END = '# --- written by tools/compose.py: begin', '# --- written by tools/compose.py: end'

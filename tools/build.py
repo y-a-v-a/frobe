@@ -23,6 +23,17 @@ def order(f, ev):
     rank = lambda n: (0 if n == '.notdef' else 1 if n == 'space' else 2, min(f[n].unicodes) if f[n].unicodes else 1 << 20, n); f.glyphOrder = sorted((g.name for g in f), key=rank)
 
 
+def solid(f):
+    """For TrueType, which can keep a letter and its accent as references to both: where parts are turned or touch, they become one outline."""
+    import copy; from fontTools.pens.recordingPen import DecomposingRecordingPen
+    t = copy.deepcopy(f); apart = lambda a, b: a.xMax < b.xMin or b.xMax < a.xMin or a.yMax < b.yMin or b.yMax < a.yMin
+    for g in t:
+        b = [c.getBounds(f) for c in g.components]
+        if b and (g.contours or any(tuple(c.transformation)[:4] != (1, 0, 0, 1) for c in g.components) or any(not apart(x, y) for i, x in enumerate(b) for y in b[:i])):
+            r = DecomposingRecordingPen(f, reverseFlipped=True); f[g.name].draw(r); g.clearContours(); g.clearComponents(); r.replay(g.getPen())
+    return t
+
+
 if __name__ == '__main__':
     path = sys.argv[1] if len(sys.argv) > 1 else 'sources/Frobe-Regular.ufo'; f = ufoLib2.Font.open(path); ev = json.load(open('research/evidence.json')); info(f); order(f, ev); f.features.text = open('sources/features.fea').read()
     # colour every glyph by origin, so any font editor shows at a glance what is Froben's and what is not
@@ -30,7 +41,7 @@ if __name__ == '__main__':
     f.save(path, overwrite=True); os.makedirs('fonts', exist_ok=True); shutil.copyfile('OFL.txt', 'fonts/OFL.txt')   # the license travels with the fonts
     os.environ.setdefault('SOURCE_DATE_EPOCH', str(int(datetime.datetime(2026, 1, 1).timestamp())))
     otf = compileOTF(f, removeOverlaps=True, optimizeCFF=0); otf.save('fonts/Frobe-Regular.otf')
-    ttf = compileTTF(f, removeOverlaps=True)
+    ttf = compileTTF(solid(f), removeOverlaps=True, flattenComponents=True)
     # no hinting, but let rasterizers smooth at every size and keep thin strokes from dropping out
     gasp = newTable('gasp'); gasp.gaspRange = {0xFFFF: 15}; prep = newTable('prep'); prep.program = Program(); prep.program.fromAssembly(['PUSHW[]', '511', 'SCANCTRL[]', 'PUSHB[]', '4', 'SCANTYPE[]']); ttf['gasp'], ttf['prep'] = gasp, prep
     ttf.save('fonts/Frobe-Regular.ttf')

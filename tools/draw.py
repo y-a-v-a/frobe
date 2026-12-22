@@ -33,7 +33,7 @@ def start_low(nodes):
 def to_glyph(g, cs):
     from ufoLib2.objects import Contour, Point
     for nodes in cs:
-        nodes = start_low(nodes); n = len(nodes); c = Contour()
+        nodes = start_low(nodes); at = [tuple(map(round, q[0])) for q in nodes]; nodes = [q for q, a, b in zip(nodes, at, at[1:] + at[:1]) if a != b]; n = len(nodes); c = Contour()      # no two nodes on one spot
         for i in range(n):
             p0, c1, c2 = nodes[i]; q1, q2 = nodes[i - 1][1], nodes[i - 1][2]
             c.points += [Point(round(q1[0]), round(q1[1])), Point(round(q2[0]), round(q2[1])), Point(round(p0[0]), round(p0[1]), 'curve', smooth=True)] if i else [Point(round(p0[0]), round(p0[1]), 'curve', smooth=True)]

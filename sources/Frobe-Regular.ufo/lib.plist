@@ -120,6 +120,7 @@
       <string>threesuperior</string>
       <string>acute</string>
       <string>mu</string>
+      <string>paragraph</string>
       <string>periodcentered</string>
       <string>cedilla</string>
       <string>onesuperior</string>
@@ -355,6 +356,20 @@
       <string>perispomenicomb</string>
       <string>zigzagcomb</string>
       <string>urcomb</string>
+      <string>Bdotaccent</string>
+      <string>bdotaccent</string>
+      <string>Ddotaccent</string>
+      <string>ddotaccent</string>
+      <string>Fdotaccent</string>
+      <string>fdotaccent</string>
+      <string>Mdotaccent</string>
+      <string>mdotaccent</string>
+      <string>Pdotaccent</string>
+      <string>pdotaccent</string>
+      <string>Sdotaccent</string>
+      <string>sdotaccent</string>
+      <string>Tdotaccent</string>
+      <string>tdotaccent</string>
       <string>Wgrave</string>
       <string>wgrave</string>
       <string>Wacute</string>
@@ -419,6 +434,7 @@
       <string>aring.sc</string>
       <string>atilde.sc</string>
       <string>b.sc</string>
+      <string>bdotaccent.sc</string>
       <string>c.sc</string>
       <string>c_t</string>
       <string>cacute.sc</string>
@@ -432,6 +448,7 @@
       <string>dasiacomb.w</string>
       <string>dcaron.sc</string>
       <string>dcroat.sc</string>
+      <string>ddotaccent.sc</string>
       <string>e.sc</string>
       <string>eacute.sc</string>
       <string>ebreve.sc</string>
@@ -444,6 +461,7 @@
       <string>eogonek.sc</string>
       <string>etilde.sc</string>
       <string>f.sc</string>
+      <string>fdotaccent.sc</string>
       <string>g.sc</string>
       <string>gbreve.sc</string>
       <string>gcircumflex.sc</string>
@@ -481,6 +499,7 @@
       <string>longs_longs</string>
       <string>lslash.sc</string>
       <string>m.sc</string>
+      <string>mdotaccent.sc</string>
       <string>mtilde</string>
       <string>n.sc</string>
       <string>nacute.sc</string>
@@ -500,6 +519,7 @@
       <string>oslash.sc</string>
       <string>otilde.sc</string>
       <string>p.sc</string>
+      <string>pdotaccent.sc</string>
       <string>psilicomb.o</string>
       <string>ptilde</string>
       <string>q.sc</string>
@@ -516,11 +536,13 @@
       <string>scedilla.sc</string>
       <string>scircumflex.sc</string>
       <string>scommaaccent.sc</string>
+      <string>sdotaccent.sc</string>
       <string>slash.short</string>
       <string>t.sc</string>
       <string>tcaron.sc</string>
       <string>tcedilla.sc</string>
       <string>tcommaaccent.sc</string>
+      <string>tdotaccent.sc</string>
       <string>tur</string>
       <string>u.sc</string>
       <string>uacute.sc</string>

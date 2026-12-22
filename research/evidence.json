@@ -3406,6 +3406,62 @@
   "status": "supplement",
   "note": "y and gravecomb.u"
  },
+ "Bdotaccent": {
+  "status": "supplement",
+  "note": "B and dotaccentcomb"
+ },
+ "bdotaccent": {
+  "status": "supplement",
+  "note": "b and dotaccentcomb"
+ },
+ "Ddotaccent": {
+  "status": "supplement",
+  "note": "D and dotaccentcomb"
+ },
+ "ddotaccent": {
+  "status": "supplement",
+  "note": "d and dotaccentcomb"
+ },
+ "Fdotaccent": {
+  "status": "supplement",
+  "note": "F and dotaccentcomb"
+ },
+ "fdotaccent": {
+  "status": "supplement",
+  "note": "f and dotaccentcomb"
+ },
+ "Mdotaccent": {
+  "status": "supplement",
+  "note": "M and dotaccentcomb"
+ },
+ "mdotaccent": {
+  "status": "supplement",
+  "note": "m and dotaccentcomb"
+ },
+ "Pdotaccent": {
+  "status": "supplement",
+  "note": "P and dotaccentcomb"
+ },
+ "pdotaccent": {
+  "status": "supplement",
+  "note": "p and dotaccentcomb"
+ },
+ "Sdotaccent": {
+  "status": "supplement",
+  "note": "S and dotaccentcomb"
+ },
+ "sdotaccent": {
+  "status": "supplement",
+  "note": "s and dotaccentcomb"
+ },
+ "Tdotaccent": {
+  "status": "supplement",
+  "note": "T and dotaccentcomb"
+ },
+ "tdotaccent": {
+  "status": "supplement",
+  "note": "t and dotaccentcomb"
+ },
  "agrave.sc": {
   "status": "supplement",
   "note": "a.sc and gravecomb.a"
@@ -3754,6 +3810,34 @@
   "status": "supplement",
   "note": "y.sc and gravecomb.u"
  },
+ "bdotaccent.sc": {
+  "status": "supplement",
+  "note": "b.sc and dotaccentcomb"
+ },
+ "ddotaccent.sc": {
+  "status": "supplement",
+  "note": "d.sc and dotaccentcomb"
+ },
+ "fdotaccent.sc": {
+  "status": "supplement",
+  "note": "f.sc and dotaccentcomb"
+ },
+ "mdotaccent.sc": {
+  "status": "supplement",
+  "note": "m.sc and dotaccentcomb"
+ },
+ "pdotaccent.sc": {
+  "status": "supplement",
+  "note": "p.sc and dotaccentcomb"
+ },
+ "sdotaccent.sc": {
+  "status": "supplement",
+  "note": "s.sc and dotaccentcomb"
+ },
+ "tdotaccent.sc": {
+  "status": "supplement",
+  "note": "t.sc and dotaccentcomb"
+ },
  "minus": {
   "status": "supplement",
   "note": "the long hyphen, laid level"
@@ -3997,5 +4081,9 @@
  "trademark": {
   "status": "supplement",
   "note": "T and M of the heading fount, scaled, raised"
+ },
+ "paragraph": {
+  "status": "supplement",
+  "note": "the q, raised, its bowl filled, with two steep hyphens upright"
  }
 }

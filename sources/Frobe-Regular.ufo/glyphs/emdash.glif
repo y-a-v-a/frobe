@@ -2,6 +2,7 @@
 <glyph name="emdash" format="2">
   <advance width="832"/>
   <unicode hex="2014"/>
+  <unicode hex="2015"/>
   <outline>
     <component base="hyphen.long"/>
     <component base="hyphen.long" xOffset="416"/>

@@ -9,16 +9,16 @@ languagesystem latn dflt;
         gdotaccent gcommaaccent hcircumflex itilde imacron ibreve iogonek jcircumflex kcommaaccent lacute lcommaaccent lcaron nacute ncommaaccent
         ncaron omacron obreve ohungarumlaut racute rcommaaccent rcaron sacute scircumflex scedilla scaron tcedilla tcaron utilde
         umacron ubreve uring uhungarumlaut uogonek wcircumflex ycircumflex zacute zdotaccent zcaron scommaaccent tcommaaccent wgrave wacute
-        wdieresis etilde ygrave germandbls eth thorn oslash lslash hbar tbar eng kgreenlandic napostrophe ldot
-        dotlessj];
+        wdieresis etilde ygrave bdotaccent ddotaccent fdotaccent mdotaccent pdotaccent sdotaccent tdotaccent germandbls eth thorn oslash
+        lslash hbar tbar eng kgreenlandic napostrophe ldot dotlessj];
 @cap.more = [Agrave Aacute Acircumflex Atilde Adieresis Aring Ccedilla Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex
         Idieresis Ntilde Ograve Oacute Ocircumflex Otilde Odieresis Ugrave Uacute Ucircumflex Udieresis Yacute Amacron Abreve
         Aogonek Cacute Ccircumflex Cdotaccent Ccaron Dcaron Emacron Ebreve Edotaccent Eogonek Ecaron Gcircumflex Gbreve Gdotaccent
         Gcommaaccent Hcircumflex Itilde Imacron Ibreve Iogonek Idotaccent Jcircumflex Kcommaaccent Lacute Lcommaaccent Lcaron Nacute Ncommaaccent
         Ncaron Omacron Obreve Ohungarumlaut Racute Rcommaaccent Rcaron Sacute Scircumflex Scedilla Scaron Tcedilla Tcaron Utilde
         Umacron Ubreve Uring Uhungarumlaut Uogonek Wcircumflex Ycircumflex Ydieresis Zacute Zdotaccent Zcaron Scommaaccent Tcommaaccent Wgrave
-        Wacute Wdieresis Etilde Ygrave AE OE Eth Thorn Oslash Lslash Dcroat Hbar Tbar Eng
-        Ldot IJ uni1E9E];
+        Wacute Wdieresis Etilde Ygrave Bdotaccent Ddotaccent Fdotaccent Mdotaccent Pdotaccent Sdotaccent Tdotaccent AE OE Eth
+        Thorn Oslash Lslash Dcroat Hbar Tbar Eng Ldot IJ uni1E9E];
 @above = [gravecomb acutecomb circumflexcomb tildecomb macroncomb brevecomb dotaccentcomb dieresiscomb ringcomb hungarumlautcomb caroncomb commaturnedabovecomb];
 lookup marks_join {
     sub A gravecomb by Agrave;
@@ -190,6 +190,20 @@ lookup marks_join {
     sub E tildecomb by Etilde;
     sub Y gravecomb by Ygrave;
     sub y gravecomb by ygrave;
+    sub B dotaccentcomb by Bdotaccent;
+    sub b dotaccentcomb by bdotaccent;
+    sub D dotaccentcomb by Ddotaccent;
+    sub d dotaccentcomb by ddotaccent;
+    sub F dotaccentcomb by Fdotaccent;
+    sub f dotaccentcomb by fdotaccent;
+    sub M dotaccentcomb by Mdotaccent;
+    sub m dotaccentcomb by mdotaccent;
+    sub P dotaccentcomb by Pdotaccent;
+    sub p dotaccentcomb by pdotaccent;
+    sub S dotaccentcomb by Sdotaccent;
+    sub s dotaccentcomb by sdotaccent;
+    sub T dotaccentcomb by Tdotaccent;
+    sub t dotaccentcomb by tdotaccent;
 } marks_join;
 lookup marks_undot { sub i' @above by dotlessi;  sub j' @above by dotlessj; } marks_undot;
 lookup small_more {
@@ -199,14 +213,16 @@ lookup small_more {
         gdotaccent gcommaaccent hcircumflex itilde imacron ibreve iogonek jcircumflex kcommaaccent lacute lcommaaccent lcaron nacute ncommaaccent
         ncaron omacron obreve ohungarumlaut racute rcommaaccent rcaron sacute scircumflex scedilla scaron tcedilla tcaron utilde
         umacron ubreve uring uhungarumlaut uogonek wcircumflex ycircumflex zacute zdotaccent zcaron scommaaccent tcommaaccent wgrave wacute
-        wdieresis etilde ygrave ae oe oslash lslash dcroat germandbls]
+        wdieresis etilde ygrave bdotaccent ddotaccent fdotaccent mdotaccent pdotaccent sdotaccent tdotaccent ae oe oslash lslash
+        dcroat germandbls]
      by [agrave.sc aacute.sc acircumflex.sc atilde.sc adieresis.sc aring.sc ccedilla.sc egrave.sc eacute.sc ecircumflex.sc edieresis.sc igrave.sc iacute.sc icircumflex.sc
         idieresis.sc ntilde.sc ograve.sc oacute.sc ocircumflex.sc otilde.sc odieresis.sc ugrave.sc uacute.sc ucircumflex.sc udieresis.sc yacute.sc ydieresis.sc amacron.sc
         abreve.sc aogonek.sc cacute.sc ccircumflex.sc cdotaccent.sc ccaron.sc dcaron.sc emacron.sc ebreve.sc edotaccent.sc eogonek.sc ecaron.sc gcircumflex.sc gbreve.sc
         gdotaccent.sc gcommaaccent.sc hcircumflex.sc itilde.sc imacron.sc ibreve.sc iogonek.sc jcircumflex.sc kcommaaccent.sc lacute.sc lcommaaccent.sc lcaron.sc nacute.sc ncommaaccent.sc
         ncaron.sc omacron.sc obreve.sc ohungarumlaut.sc racute.sc rcommaaccent.sc rcaron.sc sacute.sc scircumflex.sc scedilla.sc scaron.sc tcedilla.sc tcaron.sc utilde.sc
         umacron.sc ubreve.sc uring.sc uhungarumlaut.sc uogonek.sc wcircumflex.sc ycircumflex.sc zacute.sc zdotaccent.sc zcaron.sc scommaaccent.sc tcommaaccent.sc wgrave.sc wacute.sc
-        wdieresis.sc etilde.sc ygrave.sc ae.sc oe.sc oslash.sc lslash.sc dcroat.sc germandbls.sc];
+        wdieresis.sc etilde.sc ygrave.sc bdotaccent.sc ddotaccent.sc fdotaccent.sc mdotaccent.sc pdotaccent.sc sdotaccent.sc tdotaccent.sc ae.sc oe.sc oslash.sc lslash.sc
+        dcroat.sc germandbls.sc];
 } small_more;
 lookup small_more_caps {
     sub [Agrave Aacute Acircumflex Atilde Adieresis Aring Ccedilla Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex
@@ -215,14 +231,16 @@ lookup small_more_caps {
         Gcommaaccent Hcircumflex Itilde Imacron Ibreve Iogonek Jcircumflex Kcommaaccent Lacute Lcommaaccent Lcaron Nacute Ncommaaccent Ncaron
         Omacron Obreve Ohungarumlaut Racute Rcommaaccent Rcaron Sacute Scircumflex Scedilla Scaron Tcedilla Tcaron Utilde Umacron
         Ubreve Uring Uhungarumlaut Uogonek Wcircumflex Ycircumflex Ydieresis Zacute Zdotaccent Zcaron Scommaaccent Tcommaaccent Wgrave Wacute
-        Wdieresis Etilde Ygrave AE OE Oslash Lslash Dcroat Eth uni1E9E]
+        Wdieresis Etilde Ygrave Bdotaccent Ddotaccent Fdotaccent Mdotaccent Pdotaccent Sdotaccent Tdotaccent AE OE Oslash Lslash
+        Dcroat Eth uni1E9E]
      by [agrave.sc aacute.sc acircumflex.sc atilde.sc adieresis.sc aring.sc ccedilla.sc egrave.sc eacute.sc ecircumflex.sc edieresis.sc igrave.sc iacute.sc icircumflex.sc
         idieresis.sc ntilde.sc ograve.sc oacute.sc ocircumflex.sc otilde.sc odieresis.sc ugrave.sc uacute.sc ucircumflex.sc udieresis.sc yacute.sc amacron.sc abreve.sc
         aogonek.sc cacute.sc ccircumflex.sc cdotaccent.sc ccaron.sc dcaron.sc emacron.sc ebreve.sc edotaccent.sc eogonek.sc ecaron.sc gcircumflex.sc gbreve.sc gdotaccent.sc
         gcommaaccent.sc hcircumflex.sc itilde.sc imacron.sc ibreve.sc iogonek.sc jcircumflex.sc kcommaaccent.sc lacute.sc lcommaaccent.sc lcaron.sc nacute.sc ncommaaccent.sc ncaron.sc
         omacron.sc obreve.sc ohungarumlaut.sc racute.sc rcommaaccent.sc rcaron.sc sacute.sc scircumflex.sc scedilla.sc scaron.sc tcedilla.sc tcaron.sc utilde.sc umacron.sc
         ubreve.sc uring.sc uhungarumlaut.sc uogonek.sc wcircumflex.sc ycircumflex.sc ydieresis.sc zacute.sc zdotaccent.sc zcaron.sc scommaaccent.sc tcommaaccent.sc wgrave.sc wacute.sc
-        wdieresis.sc etilde.sc ygrave.sc ae.sc oe.sc oslash.sc lslash.sc dcroat.sc dcroat.sc germandbls.sc];
+        wdieresis.sc etilde.sc ygrave.sc bdotaccent.sc ddotaccent.sc fdotaccent.sc mdotaccent.sc pdotaccent.sc sdotaccent.sc tdotaccent.sc ae.sc oe.sc oslash.sc lslash.sc
+        dcroat.sc dcroat.sc germandbls.sc];
 } small_more_caps;
 # --- written by tools/compose.py: end
 
