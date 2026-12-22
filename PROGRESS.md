@@ -2,14 +2,14 @@
 
 A typeface drawn from one book: Desiderius Erasmus (ed.), *Novum Instrumentum omne*, Johann Froben, Basel, February/March 1516.
 
-Newest entries are at the bottom. Decisions that cost something are marked **Trade-off**.
+Ordered by subject, not by date; section 12 tells what the second round changed. Decisions that cost something are marked **Trade-off**.
 
 ## 1. Finding the source
 
 - The linked image (`Erasmus_hieronymus.jpg`, Wikimedia Commons) is **not a page of the *Novum Instrumentum***. It is the opening of Erasmus's *Eximii doctoris Hieronymi Stridonensis vita*, from Froben's edition of Jerome, also 1516. Same press, same year.
 - The *Novum Instrumentum* itself is on archive.org in two independent copies:
   - **SI**: Smithsonian Libraries, `nouuminstrument00eras`, 592 images, about 3000 x 4500 px, color, very even lighting. Main source.
-  - **ROMA**: Biblioteca Nazionale Centrale di Roma (Google), `bub_gb_wd8jyWdVYRYC`, 1040 images, about 2500 x 3700 px. It includes the *Annotationes*, which SI lacks. Used as a cross-check and for rare characters.
+  - **ROMA**: Biblioteca Nazionale Centrale di Roma (Google), `bub_gb_wd8jyWdVYRYC`, 1040 images, about 2500 x 3700 px. It includes the *Annotationes*, which SI lacks. Used as a cross-check, and for the shapes of K, k and Y (section 3).
 - Side by side, the main Latin roman of the *Novum Instrumentum* and the type of the linked Jerome page are the same face (same H with dropped crossbar flourish, Q, &, ij, que-sorts, ct/st/long-s ligatures). So the font can be based on the book that was named and still match the image that was linked.
 - e-rara.ch (Basel copy) sits behind a browser check for automated clients. I left it alone.
 
@@ -32,22 +32,31 @@ Surveyed 80+ pages of SI and 22 of ROMA.
 - Ligatures: ct, ſt, ſſ, ff, fl, and ij for a final -ii.
 - Vowels and m n p q with the tilde cast on: ã ẽ ĩ õ ũ m̃ ñ p̃ q̃.
 - Scribal sorts: que, quam, qui ꝗ, quod ꝙ, Quod (a Q with a hook in its tail), per ꝑ, pro ꝓ, ver ꝟ, two forms of -rum (ꝝ and a small capital ꝶ), -us ꝰ, -tur, d and l with a hook, đ.
-- Punctuation: period (a lozenge), comma, question mark, parentheses, and several hyphens, sloped and steep, which stand only at line ends. A colon turns up 19 times, a semicolon never (section 6).
+- Punctuation: period (a lozenge), comma, question mark, parentheses, and several hyphens, sloped and steep, which stand only at line ends. A colon turns up 28 times, a semicolon once (section 6).
 - Old-style numerals, only in the folio numbers, much smaller than one would expect: the 1 is shorter than the x-height.
 
 ## 3. Network and sources: what was and was not used
 
 - The default sandbox could not reach the image hosts. A dedicated environment with archive.org's IIIF server and Wikimedia allowed solved that.
-- 229 full pages of SI at full resolution, plus the running heads of 554 pages, went into the measurements. One more page, scan 224, was kept apart for the test in section 10.
-- **Trade-off:** ROMA is used for reading and cross-checking only, not for shapes. It has fewer pixels per letter and stronger JPEG compression; mixing it in would have blurred the averages. The price is that all shapes come from one physical copy.
-- Scans and intermediate files are not in the repository (several GB). `tools/run.sh` downloads them again and rebuilds everything.
+- All 580 printed pages of SI at full resolution went into the measurements. One more page, scan 224, was kept apart for the test in section 10. (The first round used 229 pages plus the running heads of the rest.)
+- **Trade-off:** ROMA helps to shape three letters only: K, k and Y, which the whole book prints four times each. ROMA has fewer pixels per letter (a line is 66 px high against 84) and stronger JPEG compression, so I tested what it adds. I built 33 common letters from only a few prints and measured how far each came out from its real average (`tools/rome.py test`):
+
+  | Built from | Error, units |
+  |---|---|
+  | 4 SI prints | 3.8 |
+  | 4 ROMA prints, sharpened | 4.8 |
+  | 4 SI + 4 ROMA, sharpened | 3.1 |
+  | 8 SI prints | 2.7 |
+
+  So a second copy helps when there are four prints and nothing else, and not when there are more. The price of the rule is that all other shapes come from one physical copy.
+- Scans and intermediate files are not in the repository (about 5 GB). `tools/run.sh` downloads them again and rebuilds everything.
 
 ## 4. Method: average the metal, do not trace one letter
 
 Tracing one good-looking letter gives you paper fiber, one inking and one damaged sort. So the font is built from *all* letters.
 
 1. Pages are flattened and deskewed, lines found, ink split into connected blobs.
-2. Blobs are matched against templates that I labelled by eye from clustered contact sheets. Result: **297,236 letters identified**, from 32,356 i's down to 4 k's. Another 32,441 blobs matched too poorly (dirt, broken or touching letters) and were left out.
+2. Blobs are matched against templates that I labelled by eye from clustered contact sheets. Result: **about 700,000 letters identified**, running heads included, from 77,000 i's down to 4 k's. Another 85,000 blobs matched too poorly (dirt, broken or touching letters, Greek at the column edge) and were left out.
 3. Every instance is registered to the running average of its class with sub-pixel accuracy (Lucas-Kanade, 5 rounds). Median correlation with the class average: 0.974.
 4. The clearest impressions of each class, at most 360, are stacked at six times scan resolution. Where there are more than 400 they come from the better half, otherwise from the better three quarters. The **median** of the stack is what most impressions agree on. Dirt, broken serifs and fiber vanish; the wear and ink spread they all share stay.
 5. The 50 % ink edge of that median becomes the outline. A dynamic program places the fewest cubic segments that stay within 1.6/1000 em of the edge.
@@ -57,30 +66,33 @@ Decisions:
 - **The printed letter, not the punch.** The outlines include ink spread and the rounding of press on damp paper. **Trade-off:** set large, the letters look soft and dark, with no sharp serif anywhere. Subtracting a guessed ink gain would give a crisper font, but that would be my opinion about Froben's punches. The page is the evidence.
 - **Nothing harmonized.** Stems of n and m differ slightly, serifs differ per letter, curves are not symmetrical. All kept. **Trade-off:** no hinting-friendly alignment; small sizes on low-resolution screens look uneven, as in 1516.
 - **Median instead of mean.** The mean smears outliers into gray halos. The median loses real minority features, which is why the check in section 6 was needed.
-- **Smoothing follows the measured error.** I split the impressions of each letter in two halves, averaged both and compared them. The error of a common letter is about **0.5/1000 em**, that of letters with 25 to 60 prints about 1.3, and of the rarest that can be split up to 3.7 (X) (`research/halves.json`). It falls with the square root of the number of prints, as noise should. The curve fit is allowed to smooth away detail of that size and no more. So the waisted stem of the F stays (both halves have it), the fine jitter along it does not.
-- **Even inking for rare letters.** Letters found only in margins and signature lines are printed more heavily there. For letters with under 60 impressions I measured how much heavier their neighbors are than their own averages and took that amount off. This matters for K (3.5 units per side), m̃ (2.6) and above all X (8.7, measured against the I and V of the same chapter numbers). **Trade-off:** a correction, but one that comes from measurement, and it is listed per letter in `research/impression.json`.
+- **Smoothing follows the measured error.** I split the impressions of each letter in two halves, averaged both and compared them. The error of a common letter is about **0.5/1000 em**, that of letters with 25 to 70 prints about 1.5, and of the rarest that can be split up to 2.8 (`research/halves.json`). It falls with the square root of the number of prints, as noise should. The curve fit is allowed to smooth away detail of that size and no more. So the waisted stem of the F stays (both halves have it), the fine jitter along it does not.
+- **Even inking for rare letters.** Letters found only in margins and signature lines are printed more heavily there. For letters with under 60 impressions I measured how much heavier their neighbors are than their own averages and took that amount off. This matters for K (2.7 units per side), Y (2.5) and above all X (8.3, half from the I and V of the same chapter numbers and half from the X's in signature lines). **Trade-off:** a correction, but one that comes from measurement, and it is listed per letter in `research/impression.json`.
 
 ## 5. Spacing: recovering the metal
 
 Letters in a word stood body against body. So the distance between two neighbors is always (right part of the first) + (left part of the second), and the cast widths can be solved from the page.
 
-- 209,125 pairs of neighbors, 597 kinds of pair: after solving, the median deviation of a pair is **0.7/1000 em**. In other words, the model is right and there was no kerning at all. **The font therefore has no kern table.**
+- 497,597 pairs of neighbors, 792 kinds of pair: after solving, the median deviation of a pair is **0.7/1000 em**. In other words, the model is right and there was no kerning at all. **The font therefore has no kern table.**
 - The same test settles the ligatures: ſ + i, f + i, ff + i keep exactly the spacing that their separate widths predict. They are separate sorts whose hook hangs over the i. fl, ff, ſſ, ſt, ct break the rule and are real ligatures. **Trade-off:** no fi ligature in the font although every modern book face has one; the f touches the dot of the i here and there. So does Froben's.
 - One number cannot be measured from pairs: how the space is divided between the left and right side of all letters at once. I fixed it by asking that letters with two similar sides (o, x, l, n, u, H, I, O, M, T, V, A) sit in the middle on average.
-- **Word space: 139.5 units. The next peak is at 277.2, twice that.** The compositor used one kind of space and doubled it where a line had to be filled. The font's space is 140.
+- **Word space: 139.8 units. The next peak is at 277.3, twice that.** The compositor used one kind of space and doubled it where a line had to be filled. The font's space is 140.
 - Round letters have more air than straight ones, the reverse of modern practice. Kept.
 - Body: ascender 700, descender -300, no line gap. The line pitch of the book equals 1000 units, and the H (708) and the p (-276) just about fill it. A few hooks and tails reach further, as they did on the page, where they sometimes touch the next line. So `line-height: 1` reproduces the page. **Trade-off:** many programs' default settings will look very tight. That is what solid setting looks like.
 - Sides without enough evidence are borrowed from sides of the same shape: K, k, X, Y, Z, and a few heading capitals. Marked "borrowed" on the evidence page.
 
 ## 6. Things the averages revealed
 
-- **O is a Q without its tail.** The O has the same body width as the Q (812 and 804 units), its bowl correlates 0.993 with the Q's bowl, and there is a small stub at the bottom exactly where the tail begins. The O was made from the Q, and the stub was never cleaned off. It is in the font.
-- **There were two kinds of H.** In 185 of 261 cases the serifs on the left are cut off flush with the stem and the body is 66 units narrower. The common one is the default `H`; the one with whole serifs is `H.alt` (stylistic set 5).
+- **O is a Q without its tail.** The O has nearly the same body width as the Q (815 and 799 units), its bowl correlates 0.993 with the Q's bowl, and there is a small stub at the bottom exactly where the tail begins. The O was made from the Q, and the stub was never cleaned off. It is in the font.
+- **There were two kinds of H.** In 429 of 586 cases the serifs on the left are cut off flush with the stem and the body is 66 units narrower. The common one is the default `H`; the one with whole serifs is `H.alt` (stylistic set 5).
 - **Two kinds of *que*,** one with a curved foot and one with a flat foot. Same treatment.
-- **There were five kinds of hyphen**, and I first saw only two. Setting an unseen page (folio 192) with the font showed all its hyphens in the wrong place, which led to a separate search through all line ends (`tools/hyphens.py`, 1,803 found): short sloped (560), middle sloped (159), long sloped (146), short steep (367), long steep (571). My first version had averaged different ones together. The short sloped one is now the default hyphen, the long steep one is stylistic set 4, the long sloped one set 6 and also the en dash. All five are in the font under `salt`.
-- **The colon exists after all.** For most of the work this log said the Latin has none. Then I looked again at the linked Jerome page, saw *abuti : nempe*, and searched all lines and running heads for one lozenge above another: 19 finds (`tools/colons.py`), such as *dicẽs:*, *Hic est Christus:*, SECVNDVM MARCVM:. In 18 of them the upper dot printed only in part, mostly without its left half: probably a sort that was badly cast. On the Jerome page the same colon is whole. The 19th, on scan 577, is a different one with clean lozenges set wider apart. **Trade-off:** the default colon has the bitten upper dot, because that is what the book shows; the clean one is in stylistic set 5. The colon hangs about 60 units below the feet of the heading capitals but stands level with the text, so it came from the text case, and the two founts did not share a baseline.
+- **There were five kinds of hyphen**, and I first saw only two. Setting an unseen page (folio 192) with the font showed all its hyphens in the wrong place, which led to a separate search through all line ends (`tools/hyphens.py`, 4,661 found): short sloped (1,443), middle sloped (391), long sloped (350), short steep (968), long steep (1,509). My first version had averaged different ones together. The short sloped one is now the default hyphen, the long steep one is stylistic set 4, the long sloped one set 6 and also the en dash. All five are in the font under `salt`.
+- **The colon exists after all.** For most of the work this log said the Latin has none. Then I looked again at the linked Jerome page, saw *abuti : nempe*, and searched all lines and running heads for one lozenge above another: 28 finds (`tools/colons.py`), such as *dicẽs:*, *Hic est Christus:*, SECVNDVM MARCVM:. In 25 of them the lower dot is sharp and wider than a period, and the upper one is different every time: a ring, a few specks, once nearly whole. Ink that varies like that points to a dot that stood slightly too low in the metal and touched the paper only by chance. (I first wrote that its left half was missing. That was true of many prints, not of the sort.) The other three, on scans 300, 335 and 577, are clean and have dots of period size. **Trade-off:** the default colon has the ragged upper dot, because that is what the book shows; the clean one, two periods as far apart as on scans 300 and 335, is in stylistic set 5. The common colon hangs about 60 units below the feet of the heading capitals but stands level with the text, so it came from the text case, and the two founts did not share a baseline.
 - **One sort was misread by me.** A Q with a small hook in its tail, found 12 times, I first took for *Quia*. All contexts say *Quod*: *Quod si sal infatuatum* (Luke 14), *Quod si filii* (Romans 8), *Quod si quis non obedit* (2 Thessalonians 3). Once it carries a tilde and means *Quam*.
-- All other letters split into one cloud, not two: one punch each.
+- **The semicolon is Greek.** The Latin has exactly one, in Acts 17: *ad Athenas ; & accepto mãdato* (scan 324). The same mark stands all over the facing Greek column, where it is the question mark. So on that one line somebody reached into the wrong case. The font uses its shape, averaged from 139 prints, nearly all of them in the Greek (`tools/semicolon.py`). It replaces the one I had assembled from a comma and a period.
+- **Some letters were cast twice.** Measured over the whole book, the right side of S, Q, M, B, ꝗ, ꝓ and u comes in two widths, 18 to 46 units apart. Both kinds stand on the same pages, before the same letters, and their faces differ by only 3 to 6 units, where noise explains about 2 (`tools/castings.py`). So: same punch, a second casting on a wider body. For S it is 37 % of all prints, for u 6 %. **Trade-off:** the font has the commoner, narrower body. The percentages are on the evidence page.
+- **Most nines are sixes.** The two-halves test of section 4 gave the 9 three times the error its 48 prints should have. The reason: two shapes had been averaged into one. One has a steep tail (26 prints), the other a flat tail (37), and the flat one is a 6 turned upside down: laid over the turned 6 it correlates 0.983, where the 6 agrees with itself at 0.991 (`tools/nines.py`). Probably the case was short of nines. The version of round one had a blend of both, a 9 that never existed. **Trade-off:** by the rule "the commoner one is the default" the turned 6 would win. I made the real 9 the default anyway, because the other sort is already in the font, as the 6. It is `nine.alt`, in stylistic set 5.
+- All other letters split into one cloud, not two: one punch each, one casting. ꝓ came closest to an exception, but its two groups flow into each other: the same sort, with the overhanging loop filed or worn to different lengths.
 - The two -rum sorts are used side by side for no visible reason. ꝝ is the default, ꝶ is stylistic set 3.
 
 ## 7. What Froben did not have
@@ -93,7 +105,6 @@ The font has to survive modern text, but any new drawing would be invention. The
 | v | the y, tail cut at the baseline |
 | w, W | two v, two V, as printers did it |
 | J, U | the I and the V. In 1516 these were the same letter |
-| ; | comma with a period above it, as high as the upper dot of the colon |
 | ' " and curly quotes | raised commas |
 | ! | long steep hyphen above a period, as the *punctus admirativus* was written |
 | en and em dash | the long sloped hyphen, once and twice |
@@ -110,7 +121,7 @@ Typing modern text gives the letters you typed. The spelling of 1516 is a switch
 - `liga` (on): ct, ſt, ſſ, ff, fl.
 - `ss01` / `hist`: long s except at word ends, u for v, i for j, final ii as ij.
 - `ss02`: scribal contractions (que, quam, qui, quod, Quod, per, pro, -rum, -us, -tur, tilde for m and n). **Trade-off:** Froben's compositors used these to fill lines, not by rule. The feature applies them everywhere, which is denser than any page of the book.
-- `ss03` other -rum, `ss04` steep hyphen, `ss05` second castings (H, que, colon), `ss06` long sloped hyphen, `salt` all alternates.
+- `ss03` other -rum, `ss04` steep hyphen, `ss05` second castings (H, que, colon, the turned 6 as 9), `ss06` long sloped hyphen, `salt` all alternates.
 - `smcp` / `c2sc`: the capitals of the heading fount. **Trade-off:** calling them small caps is a modern idea. They are a different fount, 0.7 of the height of the text capitals. In the running heads they are spaced by 60 units, so `letter-spacing: .06em` gives the original look.
 - Numerals are at their printed size relative to the text. **Trade-off:** they look small next to the lower case. Scaling them would have been a readability fix.
 - `dlig`: ae and oe become æ and œ. Off by default because the font cannot know that *aer* has two syllables.
@@ -123,8 +134,8 @@ Typing modern text gives the letters you typed. The spelling of 1516 is a switch
 ## 10. Is it right? Checks
 
 - **An unseen page.** Folio 192 (scan 224, the beginning of John) was left out of all measurements. I typed its 32 lines by hand, set them in the font, placed only the first letter of each word and laid them over the scan. 77 % of the font's area falls on printed ink and 82 % of the printed ink is covered, with 2 px tolerance. What is left is mostly the uneven edge of the ink and loose spacing inside a few words. This test also exposed the wrong hyphens.
-- **Another book.** The page you linked, from Froben's Jerome of the same year, played no part in the font. Ten lines of it, typed by hand and placed word by word where they fit best (`tools/jerome.py`): 99.6 % of the font's area falls on ink and 95 % of the ink is covered, with 1 px tolerance. This is a milder test than folio 192: the scan is smaller (1 px is 29 units), the inking heavier, and the computer chose the best place for every word. But every word has its original length and shape. It is the same type.
-- **Letter by letter.** On five pages, 6,859 letters: the median distance between where the font puts a letter and where it was printed is 4.4/1000 em (about a third of a pixel in the scan), 90 % lie within 18.7, with no drift (0.10).
+- **Another book.** The page you linked, from Froben's Jerome of the same year, played no part in the font. Ten lines of it, typed by hand and placed word by word where they fit best (`tools/jerome.py`): 99.5 % of the font's area falls on ink and 95 % of the ink is covered, with 1 px tolerance. This is a milder test than folio 192: the scan is smaller (1 px is 29 units), the inking heavier, and the computer chose the best place for every word. But every word has its original length and shape. It is the same type.
+- **Letter by letter.** On five pages, 6,822 letters: the median distance between where the font puts a letter and where it was printed is 4.2/1000 em (about a third of a pixel in the scan), 90 % lie within 18.2, with no drift (0.12). Unlike folio 192, these pages were also measured to make the font.
 - **Font files.** All three pass the OpenType Sanitizer that browsers use. fontbakery's universal profile leaves these complaints, which I accept: no kerning (there was none), no capitals with tilde (there were none), OTF and TTF carry the same name (two formats of one font).
 - **Web tools.** 16 automated tests. Among them: the OTF written by the editor equals the sources glyph by glyph, and fontTools can read it; the UFO export opens and compiles; saving to the sources rebuilds the font.
 
@@ -141,9 +152,21 @@ Typing modern text gives the letters you typed. The spelling of 1516 is a switch
 - Interface text is Helvetica. **Trade-off:** Frobe in the headings only, because it is small and dense in running text at screen sizes.
 - The headings show the font without help: "Use it" reads "Vse it", because the U is a V.
 
-## 12. Open ends
+## 12. The second round
+
+The first version was finished with one admitted weakness: rare letters that rested on very few prints. This round went after that.
+
+- **The whole book instead of a sample.** 580 pages instead of 229. Common letters did not change visibly; rare ones have two to four times the evidence: X 38 averaged prints instead of 20, Z and *Quod* 25 instead of 12, *ver* 12 instead of 5, đ 40 instead of 10, F 116 instead of 46.
+- **K, k and Y from two copies**, see section 3. The first version used two of the four K's, because on the others the thin arm seemed to be missing. In ROMA all four are whole. The arm had not been lost, it was badly inked, and printed as loose specks that my program had left out. Those specks are now collected for all rare letters.
+- **What I had wrong:** the colon ("half its upper dot is missing"), the semicolon ("never"), the 9 (a blend of two sorts), and "one body per letter". Sections 6 and 7 are corrected.
+- **Bugs found on the way.** On four pages the scale was measured wrongly, by 2 % on scan 471, one of the four with a k. And rebuilding from scratch would have pulled the test page into the measurements; it is now excluded by name (`tools/pages.py`).
+- **Trade-off:** more prints also means more bad prints. The limits for what counts stayed the same, so for common letters the extra pages only give a wider choice of clear impressions, not a longer list.
+- **Nothing left to find.** I grouped the 26,661 shapes that fit no known letter well and looked at all 256 groups: touching letters, broken letters, folio numerals and Greek. Two looked new and were not (the top of the question mark, and the Greek psi). So the font has every sort of the Latin text that this method can find.
+- **What did not change:** the score on the unseen page, 77 % and 82 %. What is left there is the edge of the ink on one particular page, and no font can predict that.
+
+## 13. Open ends
 
 - **License.** None chosen. The scans are of a book in the public domain; the outlines are new. Your call.
 - **Greek.** Half the book. A second font by the same method would be possible.
 - **The big capitals** of the title page and the smaller roman of the *Annotationes* are different types and not included.
-- **Weakest letters**, where a second copy would help most: K (2 prints), k and Y (4), ver (5), the parentheses (about 10), Z and Quod (12), X (20). In the heading fount: Q (3) and X (7). The evidence page has a filter for them.
+- **Weakest letters**, where a third copy would help most: Y (7 prints), K and k (8), ver and the parentheses (12 or 13), the colon (19). In the heading fount: Q (3) and X (7). The evidence page has a filter for them.
