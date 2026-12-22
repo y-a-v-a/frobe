@@ -29,7 +29,7 @@ if __name__ == '__main__':
     pick = {}
     for c, v in by.items():
         q = np.array([I[k]['q'] for k in v]); n = len(v)
-        cut = np.percentile(q, 50 if n > 60 else 25 if n > 12 else 0); v = [k for k, qq in zip(v, q) if qq >= cut]
+        cut = np.percentile(q, 50 if n > 400 else 25 if n > 12 else 0); v = [k for k, qq in zip(v, q) if qq >= cut]
         if len(v) > MAXN: v = list(rng.choice(v, MAXN, replace=False))
         pick[c] = v
     pages = defaultdict(list)

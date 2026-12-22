@@ -12,15 +12,14 @@ U = 1000 / 84
 MIN_AREA = 350                                                              # specks and pinholes below this many square units are paper, not type
 
 
-def outline(name, dx, dy, thin=0., n=100, img=None):
+def outline(name, dx, dy, thin=0., n=360, img=None):
     """Average of sort `name` -> list of contours, each a list of (P0, C1, C2) nodes, in font units."""
     z = np.load(f'work/avg/{name}.npz') if img is None else None; m = z['med'] if img is None else img
-    if n < 25: m = cv2.GaussianBlur(m, (0, 0), 3. if n < 6 else 1.5)
+    e = max(9.5 / n ** .5, .7) / .7                                          # expected error of the averaged edge, 9.5 / sqrt(n) units (halves.py); 1 = as good as it gets
+    if n < 100: m = cv2.GaussianBlur(m, (0, 0), min(3., .55 * e))             # smooth as much as the evidence is uncertain, and no more
     cs = contours(m, AOS, R.UP, ALEAD, U, min_area=MIN_AREA)
     if sum(area(c) for c in cs) < 0: cs = [c[::-1] for c in cs]
-    cs.sort(key=lambda c: -abs(area(c))); out = []; worst = 0.
-    rough = n < 25                                                          # with few impressions paper noise survives the median: smooth more
-    pre, tan, tol = (6., 5., 3.) if n < 6 else (3.6, 3.4, 2.4) if rough else (1.8, 2.2, 1.6)
+    cs.sort(key=lambda c: -abs(area(c))); out = []; worst = 0.; pre, tan, tol = 1.8 * e ** .6, 2.2 * e ** .45, 1.6 * e ** .35
     for c in cs:
         nodes, w = fit(c + np.array([dx, dy]), tol=tol, pre=pre, tan=tan, thin=thin); worst = max(worst, w); out.append(nodes)
     return out, worst

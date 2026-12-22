@@ -18,6 +18,7 @@ python3 tools/heads.py
 python3 tools/register.py 5 top
 python3 tools/average.py top
 python3 tools/impression.py
+python3 tools/halves.py                                                   # precision of the averages
 
 # drawing
 tools/redraw.sh

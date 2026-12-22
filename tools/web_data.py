@@ -36,7 +36,7 @@ def crop(a):
 
 
 def evidence(f):
-    ev = json.load(open('research/evidence.json')); M = json.load(open('research/metrics.json'))['sorts']; fn = files(f.glyphOrder); back = {v[0]: k for k, v in SORT.items()}; T = {}; rng = np.random.default_rng(1516); jobs = defaultdict(list)
+    hv = json.load(open('research/halves.json')); ev = json.load(open('research/evidence.json')); M = json.load(open('research/metrics.json'))['sorts']; fn = files(f.glyphOrder); back = {v[0]: k for k, v in SORT.items()}; T = {}; rng = np.random.default_rng(1516); jobs = defaultdict(list)
     for d in ('avg', 'seen'): shutil.rmtree(f'{WEB}/img/{d}', ignore_errors=True); os.makedirs(f'{WEB}/img/{d}')
     I = {'si': pickle.load(open('work/reg.pkl', 'rb')), 'top': pickle.load(open('work/reg_top.pkl', 'rb'))}; by = {c: defaultdict(list) for c in I}
     for c in I:
@@ -49,7 +49,7 @@ def evidence(f):
             ys, xs = np.nonzero(a > .06); x0, x1, y0, y1 = max(xs.min() - 6, 0), min(xs.max() + 7, W), max(ys.min() - 6, 0), min(ys.max() + 7, H)
             rgba = np.zeros((y1 - y0, x1 - x0, 4), np.uint8); rgba[..., 3] = np.clip(a[y0:y1, x0:x1], 0, 1) * 255; rgba[..., 2] = 255; rgba[..., 1] = 40; rgba[..., 0] = 24   # red ink on nothing
             cv2.imwrite(f'{WEB}/img/avg/{fn[n]}.webp', cv2.resize(rgba, None, fx=.75, fy=.75, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82])
-            u = U / AOS; t.update(img=[round(float((x0 - .0) * u - ALEAD * U + m['left']), 1), round(float(R.UP * U - y0 * u - m['base']), 1), round(float((x1 - x0) * u), 1), round(float((y1 - y0) * u), 1)], file=fn[n], seen=e['seen'], avg=e['averaged'], nl=e['left'], nr=e['right'], bor=e.get('borrowed'), fit=e['fit'], gain=round(e['gain'], 1), sd=round(e['base_sd'], 1))
+            u = U / AOS; t.update(img=[round(float((x0 - .0) * u - ALEAD * U + m['left']), 1), round(float(R.UP * U - y0 * u - m['base']), 1), round(float((x1 - x0) * u), 1), round(float((y1 - y0) * u), 1)], file=fn[n], seen=e['seen'], avg=e['averaged'], nl=e['left'], nr=e['right'], bor=e.get('borrowed'), fit=e['fit'], err=hv.get(s, [0, round(9.5 / e['averaged'] ** .5, 1)])[1], gain=round(e['gain'], 1), sd=round(e['base_sd'], 1))
             copy = 'top' if (n.endswith('.sc') or n in ('one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'zero') or not by['si'].get(s)) and by['top'].get(s) else 'si'; v = by[copy][s]
             if n in ('K',): v = [i for i in v if i['page'] in (141, 145)]
             v = [v[j] for j in sorted(rng.choice(len(v), min(10, len(v)), replace=False))]; t['pages'] = []; L = -200 if n in ('tur',) else 0
@@ -70,9 +70,20 @@ def john():
     k = (m['lines'][31]['y'] - m['lines'][1]['y']) / 30; dump('john', dict(w=x1 - x0, h=y1 - y0, size=round(k, 2), lines=[[[w['t'].replace('q;', '\ue8bf'), round(w['x'] - x0, 1), round(w['y'] - y0, 1)] for w in l] for l in lines]))
 
 
+def stack(sort='g', steps=(1, 3, 10, 30, 100, 360)):
+    """What averaging does: the median of 1, 3, 10 ... impressions of one letter, taken in random order."""
+    from average import grab
+    I = [i for i in pickle.load(open('work/reg.pkl', 'rb')) if i['sort'] == sort and i.get('q', 0) > .9]; rng = np.random.default_rng(4); pg = defaultdict(list); m = json.load(open('research/metrics.json'))['sorts'][sort]; os.makedirs(f'{WEB}/img/stack', exist_ok=True)
+    pick = list(rng.choice(len(I), max(steps), replace=False)); [pg[I[k]['page']].append((k, I[k])) for k in pick]; S = {}
+    with ProcessPoolExecutor(4) as ex: [S.update(r) for r in ex.map(grab, [(q, v, 'si') for q, v in sorted(pg.items())])]
+    for n in steps:
+        a = np.median(np.stack([S[k] for k in pick[:n]]), axis=0) / 200; H, W = a.shape; r = np.zeros((H, W, 4), np.uint8); r[..., 3] = np.clip((a - .06) / .94, 0, 1) * 255; r[..., 2] = 255; r[..., 1] = 40; r[..., 0] = 24; cv2.imwrite(f'{WEB}/img/stack/{sort}-{n}.webp', r, [cv2.IMWRITE_WEBP_QUALITY, 82])
+    u = U / AOS; return dict(sort=sort, steps=list(steps), of=len(I), img=[round(float(-ALEAD * U + m['left']), 1), round(float(R.UP * U - m['base']), 1), round(W * u, 1), round(H * u, 1)])
+
+
 def study():
     from metrics import load, baselines
-    M = json.load(open('research/metrics.json')); I = load(); baselines(I); L = defaultdict(list); S = M['sorts']; gaps = []; res = []
+    st = stack(); M = json.load(open('research/metrics.json')); I = load(); baselines(I); L = defaultdict(list); S = M['sorts']; gaps = []; res = []
     for i in I:
         if i['sort'] in S: L[i['page'], i['line']].append(i)
     for v in L.values():
@@ -81,7 +92,8 @@ def study():
             g = (b['X'] - a['X']) / (a['s'] / 1000) - S[a['sort']]['right'] - S[b['sort']]['left']
             if a['q'] > .9 and b['q'] > .9 and -60 < g < 420 and min(S[a['sort']]['nR'], S[b['sort']]['nL']) > 100: gaps.append(g)
     h, _ = np.histogram(gaps, bins=np.arange(-60, 421, 4)); v = json.load(open('research/variants.json')) if os.path.exists('research/variants.json') else {}
-    dump('study', dict(gaps=h.tolist(), gap0=-60, gapw=4, pairs=M['pairs'], types=M['pair_types'], resid=M['median_abs'], space=M['space'], letterspace=M['letterspace'], strokes=[[s[1], s[2]] for s in json.load(open('research/hyphens.json'))['strokes']], hyphens=json.load(open('research/hyphens.json'))['count'], total=sum(1 for i in I)))
+    hv = json.load(open('research/halves.json')); big = [e for n, e in hv.values() if n >= 300]; few = [e for n, e in hv.values() if 25 <= n < 60]
+    dump('study', dict(stack=st, err=dict(common=round(float(np.median(big)), 1), rare=round(float(np.median(few)), 1), sorts=hv), gaps=h.tolist(), gap0=-60, gapw=4, pairs=M['pairs'], types=M['pair_types'], resid=M['median_abs'], space=M['space'], letterspace=M['letterspace'], strokes=[[s[1], s[2]] for s in json.load(open('research/hyphens.json'))['strokes']], hyphens=json.load(open('research/hyphens.json'))['count'], total=sum(1 for i in I)))
     print(len(gaps), 'gaps', M['space'])
 
 

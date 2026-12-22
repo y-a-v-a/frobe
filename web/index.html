@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frobe type specimen</title>
+<meta name="claude:search" content="Type specimen for Frobe, a revival of the roman type that Johann Froben used in Basel in 1516. Shows the font laid over a scan of the original page, a text tester with historical spelling, a reset title page and the full character set. Black, red and blue on white, like a Swiss poster.">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero { padding-top: 8px; padding-bottom: 0 } .hero h1 { font-size: clamp(110px, 15.6vw, 290px); line-height: .8; margin: .12em 0 auto -.02em } .hero .cols { row-gap: 32px } .hero .s5 { display: flex; flex-direction: column } .hero .lead { margin-top: 36px }
+.hero .lead { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.38 } .hero .row { margin: 26px 0 34px } .key b { font-weight: 700 }
+#plate { max-height: min(84vh, 900px); min-height: 380px }
+#text { display: block; width: 100%; min-height: 4em; padding: .06em 0 .3em; border: 0; border-bottom: 1px solid var(--ink); background: none; font-family: Frobe, serif; line-height: 1; resize: none; overflow: hidden; outline-offset: 8px }
+.set { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 30px } .set label { display: flex; align-items: center; gap: 14px; max-width: 420px } .set output { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums }
+.title { container-type: inline-size; text-align: center; background: var(--red); color: #0b0b0c } .title div { font: 5.02cqw/1 Frobe, serif; white-space: nowrap; font-feature-settings: "ss04" 0 } 
+.title .big { font-size: 19.4cqw; line-height: .98 } .title .sc { font-feature-settings: "c2sc"; letter-spacing: .06em } .title .wide { letter-spacing: .24em; line-height: 1.12 } .title i { font-style: normal; font-feature-settings: "c2sc"; letter-spacing: .06em }
+.title .priv { font-size: 4.55cqw } .title .gap { height: 1em }
+.sizes > div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line) } .sizes .f { line-height: 1.02 }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); margin: 14px 0 44px } .grid a { display: block; text-align: center; text-decoration: none; padding: 10px 2px 6px } .grid a:hover { background: var(--tint) } .grid svg { display: block; width: 100%; height: 66px; fill: currentColor; overflow: visible } .grid .add { color: var(--blue-text) }
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr)); gap: 44px clamp(16px, 2.4vw, 40px); margin-top: 40px } .pairs .f { font-size: clamp(38px, 3.5vw, 54px); line-height: 1.1; white-space: nowrap } .pairs p { font-size: 15px } .pairs h3 { margin: 12px 0 2px }
+pre { margin: 14px 0; padding: 16px; background: var(--tint); overflow-x: auto; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Pages"><a href="index.html">Frobe</a><a href="index.html" aria-current="page">Specimen</a><a href="making.html">Making of</a><a href="evidence.html">Evidence</a><a href="editor.html">Editor</a></nav>
+
+<section class="hero"><div class="cols">
+  <div class="s5">
+    <h1>Frobe</h1>
+    <p class="lead">The roman that Johann Froben used in Basel in 1516, measured from <span id="n"></span> printed letters of Erasmus’s <em>Novum Instrumentum</em>. One weight, no corrections: ink spread, uneven stems and all.</p>
+    <div class="row" style="margin-bottom:0"><a class="btn main" href="../fonts/Frobe-Regular.otf" download>Download OTF</a><a class="btn" href="../fonts/Frobe-Regular.woff2" download>WOFF2</a><a class="btn" href="../fonts/Frobe-Regular.ttf" download>TTF</a></div>
+  </div>
+  <figure class="s7">
+    <div id="plate"></div>
+    <figcaption class="small key" style="padding:12px 0 28px"><b style="color:var(--red-text)">Red</b> is the ink of 1516, folio 192, the opening of John. <b style="color:var(--blue-text)">Blue</b> is the same text typed in Frobe. Black is where they agree. Drag the blue layer. This page was not used to make the font.</figcaption>
+  </figure>
+</div></section>
+
+<section style="border-top:1px solid var(--line)">
+  <div class="set">
+    <div class="row" id="presets" role="group" aria-label="Sample texts"></div>
+    <div class="row" id="feats" role="group" aria-label="Type features"></div>
+    <label for="size"><span>Size</span><input id="size" type="range" min="14" max="200" value="72"><output id="sizeo" for="size"></output></label>
+  </div>
+  <textarea id="text" class="f" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Type here to try the font"></textarea>
+  <p class="small soft" style="margin-top:14px">Set solid, as Froben did: the line height equals the type size. Letters he did not have fall back to pieces of letters he did.</p>
+</section>
+
+<section class="red"><div class="cols" style="align-items:center">
+  <div class="s8 title" aria-label="The title page of the Novum Instrumentum, set in Frobe" id="tp"></div>
+  <div class="s4"><h2>The title page, line for line</h2><p style="margin-top:18px">Froben let the text run out into an hourglass. At the narrowest point stands <span class="f" style="font-size:1.25em">ram</span>, the second half of <em>true</em>.</p>
+  <p>It ends with an instruction to the reader: whoever you are who loves true theology, read, get to know, and only then judge. And do not take offense at once where you find something changed. Weigh whether it was changed for the better.</p>
+  <p class="small">The big first line was cut in a larger size in 1516. Here it is the text capital, enlarged.</p></div>
+</div></section>
+
+<section class="sizes" id="sizes"></section>
+
+<section style="border-top:1px solid var(--line)"><h2>What the case holds</h2><p style="margin:18px 0 40px">Black letters come from the book. <span style="color:var(--blue-text)">Blue ones</span> did not exist in Froben’s case and are assembled from parts of his letters. Pick one to see its evidence.</p><div id="set"></div></section>
+
+<section class="blue"><h2>How a compositor of 1516 types</h2><div class="pairs" id="pairs"></div></section>
+
+<section><div class="cols"><div class="s6"><h2>Use it</h2>
+<p style="margin-top:18px">Historical spelling is off by default, so what you type is what you get. Switch it on per element:</p>
+<pre>@font-face {
+  font-family: Frobe;
+  src: url(Frobe-Regular.woff2) format("woff2");
+}
+.page-of-1516 {
+  font: 24px/1 Frobe;            /* solid setting */
+  font-feature-settings: "ss01", "ss02";
+}
+.running-head {
+  font-variant-caps: all-small-caps;
+  letter-spacing: .06em;         /* as measured */
+}</pre></div>
+<div class="s6"><h2>Change it</h2><p style="margin-top:18px">The <a href="editor.html">glyph editor</a> runs in the browser. It shows each outline on top of the averaged print, lets you move points and spacing, previews text in the edited font and exports OTF, WOFF or UFO.</p><p>The sources are a plain UFO, so any other font editor works too.</p></div></div></section>
+
+<footer class="small soft"><p>Scans: Smithsonian Libraries copy of <em>Novum Instrumentum omne</em>, Basel, Johann Froben, 1516, through the Internet Archive (<a href="https://archive.org/details/nouuminstrument00eras">nouuminstrument00eras</a>).</p></footer>
+
+<script src="data/font.js"></script><script src="data/evidence.js"></script><script src="data/john.js"></script><script src="data/study.js"></script><script src="js/frobe.js"></script><script src="js/plate.js"></script>
+<script>{
+const $ = s => document.querySelector(s), F = FROBE_FONT, E = FROBE_EVIDENCE, esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+$('#n').textContent = FROBE_STUDY.total.toLocaleString('en-US');
+const p = plate($('#plate'), { to: 1130, off: [26, 15] }); document.fonts.load('80px Frobe').then(() => setTimeout(() => p.glide([5, 3], 1600), 900));
+
+/* tester */
+const TEXTS = { 'John 1': 'In principio erat verbum, & verbum erat apud deum, & deus erat verbum. Hoc erat in principio apud deum. Omnia per ipsum facta sunt, & sine ipso factum est nihil, quod factum est.', Adages: 'Festina lente. Dulce bellum inexpertis. Homo bulla. Ne quid nimis. Nosce teipsum.', English: 'A compositor in Basel lifts the letters from his case one by one, and never sees the book he is making the right way round.', Alphabet: 'abcdefghilmnopqrstuxyz æœ & ABCDEFGHIKLMNOPQRSTVXYZ 1234567890' };
+const FEATS = [['ss01', 'Spelling of 1516', 1], ['ss02', 'Contractions', 0], ['liga', 'Ligatures', 1], ['smcp', 'Heading capitals', 0], ['ss04', 'Steep hyphen', 0], ['ss05', 'Second castings', 0], ['ss03', 'Other -rum', 0]], state = Object.fromEntries(FEATS.map(f => [f[0], !!f[2]]));
+const t = $('#text'), size = $('#size'), fit = () => { t.style.fontSize = size.value + 'px'; $('#sizeo').textContent = size.value + ' px'; t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; };
+const apply = () => { t.style.fontFeatureSettings = Object.entries(state).map(([k, v]) => `"${k}" ${+v}`).join(','); document.querySelectorAll('#feats button').forEach(b => b.setAttribute('aria-pressed', state[b.dataset.f])); fit(); };
+$('#presets').innerHTML = Object.keys(TEXTS).map(k => `<button type="button">${k}</button>`).join(''); $('#presets').onclick = e => { if (TEXTS[e.target.textContent]) { t.value = TEXTS[e.target.textContent]; fit(); } };
+$('#feats').innerHTML = FEATS.map(([f, n]) => `<button type="button" data-f="${f}">${n}</button>`).join(''); $('#feats').onclick = e => { const f = e.target.dataset.f; if (f) { state[f] = !state[f]; apply(); } };
+t.value = TEXTS['John 1']; if (innerWidth < 700) size.value = 40; t.oninput = size.oninput = fit; addEventListener('resize', fit); apply(); document.fonts.ready.then(fit);
+
+/* title page: | separates font features, see the original on scan 5 */
+const TP = ['=NOVVM IN', 'ſtrumentũ omne, diligenter ab ~ERASMO ROTERODAMO', 'recognitum & emendatum,nõ ſolum ad græcam ueritatem,ue-', 'rumetiam ad multorum utriuſq; linguæ codicum, eorumq; ue-', 'terum ſimul & emendatorum fidem, poſtremo ad pro-', 'batiſſimorum autorum citationem,emendationem', '& interpretationem,præcipue,Origenis, Chry', 'ſoſtomi, Cyrilli, Vulgarĳ, Hieronymi, Cy-', 'priani, Ambroſĳ, Hilarĳ, Auguſti/', 'ni,una cũ Annotationibus,quæ', 'lectorem doceant,quid qua', 'ratione mutatum ſit.', 'Quiſquis igitur', 'amas ue-', 'ram', 'Theolo/', 'giam,lege,cogno', 'ſce, ac deinde iudica.', 'Neq; ſtatim offendere, ſi', 'quid mutatum offenderis,ſed', 'expende,num in melius mutatum ſit.', '', '*APVD INCLYTAM', '*GERMANIAE BASILAEAM.'];
+$('#tp').innerHTML = TP.map(l => l === '' ? '<div class="gap"></div>' : `<div class="${l[0] === '=' ? 'big' : l[0] === '*' ? 'sc wide' : ''}">${esc(l.replace(/^[=*]/, '')).replace(/q;/g, '\ue8bf').replace(/~(.*)$/, '<i>$1</i>')}</div>`).join('');
+
+$('#sizes').innerHTML = [[132, 'Quiſquis igitur'], [84, 'amas ueram Theologiam,'], [54, 'lege, cognoſce, ac deinde iudica.'], [36, 'Neq; ſtatim offendere, ſi quid mutatum offenderis,'], [24, 'ſed expende, num in melius mutatum ſit. Omnia per ipſum facta ſunt, & ſine ipſo factum eſt nihil, quod factum eſt.'], [17, 'In ipſo uita erat, & uita erat lux hominum, & lux in tenebris lucet, & tenebræ eam non comp̃henderunt. Fuit homo miſſus a deo, cui nomen erat Ioannes. Hic uenit in teſtimonium, ut teſtimonium perhiberet de lumine, ut oẽs crederent per illũ.']]
+  .map(([s, x]) => `<div><span class="small soft">${s}</span><span class="f" style="font-size:min(${s}px, ${s > 60 ? s / 9.6 : 60}vw)">${esc(x).replace(/q;/g, '\ue8bf')}</span></div>`).join('');
+
+/* character set */
+const is = (n, re) => re.test(n), G = [['Lower case', n => is(n, /^([a-z]|longs|dotlessi|ae|oe)$/)], ['Capitals', n => is(n, /^([A-Z](\.alt)?)$/)], ['Ligatures', n => is(n, /^(c_t|longs_t|longs_longs|f_f|f_l|ij)$/)], ['Scribal sorts', n => is(n, /tilde$|^(que|quam|qui|quod|per|pro|ver|rum|us|tur|d_er|l_er|dcroat|Que)(\.alt)?$/)], ['Heading fount', n => /\.sc$/.test(n)], ['Figures and points', n => !/comb$|^space$|notdef/.test(n)]], done = new Set();
+$('#set').innerHTML = G.map(([title, test]) => { const names = F.order.filter(n => !done.has(n) && test(n)); names.forEach(n => done.add(n));
+  return `<h3>${title}</h3><div class="grid">${names.map(n => { const g = F.glyphs[n]; return `<a href="evidence.html#${n}" title="${n}" class="${E[n].s ? '' : 'add'}"><svg viewBox="0 -760 ${g.w || 300} 1080" aria-label="${n}" role="img"><path transform="scale(1 -1)" d="${Frobe.path(Frobe.resolve(F.glyphs, n))}"/></svg></a>`; }).join('')}</div>`; }).join('');
+
+$('#pairs').innerHTML = [['conſules coniuges', 'consules coniuges', 'ss01', 'Long s, i for j, u for v', 'Long s stands everywhere but at the end of a word. One lower-case letter serves for u and v.'], ['', 'neque populorum', 'ss01,ss02', 'Contractions', 'Medieval shorthand, cast in metal. The compositor reached for it when a line ran too long.'], ['', 'dictum effluit posset', 'ss01', 'Ligatures', 'Five true ligatures: ct, ff, fl, ſt and ſſ. The fi is not one: the f simply leans over the i.'], ['', 'filii Ambrosii', 'ss01', 'Final ij', 'The last of two i’s grows a tail, so that nobody can add a stroke to it.'], ['', 'EPISTOLA', 'c2sc', 'Heading fount', 'Capitals of a separate fount, for running heads, with 60 units of space between them.'], ['', 'in- in- in- in- in-', '', 'Five hyphens', 'Sloped and steep, short and long. They stand at line ends only, mixed freely.']]
+  .map(([, s, f, h, d]) => `<div><div class="f" style="font-feature-settings:${f ? f.split(',').map(x => `'${x}'`).join(',') : 'normal'};${f === 'c2sc' ? 'letter-spacing:.06em' : ''}">${h === 'Five hyphens' ? ['', "'ss06'", "'salt' 3", "'ss04'", "'salt' 4"].map(x => `<span style="font-feature-settings:${x || 'normal'}">in-</span>`).join(' ') : s}</div><h3>${h}</h3><p>${d}</p></div>`).join('');
+}</script>
+</body>
+</html>
