@@ -16,7 +16,7 @@ riam. Atq; hoc fuci genus,nec Platoni diſplicuit,nec Origeni , nec horũ
 dogma ſecutis.Certe obĳcit hoc Hieronymus Ruffino,atq; hic uiciſſim
 in Hieronymum regerit,malens alterum eodem conſpurcare luto, q~; in
 ſe coniectum lutum abſtergere.Eſt quidem mira quædam uulgi credu-'''.replace('q~;', '\ue8bf\u0303').replace('q;', '\ue8bf').split('\n')
-B = hb.Blob.from_file_path('fonts/Frobe-Regular.otf'); F = hb.Font(hb.Face(B)); GS = TTFont('fonts/Frobe-Regular.otf').getGlyphSet()
+B = hb.Blob.from_file_path('fonts/Frobe-OG.otf'); F = hb.Font(hb.Face(B)); GS = TTFont('fonts/Frobe-OG.otf').getGlyphSet()
 
 
 def word(t, size, z=4):

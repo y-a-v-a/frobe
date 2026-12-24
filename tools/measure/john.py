@@ -40,7 +40,7 @@ erat.""".split('\n')
 
 
 def shaper():
-    f = hb.Font(hb.Face(hb.Blob.from_file_path('fonts/Frobe-Regular.otf'))); names = TTFont('fonts/Frobe-Regular.otf').getGlyphOrder()
+    f = hb.Font(hb.Face(hb.Blob.from_file_path('fonts/Frobe-OG.otf'))); names = TTFont('fonts/Frobe-OG.otf').getGlyphOrder()
     def shape(t, feat={}):
         b = hb.Buffer(); b.add_str(t.replace('q;', '\ue8bf')); b.guess_segment_properties(); hb.shape(f, b, feat); x = 0; out = []
         for i, p in zip(b.glyph_infos, b.glyph_positions): out.append([names[i.codepoint], x + p.x_offset]); x += p.x_advance
@@ -50,7 +50,7 @@ def shaper():
 
 if __name__ == '__main__':
     m = json.load(open(f'work/seg/si_{P:04d}.json')); z = np.load(f'work/seg/si_{P:04d}.npz'); ink = z['ink'].astype(np.float32) / 255 * 1.2; H, W = ink.shape
-    shape = shaper(); gs = TTFont('fonts/Frobe-Regular.otf').getGlyphSet(); C = {}; L = m['lines'][1:]; k = (L[30]['y'] - L[0]['y']) / 30 / 1000; print('px per em %.2f' % (k * 1000), 'lines', len(L), 'typed', len(TEXT))
+    shape = shaper(); gs = TTFont('fonts/Frobe-OG.otf').getGlyphSet(); C = {}; L = m['lines'][1:]; k = (L[30]['y'] - L[0]['y']) / 30 / 1000; print('px per em %.2f' % (k * 1000), 'lines', len(L), 'typed', len(TEXT))
     L[31]['fit'] = dict(L[30]['fit'], c=L[30]['fit']['c'][:-1] + [L[30]['fit']['c'][-1] + 1000 * k])
     from pages import eval_line
     def poly(run, x0, base, zoom):

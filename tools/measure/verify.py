@@ -1,6 +1,6 @@
 """Set the book with the font and compare. Every recognised letter of a page is replaced by the glyph from the built font:
 word by word, only the start of each word is taken from the scan, everything inside follows from the font's advance widths.
-usage: verify.py [page ...]   prints position errors; writes work/verify_<page>.png (scan red, font cyan, both black)
+usage: [CUT=Punch] verify.py [page ...]   prints position errors; writes work/verify_<cut>_<page>.png (scan red, font cyan, both black)
 """
 import json, pickle, sys, numpy as np, cv2
 from collections import defaultdict
@@ -9,6 +9,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from sorts import SORT
 import register as R
 from metrics import load, baselines
+from cut import CUT
 U = 1000 / 84
 
 
@@ -39,7 +40,7 @@ def words(I, page, gap=9.):
 
 
 def main(pages):
-    I = [i for i in load() if i['sort'] in SORT]; baselines(I); f = TTFont('fonts/Frobe-Regular.otf'); gs = f.getGlyphSet(); hm = f['hmtx']; M = json.load(open('research/metrics.json'))['sorts']; shape = {}; err = []; per = defaultdict(list)
+    I = [i for i in load() if i['sort'] in SORT]; baselines(I); f = TTFont(f'fonts/Frobe-{CUT}.otf'); gs = f.getGlyphSet(); hm = f['hmtx']; M = json.load(open('research/metrics.json'))['sorts']; shape = {}; err = []; per = defaultdict(list)
     for p in pages:
         ink, lab = R.page(p); H, W = ink.shape; z = 3; can = np.zeros((H * z // 1, W * z // 1), np.uint8) if len(pages) < 6 else None
         for w in words(I, p):
@@ -55,7 +56,7 @@ def main(pages):
                     ps = [np.round((np.stack([(q[:, 0] + x + o) * k, i['by'] - q[:, 1] * k], 1) + .5) * z * 16).astype(np.int32) for q in shape[n]]; cv2.fillPoly(can, ps, 255, cv2.LINE_AA, 4)
         if can is not None:
             g = cv2.resize(can, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; s = np.clip(ink, 0, 1); out = np.stack([1 - s, 1 - s, 1 - g], 2)  # BGR: scan removes blue+green -> red; font removes red -> cyan
-            cv2.imwrite(f'work/verify_{p}.png', (out * 255).astype(np.uint8)); hit = (np.minimum(s, g)).sum() / np.maximum(s, g).sum(); print(p, 'ink overlap', round(float(hit), 3))
+            cv2.imwrite(f'work/verify_{CUT}_{p}.png', (out * 255).astype(np.uint8)); hit = (np.minimum(s, g)).sum() / np.maximum(s, g).sum(); print(p, 'ink overlap', round(float(hit), 3))
     err = np.array(err); print(len(err), 'letters; median |error| %.1f units, 90 %% within %.1f, bias %.2f' % (np.median(np.abs(err)), np.percentile(np.abs(err), 90), err.mean()))
     return per
 

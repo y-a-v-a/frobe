@@ -34,6 +34,6 @@ def proof(font, M, ev, name, sc=.8, W=900, H=1000, top=800, handles=True):
 
 
 if __name__ == '__main__':
-    font = ufoLib2.Font.open('sources/Frobe-Regular.ufo'); M = json.load(open('research/metrics.json')); ev = json.load(open('research/evidence.json')); L = [proof(font, M, ev, n) for n in sys.argv[2:]]; n = 4
+    font = ufoLib2.Font.open('sources/Frobe-OG.ufo'); M = json.load(open('research/metrics.json')); ev = json.load(open('research/evidence_og.json')); L = [proof(font, M, ev, n) for n in sys.argv[2:]]; n = 4
     while len(L) % n: L.append(np.full_like(L[0], 255))
     cv2.imwrite(sys.argv[1], np.vstack([np.hstack(L[i:i + n]) for i in range(0, len(L), n)]))
