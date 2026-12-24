@@ -3,13 +3,15 @@
 @font-face { font-family: "Frobe Punch"; src: url(../fonts/Frobe-Punch.woff2) format("woff2"), url(../fonts/Frobe-Punch.otf) format("opentype"); font-display: block; }
 :root { --face: "Frobe OG"; color-scheme: light dark; --bg: light-dark(#fff, #0c0c0d); --ink: light-dark(#0b0b0c, #f5f5f5); --soft: light-dark(#5d5d62, #a5a5ab); --line: light-dark(#d5d5d8, #37373b); --tint: light-dark(#f3f3f4, #18181a);
   --red: #ff2818; --blue: light-dark(#00b4e6, #00dcf0); --red-text: light-dark(#cf1a0c, #ff6a5c); --blue-text: light-dark(#00719a, #3fd6f0); --mix: multiply; --pad: max(4vw, 16px); }
-:root[data-cut=Punch] { --face: "Frobe Punch" } .og { font-family: "Frobe OG", serif } .pu { font-family: "Frobe Punch", serif } :root[data-cut=Punch] .if-og, :root:not([data-cut=Punch]) .if-punch { display: none }
+:root[data-cut=Punch] { --face: "Frobe Punch" } :root[data-cut=Punch] .if-og, :root:not([data-cut=Punch]) .if-punch { display: none }
 :root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark; --mix: screen }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --mix: screen } }
 * { box-sizing: border-box; min-width: 0 } [hidden] { display: none !important }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; overflow-x: clip }
 .f, h1, h2 { font-family: var(--face), serif; font-weight: 400; line-height: 1 }
+/* always this cut, whatever the switch says; has to come after .f */
+.og { font-family: "Frobe OG", serif } .pu { font-family: "Frobe Punch", serif }
 h1, h2, h3, p, figure, ul { margin: 0; padding: 0 }
 h2 { font-size: clamp(36px, 5vw, 72px); text-wrap: balance }
 h3 { font-size: 17px; font-weight: 700 }

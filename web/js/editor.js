@@ -102,7 +102,7 @@
   const copy = () => { const g = G[cur], cs = new Set([...sel].map(k => parse(k)[0])), src = Frobe.resolve(G, cur); clip = clone(cs.size ? g.c.filter((_, i) => cs.has(i)) : src); $('#paste').disabled = !clip.length; say(`${clip.length} contour${clip.length === 1 ? '' : 's'} copied`); };
   const paste = () => { if (!clip?.length) return; edit(g => { const at = g.c.length; g.c.push(...clone(clip).map(round)); sel = new Set(clip.flatMap((c, i) => c.map((_, j) => key(at + i, j)))); }); };
   const reverseSel = () => edit(g => { const cs = new Set([...sel].map(k => parse(k)[0])); g.c = g.c.map((c, i) => !cs.size || cs.has(i) ? Frobe.reverse(c) : c); sel.clear(); });
-  const take = () => { const a = slim(G[cur]), b = slim(SET[Cut.other].G[cur]); if (JSON.stringify(a) === JSON.stringify(b)) return say(`The same in ${Cut.other}`); sel.clear(); edit(g => Object.assign(g, clone(b))); say(`Outline taken from ${Cut.other}`); };
+  const take = () => { const shape = S => ({ w: S[cur].w, c: Frobe.resolve(S, cur).map(round) }), b = shape(SET[Cut.other].G); if (JSON.stringify(shape(G)) === JSON.stringify(b)) return say(`The same in ${Cut.other}`); sel.clear(); edit(g => Object.assign(g, clone(b), { k: [] })); say(`Outline taken from ${Cut.other}`); };
   const detach = () => edit(g => { g.c = Frobe.resolve(G, cur).map(round); g.k = []; });
 
   /* ---- drawing ---- */

@@ -62,4 +62,13 @@ test('each cut has its own edits; the other one can be shown and taken over', op
   await page.click('#take'); assert.deepEqual((await g('n')).c, b.c); await page.click('#undo'); assert.deepEqual(await g('n'), og);
   await page.click('.top [data-cut-to=Punch]'); await page.click('#tosrc'); await page.waitForFunction(() => /Saved|Not saved/.test(document.querySelector('#msg').textContent), null, { timeout: 60000 }); assert.match(fs.readFileSync(path.join(tmp, 'sources/Frobe-Punch.ufo/glyphs/n.glif'), 'utf8'), new RegExp(`y="${b.c[0][0][1]}"`)); assert.deepEqual(await page.evaluate(() => FrobeEditor.edited()), []);
 });
+test('taking over works for letters built from parts too', opts, async () => {
+  await page.click('.top [data-cut-to=OG]'); await page.evaluate(() => { location.hash = 'J'; }); await page.waitForTimeout(100); const og = await g('J'); assert.ok(og.k.length, 'J is built from parts');
+  const drawn = cut => page.evaluate(cut => Frobe.resolve(FROBE_FONTS[cut].glyphs, 'J').map(c => c.map(p => [Math.round(p[0]), Math.round(p[1]), p[2]])), cut), pu = await drawn('Punch'); assert.notDeepEqual(await drawn('OG'), pu);
+  await page.click('#take'); const t = await g('J'); assert.deepEqual(t.k, []); assert.deepEqual(t.c.map(c => c.map(p => [Math.round(p[0]), Math.round(p[1]), p[2]])), pu); await page.click('#undo'); assert.deepEqual(await g('J'), og);
+});
+test('the samples side by side on the specimen stay in their own cut', opts, async () => {
+  const p = await browser.newPage(); for (const cut of ['OG', 'Punch']) { await p.goto(`http://localhost:${port}/web/index.html?cut=${cut}`); const L = await p.evaluate(() => [...document.querySelectorAll('.og, .pu')].map(e => [e.classList.contains('og') ? 'Frobe OG' : 'Frobe Punch', getComputedStyle(e).fontFamily])); assert.ok(L.length > 5); for (const [want, got] of L) assert.ok(got.includes(want), `${want}, not ${got}, with the switch on ${cut}`); }
+  await p.close();
+});
 test('no errors in the console', opts, () => assert.deepEqual(errors, []));
