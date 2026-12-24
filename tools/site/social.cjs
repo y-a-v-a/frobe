@@ -36,12 +36,15 @@ function draw() {
       band(0, '#fff', img('photo.jpg')) + band(1, '#fff', img('ink.webp')) + band(2, '#fff', set(`fill="none" stroke="${BLUE}" stroke-width="2.3"`)) + band(3, INK, set('fill="#fff"')) +
       `<rect y="${h}" width="1280" height="${640 - h}" fill="${RED}"/>` + line(44, 608, 100, 'Frobe') + line(1236, 593, 41, 'A typeface from the press of Iohann Froben, 1516', INK, 'text-anchor="end"');
   };
-  return { print: print(), tail: tail(), beginning: beginning() };
+  /* 4. One word in both cuts */
+  const cuts = () => { const word = f => line(640, 372, 452, 'Regina', INK, `text-anchor="middle" style="font-family:'Frobe ${f}'"`), side = (x, i, bg, s) => `<clipPath id="h${i}"><rect x="${x}" width="640" height="640"/></clipPath><g clip-path="url(#h${i})"><rect width="1280" height="640" fill="${bg}"/>${s}</g>`;
+    return side(0, 0, RED, word('OG')) + side(640, 1, BLUE, word('Punch')) + line(52, 598, 41, 'Frobe OG, the print', INK, `style="font-family:'Frobe OG'"`) + line(1228, 598, 41, 'Frobe Punch, the metal', INK, `text-anchor="end" style="font-family:'Frobe Punch'"`); };
+  return { print: print(), tail: tail(), beginning: beginning(), cuts: cuts() };
 }
 
 (async () => {
   fs.mkdirSync(out, { recursive: true }); const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'frobe-')), file = path.join(tmp, 'social.html');
-  fs.writeFileSync(file, `<!DOCTYPE html><meta charset="utf-8"><base href="${pathToFileURL(path.join(root, 'web'))}/"><link rel="stylesheet" href="style.css"><style>body{background:#fff}svg.all{display:block;font-family:"Frobe OG"}</style><p style="font-family:'Frobe OG'">a</p><div id="here"></div><script src="data/font-og.js"></script><script src="data/john.js"></script><script src="js/frobe.js"></script>`);
+  fs.writeFileSync(file, `<!DOCTYPE html><meta charset="utf-8"><base href="${pathToFileURL(path.join(root, 'web'))}/"><link rel="stylesheet" href="style.css"><style>body{background:#fff}svg.all{display:block;font-family:"Frobe OG"}</style><p style="font-family:'Frobe OG'">a</p><p style="font-family:'Frobe Punch'">a</p><div id="here"></div><script src="data/font-og.js"></script><script src="data/john.js"></script><script src="js/frobe.js"></script>`);
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H }, colorScheme: 'light' }); p.on('pageerror', e => { throw e; }); p.on('requestfailed', r => { throw new Error(`missing: ${r.url()}`); });
   try {
     await p.goto(pathToFileURL(file).href); await p.evaluate(() => document.fonts.ready);

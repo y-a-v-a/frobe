@@ -205,7 +205,7 @@
   T.value = 'Quisquis igitur amas veram Theologiam, lege, cognosce, ac deinde judica.'; try { T.value = localStorage.getItem(TXT) || T.value; } catch { /* keep the default */ } T.oninput = () => { try { localStorage.setItem(TXT, T.value); } catch { /* fine */ } }; style();
 
   /* ---- the other cut ---- */
-  const labels = () => { document.querySelector('[data-layer=other]').textContent = Cut.other; $('#take').textContent = `Take outline from ${Cut.other}`; };
+  const labels = () => { const b = document.querySelector('[data-layer=other]'); b.textContent = Cut.other; b.title = `Show the outline of ${Cut.other}`; $('#take').textContent = `Take outline from ${Cut.other}`; };
   Cut.on(c => { Object.assign(SET[cut], { past, future }); cut = c; ({ F, G, base, past, future } = SET[c]); sel.clear(); labels(); names.forEach(tile); filter(); draw(); context(); if (edited().length) refont(); else { clearTimeout(timer); turn++; T.style.fontFamily = ''; } }); labels();
 
   /* ---- controls ---- */
