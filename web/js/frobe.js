@@ -221,7 +221,7 @@ const Frobe = (() => {
     const d = cat(dir); return cat([...body, d, Uint8Array.from([0x50, 0x4B, 5, 6, 0, 0, 0, 0, ...le16(n), ...le16(n), ...le32(d.length), ...le32(o), 0, 0])]);
   };
   const ufoZip = (glyphs, font) => {
-    const root = 'Frobe-Regular.ufo/', out = {}; for (const [p, t] of Object.entries(font.ufo)) out[root + p] = t;
+    const root = `Frobe-${font.cut}.ufo/`, out = {}; for (const [p, t] of Object.entries(font.ufo)) out[root + p] = t;
     for (const n of font.order) out[root + 'glyphs/' + glyphs[n].f] = glif(n, glyphs[n]);
     return zip(out);
   };

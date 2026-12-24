@@ -1,4 +1,4 @@
-"""Pictures for tools/video.cjs: the same g from 360 places in the book, melting into its median. Needs the scans and work/reg.pkl. Writes work/video/g-*.jpg."""
+"""Pictures for tools/site/video.cjs: the same g from 360 places in the book, melting into its median. Needs the scans and work/reg.pkl. Writes work/video/g-*.jpg."""
 import json, os, pickle, numpy as np, cv2
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor

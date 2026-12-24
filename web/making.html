@@ -14,12 +14,12 @@
 <meta property="og:image:alt" content="The beginning of the Gospel of John as printed in 1516, turning from photograph to ink to outline to the typeface Frobe">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="An illustrated account of how the Frobe typeface was recovered from a book printed in Basel in 1516: averaging hundreds of impressions, measuring the metal behind the spacing, and the odd things that came to light, such as an O that is a Q without its tail. Diagrams in red, blue and black on white.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><script src="js/cut.js"></script>
 <style>
 .intro { padding-top: 24px } h1 { font-size: clamp(54px, 9.4vw, 150px); line-height: .92; max-width: 11em; margin-bottom: 36px } h2 + p { margin-top: 20px } .cols > p + p, .cols > h2 + p { margin-top: 0 }
 .fig { position: relative; isolation: isolate; background: var(--bg) } .fig svg { display: block; width: 100%; height: auto; overflow: visible }
 .ink { fill: var(--red) } .out { fill: var(--blue); mix-blend-mode: var(--mix) } #gaps text, #hyph text { font: 14px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: var(--ink) } svg .axis { stroke: var(--ink); fill: none } .bar { fill: var(--ink) }
-.steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 8px } .steps button { min-width: 58px; padding: 0 10px } .big { font: clamp(56px, 8vw, 128px)/1 Frobe, serif; display: block }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 8px } .steps button { min-width: 58px; padding: 0 10px } .big { font: clamp(56px, 8vw, 128px)/1 var(--face), serif; display: block }
 figcaption { margin-top: 14px } .choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 34px clamp(16px, 2.4vw, 40px); margin-top: 40px } .choice h3 { margin-bottom: 4px } .choice p { font-size: 16px }
 .nums { display: flex; flex-wrap: wrap; gap: 26px 60px; margin-top: 30px } .nums .small { display: block; max-width: 230px }
 .line { border-top: 1px solid var(--line) } #whole { max-width: 1160px; margin: 34px auto 0 } .opts { margin-top: 24px }
@@ -38,7 +38,7 @@ figcaption { margin-top: 14px } .choice { display: grid; grid-template-columns: 
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Pages"><a href="index.html">Frobe</a><a href="index.html">Specimen</a><a href="making.html" aria-current="page">Making of</a><a href="evidence.html">Evidence</a><a href="editor.html">Editor</a></nav>
+<nav class="top" aria-label="Pages"><a href="index.html">Frobe</a><a href="index.html">Specimen</a><a href="making.html" aria-current="page">Making of</a><a href="evidence.html">Evidence</a><a href="editor.html">Editor</a><span class="cuts" role="group" aria-label="Cut of the typeface"><button type="button" data-cut-to="OG">OG</button><button type="button" data-cut-to="Punch">Punch</button></span></nav>
 
 <section class="intro"><h1>Not one letter is invented</h1><div class="cols">
   <p class="s6">Trace one good-looking letter from a 500-year-old page and you trace paper fiber, one squeeze of the press and one worn piece of metal. So this font traces none of them. It asks what hundreds of prints of the same letter have in common.</p>
@@ -145,9 +145,9 @@ figcaption { margin-top: 14px } .choice { display: grid; grid-template-columns: 
 <section class="line"><p>Every step, with the numbers behind it, is in <a href="https://github.com/y-a-v-a/frobe/blob/HEAD/PROGRESS.md">the progress log</a>. The scripts are in the <code>tools</code> folder.</p></section>
 <footer class="small soft"><p>Opus 5.6 and Vincent Bruijn, December 2026</p><p>Scans: Smithsonian Libraries, through the Internet Archive (<a href="https://archive.org/details/nouuminstrument00eras">nouuminstrument00eras</a>). The font is free under the <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>, this site and its code under the <a href="https://opensource.org/license/mit">MIT License</a>.</p></footer>
 
-<script src="data/font.js"></script><script src="data/evidence.js"></script><script src="data/john.js"></script><script src="data/study.js"></script><script src="data/making.js"></script><script src="data/greek.js"></script><script src="js/frobe.js"></script><script src="js/plate.js"></script>
+<script src="data/font-og.js"></script><script src="data/font-punch.js"></script><script src="data/evidence.js"></script><script src="data/john.js"></script><script src="data/study.js"></script><script src="data/making.js"></script><script src="data/greek.js"></script><script src="js/frobe.js"></script><script src="js/plate.js"></script>
 <script>{
-const $ = s => document.querySelector(s), F = FROBE_FONT, E = FROBE_EVIDENCE, S = FROBE_STUDY, K = FROBE_MAKING, n0 = v => v.toLocaleString('en-US'), d = n => Frobe.path(Frobe.resolve(F.glyphs, n));
+const $ = s => document.querySelector(s), F = FROBE_FONTS.OG, E = FROBE_EVIDENCE, S = FROBE_STUDY, K = FROBE_MAKING, n0 = v => v.toLocaleString('en-US'), d = n => Frobe.path(Frobe.resolve(F.glyphs, n));
 $('#tot').textContent = n0(S.total); $('#pairs').textContent = n0(S.pairs); $('#resid').textContent = S.resid; $('#hy').textContent = n0(S.strokes.length); $('#nfi').textContent = n0(K.fit.f[0]); $('#swide').textContent = `${K.wide[0]} of ${K.wide[1]}`;
 
 { const k = S.stack, [x, y, w, h] = k.img, g = F.glyphs[k.sort]; $('#stack').innerHTML = `<svg viewBox="-20 -470 ${g.w + 40} 810" role="img" aria-label="Averaged impression of the letter g with the font outline"><image x="${x}" y="${-y}" width="${w}" height="${h}" preserveAspectRatio="none"/><path transform="scale(1 -1)" d="${d(k.sort)}" fill="none" stroke="var(--blue)" stroke-width="2.4"/></svg>`;

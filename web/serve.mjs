@@ -1,19 +1,19 @@
 #!/usr/bin/env node
-/* node web/serve.mjs [port]   Serves the pages on this computer only and lets the editor write glyphs back into sources/Frobe-Regular.ufo.
- * After each save it runs tools/build.py and tools/web_font.py if Python has the packages in requirements.txt. No dependencies. */
+/* node web/serve.mjs [port]   Serves the pages on this computer only and lets the editor write glyphs back into sources/Frobe-OG.ufo and sources/Frobe-Punch.ufo.
+ * After each save it runs tools/draw/build.py and tools/site/web_font.py for that cut if Python has the packages in requirements.txt. No dependencies. */
 import { createServer } from 'node:http'; import { readFile, writeFile, rename, stat } from 'node:fs/promises'; import { execFile } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import path from 'node:path';
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), port = +process.argv[2] || 1516, ufo = path.join(root, 'sources/Frobe-Regular.ufo/glyphs');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), port = +process.argv[2] || 1516, CUTS = Object.fromEntries(['OG', 'Punch'].map(c => [c, path.join(root, `sources/Frobe-${c}.ufo/glyphs`)]));
 const TYPE = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript; charset=utf-8', json: 'application/json', webp: 'image/webp', jpg: 'image/jpeg', woff2: 'font/woff2', otf: 'font/otf', ttf: 'font/ttf', md: 'text/plain; charset=utf-8' };
 const run = (...a) => new Promise(ok => execFile('python3', a, { cwd: root, timeout: 180000 }, (e, out, err) => ok({ ok: !e, text: (err || out).trim().split('\n').pop() })));
 const json = (res, code, o) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
 /** glyph name -> file, from the UFO itself, so a request can never name a path. */
-const contents = async () => Object.fromEntries([...(await readFile(path.join(ufo, 'contents.plist'), 'utf8')).matchAll(/<key>([^<]+)<\/key>\s*<string>([^<]+)<\/string>/g)].map(m => [m[1], m[2]]));
+const contents = async ufo => Object.fromEntries([...(await readFile(path.join(ufo, 'contents.plist'), 'utf8')).matchAll(/<key>([^<]+)<\/key>\s*<string>([^<]+)<\/string>/g)].map(m => [m[1], m[2]]));
 let queue = Promise.resolve();
 const save = async body => {
-  const { glyphs } = JSON.parse(body), files = await contents(), list = Object.entries(glyphs || {}); if (!list.length) throw Error('nothing to save');
+  const { cut, glyphs } = JSON.parse(body); if (!Object.hasOwn(CUTS, cut)) throw Error('unknown cut'); const ufo = CUTS[cut], files = await contents(ufo), list = Object.entries(glyphs || {}); if (!list.length) throw Error('nothing to save');
   for (const [n, xml] of list) if (!Object.hasOwn(files, n) || path.basename(files[n]) !== files[n] || typeof xml !== 'string' || !xml.startsWith(`<?xml version='1.0' encoding='UTF-8'?>\n<glyph name="${n}" format="2">`) || /<!(DOCTYPE|ENTITY)/i.test(xml)) throw Error('unknown glyph ' + n);
   for (const [n, xml] of list) { const f = path.join(ufo, files[n]); await writeFile(f + '.new', xml); await rename(f + '.new', f); }
-  const b = await run('tools/build.py'); const w = b.ok ? await run('tools/web_font.py') : b; return { saved: list.length, built: w.ok, note: w.ok ? '' : 'Fonts were not rebuilt: ' + w.text };
+  const b = await run('tools/draw/build.py', cut), w = b.ok ? await run('tools/site/web_font.py', cut) : b; return { saved: list.length, built: w.ok, note: w.ok ? '' : 'Fonts were not rebuilt: ' + w.text };
 };
 createServer(async (req, res) => {
   const host = (req.headers.host || '').replace(/:\d+$/, ''), url = new URL(req.url, 'http://localhost'); if (!['localhost', '127.0.0.1', '[::1]'].includes(host)) return json(res, 403, { error: 'local use only' });

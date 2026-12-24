@@ -1,17 +1,17 @@
-/* NODE_PATH=$(npm root -g) node tools/video.cjs [seconds ...]   Makes docs/frobe-video.mp4, 1080 x 1350, 30 pictures per second, no sound.
- * With seconds as arguments it only writes those pictures, to work/video/at-*.png. Needs Playwright, ffmpeg and the pictures of tools/video.py.
+/* NODE_PATH=$(npm root -g) node tools/site/video.cjs [seconds ...]   Makes docs/frobe-video.mp4, 1080 x 1350, 30 pictures per second, no sound.
+ * With seconds as arguments it only writes those pictures, to work/video/at-*.png. Needs Playwright, ffmpeg and the pictures of tools/site/video.py.
  * Everything in it is real: photographs and ink from the book, text set in the font, and the editor of web/ driven by a mouse. */
 const { chromium } = require('playwright'), fs = require('node:fs'), path = require('node:path'), { pathToFileURL } = require('node:url'), { execFileSync } = require('node:child_process');
-const root = path.join(__dirname, '..'), tmp = path.join(root, 'work/video'), W = 1080, H = 1350, FPS = 30, url = f => pathToFileURL(path.join(root, f)).href;
+const root = path.join(__dirname, '../..'), tmp = path.join(root, 'work/video'), W = 1080, H = 1350, FPS = 30, url = f => pathToFileURL(path.join(root, f)).href;
 /* the shots: name and seconds */
 const SHOTS = [['page', 2.6], ['stack', 5.0], ['plate', 3.6], ['tail', 3.6], ['spelling', 2.8], ['tongues', 3.4], ['editor', 2.8], ['end', 2.6]], ALL = SHOTS.reduce((s, a) => s + a[1], 0), EDIT = Math.round(Object.fromEntries(SHOTS).editor * FPS);
 
 /* runs in the page: draws the picture of moment t on the canvas */
 function prepare({ SHOTS, EDIT, steps, base }) {
-  const W = 1080, H = 1350, TOP = 900, F = FROBE_FONT.glyphs, J = FROBE_JOHN, RED = '#ff2818', BLUE = '#00b4e6', INK = '#0b0b0c', c = document.querySelector('canvas').getContext('2d'), outline = n => new Path2D(Frobe.path(Frobe.resolve(F, n)));
+  const W = 1080, H = 1350, TOP = 900, F = FROBE_FONTS.OG.glyphs, J = FROBE_JOHN, RED = '#ff2818', BLUE = '#00b4e6', INK = '#0b0b0c', c = document.querySelector('canvas').getContext('2d'), outline = n => new Path2D(Frobe.path(Frobe.resolve(F, n)));
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), part = (t, a, b) => clamp((t - a) / (b - a)), ease = u => 1 - (1 - u) ** 4, both = u => u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2, img = {};
   const load = async (k, src) => { const i = new Image(); i.src = src; await i.decode(); img[k] = i; };
-  const box = (x, y, w, h, f) => { c.fillStyle = f; c.fillRect(x, y, w, h); }, put = (s, x, y, size, f, font = 'Frobe') => { c.font = `${size}px ${font}`; c.fillStyle = f; c.fillText(s, x, y); return c.measureText(s).width; };
+  const box = (x, y, w, h, f) => { c.fillStyle = f; c.fillRect(x, y, w, h); }, put = (s, x, y, size, f, font = '"Frobe OG"') => { c.font = `${size}px ${font}`; c.fillStyle = f; c.fillText(s, x, y); return c.measureText(s).width; };
   /* caption: lines [text, moment it comes in] on a ground of one color */
   const caption = (t, ground, ink, lines) => { box(0, TOP, W, H - TOP, ground); lines.forEach(([s, a], i) => { const u = a ? ease(part(t, a, a + .35)) : 1; if (!a || t >= a) { c.globalAlpha = u; put(s, 60, TOP + 138 + i * 118 + (1 - u) * 30, 108, ink); c.globalAlpha = 1; } }); };
   const small = (s, f) => put(s, 62, H - 62, 34, f, getComputedStyle(document.body).fontFamily), G = (x, y) => [540 + (x - 221) * 900 / 1010, 450 - (y - 62) * 900 / 1010], glyph = (n, x, y, k, paint) => { c.save(); c.translate(x, y); c.scale(k, -k); paint(outline(n)); c.restore(); };
@@ -50,9 +50,9 @@ function prepare({ SHOTS, EDIT, steps, base }) {
     },
   };
   window.ready = (async () => {
-    await document.fonts.load('80px Frobe'); await document.fonts.ready; await Promise.all([load('photo', 'img/john-photo.jpg'), load('ink', 'img/john-ink.webp'), ...steps.map(n => load(`g${n}`, `${base}/g-${String(n).padStart(3, '0')}.jpg`)), ...Array.from({ length: EDIT }, (_, i) => load(`e${i}`, `${base}/e-${i}.png`))]);
-    /* Frobe in letters cut from the page, as in tools/social.cjs */
-    title = new OffscreenCanvas(W, TOP).getContext('2d'); const k = .47, z = k * 1000 / J.size, y = 590, wide = s => { c.font = `${J.size * 10}px Frobe`; return c.measureText(s).width / 10; }; let x = (W - 2042 * k) / 2 - 4;
+    await document.fonts.load('80px "Frobe OG"'); await document.fonts.ready; await Promise.all([load('photo', 'img/john-photo.jpg'), load('ink', 'img/john-ink.webp'), ...steps.map(n => load(`g${n}`, `${base}/g-${String(n).padStart(3, '0')}.jpg`)), ...Array.from({ length: EDIT }, (_, i) => load(`e${i}`, `${base}/e-${i}.png`))]);
+    /* Frobe in letters cut from the page, as in tools/site/social.cjs */
+    title = new OffscreenCanvas(W, TOP).getContext('2d'); const k = .47, z = k * 1000 / J.size, y = 590, wide = s => { c.font = `${J.size * 10}px "Frobe OG"`; return c.measureText(s).width / 10; }; let x = (W - 2042 * k) / 2 - 4;
     for (const [n, [l, word, at]] of Object.entries({ F: [8, 'comp̃henderunt.Fuit', 16], r: [19, 'receperunt', 0], o: [2, 'Hoc', 1], b: [8, 'bræ', 0], e: [3, 'erat', 0] })) {
       const [, wx, wy] = J.lines[l].find(w => w[0] === word), gx = wx + wide(word.slice(0, word.indexOf(n, at - 1))), b = Frobe.bounds(F[n].c), l0 = b[0] / 1000 * J.size - 1.5, r0 = b[2] / 1000 * J.size + ('Fr'.includes(n) ? -.4 : 1.5), t0 = b[3] / 1000 * J.size + 4;
       title.drawImage(img.ink, (gx + l0) * img.ink.width / J.w, (wy - t0) * img.ink.height / J.h, (r0 - l0) * img.ink.width / J.w, (t0 + 5) * img.ink.height / J.h, x + l0 * z, y - t0 * z, (r0 - l0) * z, (t0 + 5) * z); x += F[n].w * k;
@@ -77,7 +77,7 @@ async function editor(b) {
 (async () => {
   const only = process.argv.slice(2).map(Number), steps = JSON.parse(fs.readFileSync(path.join(tmp, 'steps.json'))), html = path.join(tmp, 'video.html'), n = Math.round(ALL * FPS), b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   if (ALL > 27) throw new Error(`${ALL} seconds is too long`);
-  fs.writeFileSync(html, `<!DOCTYPE html><meta charset="utf-8"><base href="${url('web')}/"><link rel="stylesheet" href="style.css"><p style="font-family:Frobe">a</p><canvas width="${W}" height="${H}"></canvas><svg width="0" height="0"><filter id="crisp" x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation="2.2"/><feComponentTransfer><feFuncA type="linear" slope="5" intercept="-1.9"/></feComponentTransfer></filter></svg><script src="data/font.js"></script><script src="data/john.js"></script><script src="js/frobe.js"></script>`);
+  fs.writeFileSync(html, `<!DOCTYPE html><meta charset="utf-8"><base href="${url('web')}/"><link rel="stylesheet" href="style.css"><p style="font-family:'Frobe OG'">a</p><canvas width="${W}" height="${H}"></canvas><svg width="0" height="0"><filter id="crisp" x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation="2.2"/><feComponentTransfer><feFuncA type="linear" slope="5" intercept="-1.9"/></feComponentTransfer></filter></svg><script src="data/font-og.js"></script><script src="data/john.js"></script><script src="js/frobe.js"></script>`);
   try {
     await editor(b); const todo = only.length ? only.map(t => [`at-${t}`, t]) : Array.from({ length: n }, (_, i) => [`f-${String(i).padStart(4, '0')}`, i / FPS]), crew = only.length ? 1 : 3;
     await Promise.all(Array.from({ length: crew }, async (_, k) => {

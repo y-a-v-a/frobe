@@ -1,13 +1,13 @@
-/* NODE_PATH=$(npm root -g) node tools/social.cjs   Draws docs/social-preview-*.png, 1280 x 640. Needs Playwright, and Pillow for Python.
+/* NODE_PATH=$(npm root -g) node tools/site/social.cjs   Draws docs/social-preview-*.png, 1280 x 640. Needs Playwright, and Pillow for Python.
  * Uses only what is in web/: the ink and photograph of folio 192, the words typed over it, and the outlines of the font. */
 const { chromium } = require('playwright'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), { pathToFileURL } = require('node:url');
 const { execFileSync } = require('node:child_process'), SMALL = 'import sys; from PIL import Image as I; I.open(sys.argv[1]).convert("RGB").quantize(256, dither=I.Dither.FLOYDSTEINBERG).save(sys.argv[1], optimize=True)';
-const root = path.join(__dirname, '..'), out = path.join(root, 'docs'), W = 1280, H = 640;
+const root = path.join(__dirname, '../..'), out = path.join(root, 'docs'), W = 1280, H = 640;
 
 /* runs in the page; every picture is an SVG of 1280 x 640 */
 function draw() {
-  const F = FROBE_FONT.glyphs, J = FROBE_JOHN, RED = '#ff2818', BLUE = '#00b4e6', INK = '#0b0b0c', esc = s => s.replace(/&/g, '&amp;');
-  const d = n => Frobe.path(Frobe.resolve(F, n)), ctx = document.createElement('canvas').getContext('2d'); ctx.font = `${J.size * 10}px Frobe`; const wide = s => ctx.measureText(s).width / 10;
+  const F = FROBE_FONTS.OG.glyphs, J = FROBE_JOHN, RED = '#ff2818', BLUE = '#00b4e6', INK = '#0b0b0c', esc = s => s.replace(/&/g, '&amp;');
+  const d = n => Frobe.path(Frobe.resolve(F, n)), ctx = document.createElement('canvas').getContext('2d'); ctx.font = `${J.size * 10}px "Frobe OG"`; const wide = s => ctx.measureText(s).width / 10;
   const line = (x, y, size, s, fill = INK, more = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${more}>${s}</text>`;
 
   /* 1. Frobe in five letters cut from the page, the font laid over them a little off, like a second ink */
@@ -41,7 +41,7 @@ function draw() {
 
 (async () => {
   fs.mkdirSync(out, { recursive: true }); const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'frobe-')), file = path.join(tmp, 'social.html');
-  fs.writeFileSync(file, `<!DOCTYPE html><meta charset="utf-8"><base href="${pathToFileURL(path.join(root, 'web'))}/"><link rel="stylesheet" href="style.css"><style>body{background:#fff}svg.all{display:block;font-family:Frobe}</style><p style="font-family:Frobe">a</p><div id="here"></div><script src="data/font.js"></script><script src="data/john.js"></script><script src="js/frobe.js"></script>`);
+  fs.writeFileSync(file, `<!DOCTYPE html><meta charset="utf-8"><base href="${pathToFileURL(path.join(root, 'web'))}/"><link rel="stylesheet" href="style.css"><style>body{background:#fff}svg.all{display:block;font-family:"Frobe OG"}</style><p style="font-family:'Frobe OG'">a</p><div id="here"></div><script src="data/font-og.js"></script><script src="data/john.js"></script><script src="js/frobe.js"></script>`);
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H }, colorScheme: 'light' }); p.on('pageerror', e => { throw e; }); p.on('requestfailed', r => { throw new Error(`missing: ${r.url()}`); });
   try {
     await p.goto(pathToFileURL(file).href); await p.evaluate(() => document.fonts.ready);
