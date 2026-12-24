@@ -70,15 +70,13 @@ Any other static host works the same way: upload `index.html`, `web/`, `fonts/`,
 To write changes back into the sources, start the local server first:
 
 ```sh
-pip install -r requirements.txt     # first block is enough
+pip install -r requirements-fonts.txt
 node web/serve.mjs                  # http://localhost:1516/web/editor.html
 ```
 
-*Export → Save to sources* then writes the glyphs into `sources/Frobe-OG.ufo` or `sources/Frobe-Punch.ufo` and rebuilds the fonts. The UFOs open in Glyphs, RoboFont, FontForge or any other font editor too. After editing one there, run `python3 tools/draw/build.py && python3 tools/site/web_font.py`.
+*Save to sources* then writes the glyphs into the UFO and rebuilds the fonts. Letters changed by hand are kept when `tools/redraw.sh` or `tools/run.sh` draws the font again.
 
-To put the change on the site, commit `sources`, `fonts` and `web/data` and push.
-
-Your changes are safe: `tools/redraw.sh` and `tools/run.sh` draw the letters again from the measurements, but skip every letter that was changed by hand, in the web editor or in any other. `python3 tools/draw/hand.py` lists those letters. `python3 tools/draw/hand.py drop Punch R` gives one up, so that the next redraw draws it again.
+**[EDITING.md](EDITING.md) is the full guide**: setting up, a worked example, putting changes on the site, other font editors, undo, and what to do when something goes wrong.
 
 ## What is where
 
@@ -107,7 +105,7 @@ NODE_PATH=$(npm root -g) node --test web/test/editor.test.cjs      # needs Playw
 
 ## More
 
-[PROGRESS.md](PROGRESS.md) has the method, the findings and every trade-off.
+[EDITING.md](EDITING.md) explains how to change letters. [PROGRESS.md](PROGRESS.md) has the method, the findings and every trade-off.
 
 Scans: Smithsonian Libraries, through the [Internet Archive](https://archive.org/details/nouuminstrument00eras). A second copy, from the national library in Rome, served as a check and added prints of K, k and Y.
 

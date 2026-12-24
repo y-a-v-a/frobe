@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* node web/serve.mjs [port]   Serves the pages on this computer only and lets the editor write glyphs back into sources/Frobe-OG.ufo and sources/Frobe-Punch.ufo.
- * After each save it runs tools/draw/build.py and tools/site/web_font.py for that cut if Python has the packages in requirements.txt. No dependencies. */
+ * After each save it runs tools/draw/build.py and tools/site/web_font.py for that cut if Python has the packages in requirements-fonts.txt. No dependencies. */
 import { createServer } from 'node:http'; import { readFile, writeFile, rename, stat } from 'node:fs/promises'; import { execFile } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import path from 'node:path';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), port = +process.argv[2] || 1516, CUTS = Object.fromEntries(['OG', 'Punch'].map(c => [c, path.join(root, `sources/Frobe-${c}.ufo/glyphs`)]));
 const TYPE = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript; charset=utf-8', json: 'application/json', webp: 'image/webp', jpg: 'image/jpeg', woff2: 'font/woff2', otf: 'font/otf', ttf: 'font/ttf', md: 'text/plain; charset=utf-8' };

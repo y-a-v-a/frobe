@@ -1,0 +1,7 @@
+# enough to change letters and build the fonts: "Save to sources" in the editor, tools/draw/build.py, tools/site/web_font.py, tools/draw/hand.py
+fonttools[woff]>=4.60
+ufoLib2>=0.18
+ufo2ft>=3.5
+skia-pathops>=0.9
+# packs the OpenType tables; without it the fonts work the same, but the files differ from those in the repository
+uharfbuzz>=0.50
