@@ -4,7 +4,7 @@
   <unicode hex="00BE"/>
   <outline>
     <component base="threesuperior"/>
-    <component base="slash" xScale="0.974" xyScale="-0.226" yxScale="0.226" yScale="0.974" xOffset="189" yOffset="111"/>
+    <component base="slash" xScale="0.975" xyScale="-0.224" yxScale="0.224" yScale="0.975" xOffset="190" yOffset="113"/>
     <component base="four" xOffset="437" yOffset="150"/>
   </outline>
   <lib>

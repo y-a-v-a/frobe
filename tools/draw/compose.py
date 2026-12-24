@@ -7,7 +7,7 @@ from fontTools.pens.statisticsPen import StatisticsPen
 from draw import outline, to_glyph
 from average import AOS, ALEAD
 from supplement import Sort, U
-from cut import UFO, EVIDENCE
+from cut import CUT, UFO, EVIDENCE, ufo
 from accents import AT
 import register as R
 
@@ -50,7 +50,7 @@ def image(name):
     k = AOS / U; return img, np.array([[k, 0, (ALEAD - l / U) * AOS - .5], [0, -k, (R.UP - b / U) * AOS - .5], [0, 0, 1]])
 
 
-def join(pieces, width, thin=0., n=360, blur=5., k_=1.):
+def join(pieces, width, thin=0., n=360, blur=5., k_=1., whole=None):
     """pieces: (sort, (a, b, c, d, e, f) in units or (dx, dy), cut) where cut(x, y) > 0 keeps ink, in the units of the sort. Cut edges are softened like printed ones."""
     H, W = int((R.UP + R.DOWN) * AOS), int((width / U + 2 * ALEAD) * AOS); k = AOS / U; C = np.array([[k, 0, ALEAD * AOS - .5], [0, -k, R.UP * AOS - .5], [0, 0, 1]]); out = np.zeros((H, W), np.float32); soft = np.zeros((H, W), np.float32)
     v, u = np.mgrid[:H, :W]; X, Y = (u - C[0, 2]) / k, (C[1, 2] - v) / k
@@ -59,7 +59,7 @@ def join(pieces, width, thin=0., n=360, blur=5., k_=1.):
         if cut:
             I = np.linalg.inv(T); x, y = I[0, 0] * X + I[0, 1] * Y + I[0, 2], I[1, 0] * X + I[1, 1] * Y + I[1, 2]; m = np.clip(cut[0](x, y) / 8 + .5, 0, 1).astype(np.float32); edge = cv2.GaussianBlur(((m > .02) & (m < .98)).astype(np.float32), (0, 0), 9); soft = np.maximum(soft, np.clip(edge * 4, 0, 1)); p = p * m
         out = np.maximum(out, p)
-    g = cv2.GaussianBlur(out, (0, 0), blur); return outline(None, 0, 0, img=(out * (1 - soft) + g * soft).astype(np.float32), thin=thin, n=n, k=k_)[0]
+    g = cv2.GaussianBlur(out, (0, 0), blur); return outline(whole, 0, 0, img=(out * (1 - soft) + g * soft).astype(np.float32), thin=thin, n=n, k=k_)[0]
 
 
 def scaled(name, k, x=0, y=0, stem=62.):
@@ -176,7 +176,7 @@ def signs(c):
     k = max(f['zero'].contours, key=lambda q: max(z.x for z in q.points) - min(z.x for z in q.points)); g = c.glyph('bullet', 0x2022, 'the zero, its inside filled', w('zero')); g.contours.append(__import__('copy').deepcopy(k)); [setattr(z_, 'y', z_.y + 40) for z_ in g.contours[0].points]
     b = box('ringcomb'); put('degree', 0xB0, 'the ring', round(b.xMax - b.xMin) + 50, [('ringcomb', round(25 - b.xMin), 20)])
     # ring and letter
-    to_glyph(c.glyph('at', 0x40, 'an O, opened, around an a', w('O')), join([('O', (0, -110), lambda x, y: -np.minimum(np.minimum(x - 420, 250 - y), 596 - x)), ('a', (206, 45))], w('O'))); put('copyright', 0xA9, 'c inside an O', w('O'), ['O', ('c', round(X('O') - X('c')), round(Y('O') - Y('c')))])
+    to_glyph(c.glyph('at', 0x40, 'an O, opened, around an a', w('O')), join([('O', (0, -110), lambda x, y: -np.minimum(np.minimum(x - 420, 250 - y), 596 - x)), ('a', (206, 45))], w('O'), whole='at')); put('copyright', 0xA9, 'c inside an O', w('O'), ['O', ('c', round(X('O') - X('c')), round(Y('O') - Y('c')))])
     k = .62; r = box('r.sc'); put('registered', 0xAE, 'the small capital R, scaled, inside an O', w('O'), ['O'], scaled('R.sc', k, X('O') - k * X('r.sc'), Y('O') - k * Y('r.sc'), 55))
     for n, u, a in (('ordfeminine', 0xAA, 'a'), ('ordmasculine', 0xBA, 'o')): to_glyph(c.glyph(n, u, f'the {a}, scaled to .68 with its weight restored, raised', w(a) * .68 + 15), scaled(a, .68, 5, 420))
     k = .52; t = scaled('T.sc', k, 0, 440, 55); m = scaled('M.sc', k, w('t.sc') * k + 8, 440, 55); to_glyph(c.glyph('trademark', 0x2122, 'T and M of the heading fount, scaled, raised', (w('t.sc') + w('m.sc')) * k + 20), t + m)
@@ -196,8 +196,21 @@ def features(c, made):
     f = 'sources/features.fea'; t = open(f).read(); assert BEGIN in t and END in t; open(f, 'w').write(t[:t.index(BEGIN)] + '\n'.join(T) + '\n' + t[t.index(END):])
 
 
+def same_widths(f):
+    """A few glyphs take their width from their own outline (loose accents, scaled small capitals). In the Punch they keep that of OG, centered, so a text runs the same in both cuts."""
+    og = ufoLib2.Font.open(ufo('OG')); moved = {}
+    for g in f:
+        d = og[g.name].width - g.width
+        if d: moved[g.name] = round(d / 2); g.width = og[g.name].width
+    for n, d in moved.items():
+        if f[n].components and any(k.baseGlyph in moved for k in f[n].components): continue       # it moves with its base
+        f[n].move((d, 0))
+
+
 def main():
-    c = Case(); marks(c); letters(c); made = accented(c); signs(c); c.f.save(UFO, overwrite=True); features(c, made); json.dump(c.ev, open(EVIDENCE, 'w'), indent=1); print(len(c.new), 'composed glyphs'); return c, made
+    c = Case(); marks(c); letters(c); made = accented(c); signs(c)
+    if CUT == 'Punch': same_widths(c.f)
+    c.f.save(UFO, overwrite=True); features(c, made); json.dump(c.ev, open(EVIDENCE, 'w'), indent=1); print(len(c.new), 'composed glyphs'); return c, made
 
 
 if __name__ == '__main__': main()

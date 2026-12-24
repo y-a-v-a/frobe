@@ -3,10 +3,10 @@
   <advance width="270"/>
   <unicode hex="005B"/>
   <outline>
-    <component base="slash" xScale="0.957" xyScale="0.292" yxScale="-0.292" yScale="0.957" xOffset="58" yOffset="-182"/>
-    <component base="slash" xScale="0.957" xyScale="0.292" yxScale="-0.292" yScale="0.957" xOffset="58" yOffset="213"/>
-    <component base="hyphen" xScale="0.837" xyScale="-0.548" yxScale="0.548" yScale="0.837" xOffset="-71" yOffset="559"/>
-    <component base="hyphen" xScale="0.837" xyScale="-0.548" yxScale="0.548" yScale="0.837" xOffset="-71" yOffset="-246"/>
+    <component base="slash" xScale="0.956" xyScale="0.293" yxScale="-0.293" yScale="0.956" xOffset="57" yOffset="-181"/>
+    <component base="slash" xScale="0.956" xyScale="0.293" yxScale="-0.293" yScale="0.956" xOffset="57" yOffset="214"/>
+    <component base="hyphen" xScale="0.836" xyScale="-0.548" yxScale="0.548" yScale="0.836" xOffset="-72" yOffset="559"/>
+    <component base="hyphen" xScale="0.836" xyScale="-0.548" yxScale="0.548" yScale="0.836" xOffset="-72" yOffset="-246"/>
   </outline>
   <lib>
     <dict>

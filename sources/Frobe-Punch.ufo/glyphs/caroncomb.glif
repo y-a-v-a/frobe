@@ -2,8 +2,8 @@
 <glyph name="caroncomb" format="2">
   <unicode hex="030C"/>
   <outline>
-    <component base="gravecomb.i" xOffset="-98" yOffset="-21"/>
-    <component base="acutecomb.i" xOffset="-3" yOffset="-20"/>
+    <component base="gravecomb.i" xOffset="-97" yOffset="-21"/>
+    <component base="acutecomb.i" xOffset="-5" yOffset="-20"/>
   </outline>
   <lib>
     <dict>

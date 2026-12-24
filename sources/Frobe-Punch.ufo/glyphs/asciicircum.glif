@@ -3,8 +3,8 @@
   <advance width="460"/>
   <unicode hex="005E"/>
   <outline>
-    <component base="slash.short" xScale="0.999" xyScale="-0.045" yxScale="0.045" yScale="0.999" xOffset="5" yOffset="338"/>
-    <component base="slash.short" xScale="0.478" xyScale="0.878" yxScale="-0.878" yScale="0.478" xOffset="431" yOffset="323"/>
+    <component base="slash.short" xScale="0.999" xyScale="-0.047" yxScale="0.047" yScale="0.999" xOffset="4" yOffset="338"/>
+    <component base="slash.short" xScale="0.48" xyScale="0.877" yxScale="-0.877" yScale="0.48" xOffset="431" yOffset="322"/>
   </outline>
   <lib>
     <dict>

@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="circumflex" format="2">
-  <advance width="280"/>
+  <advance width="273"/>
   <unicode hex="02C6"/>
   <outline>
-    <component base="circumflexcomb" xOffset="331"/>
+    <component base="circumflexcomb" xOffset="327"/>
   </outline>
   <lib>
     <dict>

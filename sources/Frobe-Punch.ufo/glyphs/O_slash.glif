@@ -4,8 +4,8 @@
   <unicode hex="00D8"/>
   <outline>
     <component base="O"/>
-    <component base="hyphen.long" xScale="0.946" xyScale="0.323" yxScale="-0.323" yScale="0.946" xOffset="113" yOffset="-92"/>
-    <component base="hyphen.long" xScale="0.946" xyScale="0.323" yxScale="-0.323" yScale="0.946" xOffset="370" yOffset="214"/>
+    <component base="hyphen.long" xScale="0.946" xyScale="0.324" yxScale="-0.324" yScale="0.946" xOffset="114" yOffset="-93"/>
+    <component base="hyphen.long" xScale="0.946" xyScale="0.324" yxScale="-0.324" yScale="0.946" xOffset="371" yOffset="213"/>
   </outline>
   <lib>
     <dict>

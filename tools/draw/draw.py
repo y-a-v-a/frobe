@@ -20,6 +20,8 @@ def outline(name, dx, dy, thin=0., n=360, img=None, k=1.):
     z = np.load(f'work/avg/{name}.npz') if img is None else None; m = z['med'] if img is None else img
     if CUT == 'Punch' and name == 'g' and img is None:                       # the hairline between its halves, from the prints that have it (link.py)
         x, y = ((158 - dx) / U + ALEAD) * AOS, (R.UP - (45 - dy) / U) * AOS; v, u = np.indices(m.shape); w = np.clip(1.5 - np.hypot(u - x, v - y) * U / AOS / 40, 0, 1); m = m * (1 - w) + np.load('work/link_g.npz')['med'] * w
+    for a, b, *much in punch.HAND.get(name, {}).get('ink', ()) if CUT == 'Punch' else ():
+        v, u = np.indices(m.shape); m = m + (much or [.6])[0] * np.exp(-((u - ((a - dx) / U + ALEAD) * AOS) ** 2 + (v - (R.UP - (b - dy) / U) * AOS) ** 2) * (U / AOS / 12) ** 2 / 2)
     if CUT == 'Punch': return punch.outline(contours(m, AOS, R.UP, ALEAD, U, min_area=MIN_AREA), dx, dy, thin, n, k, name)
     e = max(9.5 / n ** .5, .7) / .7                                          # expected error of the averaged edge, 9.5 / sqrt(n) units (halves.py); 1 = as good as it gets
     if n < 100: m = cv2.GaussianBlur(m, (0, 0), min(3., .55 * e))             # smooth as much as the evidence is uncertain, and no more

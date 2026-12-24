@@ -3,7 +3,7 @@
   <advance width="520"/>
   <unicode hex="007E"/>
   <outline>
-    <component base="tildecomb" xOffset="440" yOffset="-416"/>
+    <component base="tildecomb" xOffset="440" yOffset="-417"/>
   </outline>
   <lib>
     <dict>

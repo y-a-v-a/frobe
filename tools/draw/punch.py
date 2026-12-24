@@ -20,10 +20,15 @@ ROUND, INK, STEM, LINE = 12., 5., 90., 3.       # INK is what a stroke of STEM u
 #   rings   the inside is a small ring that the rules read as a polygon
 #   round   no corner here: noise of a rare sort
 #   line    this edge is one straight line
+#   bend    this edge has no straight part
+# Names are those of the files in work/avg.
+#   ink     a thin join that failed in print: let the ink run together here
+#   calm    follow the wavers of a rare sort this many times less closely
 #   sharp   a corner here, though the print is too round for the rules: the same serif has one on every letter around it
 HAND = {
     '#8': dict(rings=True), '#9': dict(rings=True), '#9_2': dict(rings=True), '#6': dict(rings=True, round=[(340, 122)]), '#0': dict(rings=True),
-    'H': dict(line=[(350, 385)]), 'g': dict(rings=True), 'm': dict(sharp=[(30, 14), (29, 46)]), 'S': dict(round=[(440, 212)]), 'B': dict(round=[(194, 655)]), 'L': dict(round=[(227, 588)]),
+    'q_tilde': dict(ink=[(350, 36)]), 'at': dict(ink=[(600, 120, .8), (588, 60, .8)]), 'Q_z': dict(round=[(764, 395)], calm=3.),
+    'O': dict(bend=[(560, 80)]), 'Q': dict(bend=[(600, 90)]), 'H': dict(line=[(350, 385)]), 'g': dict(rings=True), 'm': dict(sharp=[(30, 14), (29, 46)]), 'S': dict(round=[(440, 212)]), 'B': dict(round=[(194, 655)]), 'L': dict(round=[(227, 588)]),
 }
 
 
@@ -67,11 +72,12 @@ def turning(X):
     d = np.roll(X, -1, 0) - X; a = np.arctan2(d[:, 1], d[:, 0]); return (a - np.roll(a, 1) + np.pi) % (2 * np.pi) - np.pi, np.hypot(*d.T)
 
 
-def corners(X, need=24., near=9., wide=24., hand=None):
+def corners(X, need=24., near=9., wide=24., hand=None, crisp=False):
     """Corners as (start, middle, end) along the outline. A corner turns at least `need` degrees more within +-near units than its surroundings do."""
     t, l = turning(X); t = np.degrees(t); s = np.concatenate([[0], np.cumsum(l)]); L = s[-1]; s = s[:-1]; n = len(X)
     gap = np.abs((s[:, None] - s[None] + L / 2) % L - L / 2); win = gap <= near; out = gap <= wide; w = win @ t; rest = (out @ t - w) * (2 * near) / (2 * wide - 2 * near)
     same = np.where(np.sign(rest) == np.sign(w), np.minimum(np.abs(rest), np.abs(w)), 0.); score = np.abs(w) - same; found = []
+    if crisp: score *= (np.abs(t) >= np.maximum(np.abs(np.roll(t, 1)), np.abs(np.roll(t, -1)))) & (np.abs(t) > need * .4)     # the corners are already sharp: each is at one point
     for i in np.argsort(-score):
         if score[i] < need: break
         if any(gap[i, j] < 13 for j in found) or any(np.hypot(*(X[i] - q)) < 25 for q in (hand or {}).get('round', ())): continue
@@ -137,10 +143,11 @@ class Edge:
         L = np.hypot(*np.diff(P, axis=0).T).sum(); e.P = P; tol = min(max(line, min(.013 * L, 5.)), .6 + .035 * L); e.parts = []; e.rest = (0, 0)
         m, d, r = straight(P)
         if r <= tol or sure: e.parts = [('line', *upright(m, d, P, max(line, r)))]; return
-        S = ease(P, 3.); hit = longest(P, line, least)
+        S = ease(P, 3.); hit = None if sure is None else longest(P, line, least)
+        if hit and min(abs(straight(P[hit[0]:hit[1] + 1])[1])) > .14: hit = longest(P, line * .6, least * 1.3)      # stems and bars are straight; a stretch of a leg or a bowl has to prove it
         if hit and hit[0] > 10 and hit[1] < len(P) - 11:                      # in the middle of a curve that bends the same way before and after, only a long flat counts: a round back stays round
             i, j = hit; m, d, _ = straight(P[i:j + 1]); n_ = np.array([-d[1], d[0]]); a, b = (P[max(i - 20, 0)] - m) @ n_, (P[min(j + 20, len(P) - 1)] - m) @ n_
-            if a * b > 0 and np.hypot(*(P[j] - P[i])) < 1.6 * least and max(abs(a), abs(b)) < 14: hit = None
+            if a * b > 0 and np.hypot(*(P[j] - P[i])) < 1.6 * least and max(abs(a), abs(b)) < 26: hit = None
         if hit and L > least * 1.15:
             i, j = hit; m, d, _ = straight(P[i:j + 1]); far = lambda k: abs((P[k] - m) @ np.array([-d[1], d[0]])) > 2.2 * line; e.rest = (i if 2 < i <= 14 and far(0) else 0, j if 2 < len(P) - 1 - j <= 14 and far(-1) else 0); m, d = upright(m, d, P[i:j + 1], line); cut = lambda k: m + d * ((P[k] - m) @ d); n = len(P)
             a, b = i + 6 if i > 10 else 0, j - 6 if j < n - 11 else n - 1                                   # leave the ends of the stretch to the curves beside it
@@ -220,9 +227,9 @@ def past(Q, c, d, near=26.):
     s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]); k = np.where((s < min(near, s[-1] * .6)) & ((Q - c) @ d < 2.5))[0]; return Q[k[-1] + 1:] if len(k) else Q
 
 
-def draw(X, ink=None, line=LINE, least=120., tol=3., lam=1.2, info=None, hand=None, need=24.):
+def draw(X, ink=None, line=LINE, least=120., tol=3., lam=1.2, info=None, hand=None, need=24., crisp=False):
     """One sharpened outline -> nodes (P0, C1, C2, corner?, straight?) of segments that start at P0. ink(P, normals): how much to take off at each point."""
-    cr, L = corners(X, need, hand=hand) if not (hand or {}).get('rings') or area(X) > 0 else ([], np.hypot(*np.diff(np.vstack([X, X[:1]]), axis=0).T).sum())
+    cr, L = corners(X, need, hand=hand, crisp=crisp) if not (hand or {}).get('rings') or area(X) > 0 else ([], np.hypot(*np.diff(np.vstack([X, X[:1]]), axis=0).T).sum())
     if info is not None: info += [(tuple(walk(X, c[1], c[1] + 1)[0]), c[3]) for c in cr]
     def inward(P):
         t = np.gradient(P, axis=0); t /= np.maximum(np.hypot(*t.T), 1e-9)[:, None]; n = np.stack([-t[:, 1], t[:, 0]], 1); return P + (0. if ink is None else ink(P, n)[:, None]) * n
@@ -234,7 +241,7 @@ def draw(X, ink=None, line=LINE, least=120., tol=3., lam=1.2, info=None, hand=No
         for i, c in enumerate(cr):
             d = cr[(i + 1) % m]; a, b = c[2], d[0] + (L if i == m - 1 else 0)
             if b - a < 8: q = (a + b) / 2; a, b = q - 4, q + 4
-            P = walk(X, a - 6, b + 6); E = ease(P, 2.); I = inward(E); e = Edge(I[4:-4], line, least, any(np.hypot(*(E - q).T).min() < 25 for q in (hand or {}).get('line', ()))); e.ink = np.hypot(*(I[4] - E[4])), np.hypot(*(I[-5] - E[-5])); edges.append(e); step = (b - a + 12) / (len(P) - 1)
+            P = walk(X, a - 6, b + 6); E = ease(P, 2.); near = lambda k: any(np.hypot(*(E - q).T).min() < 25 for q in (hand or {}).get(k, ())); I = inward(E); e = Edge(I[4:-4], line, least, near('line') or (None if near('bend') else False)); e.ink = np.hypot(*(I[4] - E[4])), np.hypot(*(I[-5] - E[-5])); edges.append(e); step = (b - a + 12) / (len(P) - 1)
             for k, r in ((e.rest[0], -1), (e.rest[1], 1)):                    # a line that covers all but the last few units, and there turns away: two corners stood close together
                 n = d if r > 0 else c                                         # the corner next to it; an inner corner is just reached by the line
                 if k and n[3] > 0: s = a - 6 + (4 + k) * step; more.append((s - 2., s, s + 2., 30.))
@@ -272,14 +279,23 @@ def flat(nodes, k=10):
     return np.vstack(out)
 
 
+def swell(F, d):
+    """Polylines with corners, grown by d; corners stay corners, and edges too short to last disappear."""
+    import pyclipper
+    o = pyclipper.PyclipperOffset(2.2); o.AddPaths([np.round(x * 256).astype(int).tolist() for x in F], pyclipper.JT_MITER, pyclipper.ET_CLOSEDPOLYGON); return [np.array(p, float) / 256 for p in o.Execute(d * 256)]
+
+
 def outline(cs, dx=0., dy=0., thin=0., n=360, k=1., name=None):
     """Contours of an averaged print -> what the metal may have looked like, as nodes, moved by dx, dy; and how far a print of it would be from the average.
     thin: extra ink to take off (or, below zero, to give back). k: the image was scaled by k, and its rounding with it."""
     if sum(area(c) for c in cs) < 0: cs = [c[::-1] for c in cs]
+    if k != 1:                                                               # a scaled piece: sharpen it at full size, then give back the weight it lost, then scale
+        N, off = outline([c / k for c in cs], 0, 0, 0, n); X = sorted(swell([flat(q) for q in N], (INK - thin) / k - INK), key=lambda x: -abs(area(x))); m = lambda q: (q[0] * k + dx, q[1] * k + dy)
+        return [[(m(a), m(b), m(c), *w) for a, b, c, *w in draw(resample(x, 2.), tol=4., crisp=True)] for x in X if abs(area(x)) > 400], off * k
     cs = sorted(cs, key=lambda c: -abs(area(c))); e = max(9.5 / n ** .5, .7) / .7; sig = ROUND * k; key = hashlib.sha1(b''.join(np.round(c, 2).tobytes() for c in cs) + f'{sig} {e:.3f} 1'.encode()).hexdigest()[:20]; f = f'work/unprint/{key}.npz'
     if os.path.exists(f): z = np.load(f); X = [z[f'arr_{i}'] for i in range(len(z.files))]
     else: X, _ = unprint(cs, sig, eps=.6 * e); os.makedirs('work/unprint', exist_ok=True); np.savez(f, *X)
-    hand = {a: b if a == 'rings' else [np.array(q) - (dx, dy) for q in b] for a, b in HAND.get(name, {}).items()}; loose = max(1., e / 1.9) ** .4; rule = dict(hand=hand, need=24. * loose, line=LINE * loose, tol=3. * loose)       # a rare sort is known less well, so it takes more to call something a corner and less to call it a line
+    hand = {a: b if a in ('rings', 'calm') else [np.array(q[:2]) - (dx, dy) for q in b] for a, b in HAND.get(name, {}).items()}; loose = max(1., e / 1.9) ** .4; rule = dict(hand=hand, need=24. * loose, line=LINE * loose, tol=3. * loose * hand.get('calm', 1.))       # a rare sort is known less well, so it takes more to call something a corner and less to call it a line
     F = [flat(draw(x, **rule)) for x in X]; A = [resample(x, 3.) for x in F]; P = np.vstack([resample(smooth(resample(c, 2.), 1.2), 3.) for c in cs])
     off = (field(P, np.vstack(A), np.vstack([np.roll(a, -1, 0) for a in A]), sig)[0] - .5) * sig * (2 * np.pi) ** .5
     a = np.vstack(X); b = np.vstack([np.roll(x, -1, 0) for x in X])

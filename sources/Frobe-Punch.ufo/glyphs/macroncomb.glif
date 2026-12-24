@@ -2,7 +2,7 @@
 <glyph name="macroncomb" format="2">
   <unicode hex="0304"/>
   <outline>
-    <component base="hyphen" xScale="0.837" xyScale="-0.548" yxScale="0.548" yScale="0.837" xOffset="-436" yOffset="432"/>
+    <component base="hyphen" xScale="0.836" xyScale="-0.548" yxScale="0.548" yScale="0.836" xOffset="-437" yOffset="432"/>
   </outline>
   <lib>
     <dict>

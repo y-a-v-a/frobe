@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="macron" format="2">
-  <advance width="355"/>
+  <advance width="352"/>
   <unicode hex="00AF"/>
   <outline>
-    <component base="macroncomb" xOffset="389"/>
+    <component base="macroncomb" xOffset="388"/>
   </outline>
   <lib>
     <dict>

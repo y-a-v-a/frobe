@@ -3,7 +3,7 @@
   <unicode hex="030B"/>
   <outline>
     <component base="acutecomb.i" xOffset="-88"/>
-    <component base="acutecomb.i" xOffset="39"/>
+    <component base="acutecomb.i" xOffset="37"/>
   </outline>
   <lib>
     <dict>
