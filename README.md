@@ -76,7 +76,9 @@ node web/serve.mjs                  # http://localhost:1516/web/editor.html
 
 *Export → Save to sources* then writes the glyphs into `sources/Frobe-OG.ufo` or `sources/Frobe-Punch.ufo` and rebuilds the fonts. The UFOs open in Glyphs, RoboFont, FontForge or any other font editor too. After editing one there, run `python3 tools/draw/build.py && python3 tools/site/web_font.py`.
 
-**Careful:** `tools/redraw.sh` and `tools/run.sh` draw all letters again from the measurements and overwrite manual edits.
+To put the change on the site, commit `sources`, `fonts` and `web/data` and push.
+
+Your changes are safe: `tools/redraw.sh` and `tools/run.sh` draw the letters again from the measurements, but skip every letter that was changed by hand, in the web editor or in any other. `python3 tools/draw/hand.py` lists those letters. `python3 tools/draw/hand.py drop Punch R` gives one up, so that the next redraw draws it again.
 
 ## What is where
 
@@ -98,6 +100,7 @@ node web/serve.mjs                  # http://localhost:1516/web/editor.html
 ## Tests
 
 ```sh
+python3 tools/test/hand_test.py
 node --test web/test/core.test.cjs
 NODE_PATH=$(npm root -g) node --test web/test/editor.test.cjs      # needs Playwright
 ```

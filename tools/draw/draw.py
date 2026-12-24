@@ -1,12 +1,12 @@
-"""Averaged impressions + recovered metal metrics -> sources/Frobe-OG.ufo or Frobe-Punch.ufo (attested glyphs only; supplement.py adds the rest).
+"""Averaged impressions + recovered metal metrics -> work/draft/Frobe-OG.ufo or Frobe-Punch.ufo (attested glyphs only; supplement.py and compose.py add the rest, hand.py moves it into sources/).
 
 OG: every outline is the 50 % ink edge of the median impression. Nothing is straightened, harmonised or optically corrected.
 Punch: the same impressions, led back towards the metal by punch.py. Widths and positions are the same in both.
 """
-import glob, json, sys, numpy as np, cv2, ufoLib2
+import glob, json, os, sys, numpy as np, cv2, ufoLib2
 from concurrent.futures import ProcessPoolExecutor
 import accents, punch
-from cut import CUT, UFO, EVIDENCE
+from cut import CUT, DRAFT, EVIDENCE
 from outline import contours, area, fit
 from average import AOS, ALEAD
 import register as R
@@ -71,7 +71,7 @@ if __name__ == '__main__':
             ev[name] = dict(sort=s, note=note, status='attested', seen=int(z['total']), averaged=int(z['n']), left=m['nL'], right=m['nR'], lsb=m['lsb'], rsb=m['rsb'], base_sd=m['base_sd'], gain=G.get(s, 0.), fit=round(w, 2), nodes=sum(map(len, cs)), borrowed=m.get('borrowed'))
     sp = font.newGlyph('space'); sp.width = round(M['space']); sp.unicodes = [32, 0xA0]; ev['space'] = dict(status='attested', note='median of the word spaces', seen=20748)
     accents.draw(font, ev, outline, to_glyph)                                 # the Greek accents and the mu
-    font.save(UFO, overwrite=True); json.dump(ev, open(EVIDENCE, 'w'), indent=1)
+    os.makedirs(os.path.dirname(DRAFT), exist_ok=True); font.save(DRAFT, overwrite=True); json.dump(ev, open(EVIDENCE, 'w'), indent=1)
     print(len(font), 'glyphs, worst fit', max(e.get('fit', 0) for e in ev.values()), 'nodes', sum(e.get('nodes', 0) for e in ev.values()))
     b = {g.name: g.getBounds(font) for g in font if len(g.contours)}
     print('top', sorted(((round(v.yMax), k) for k, v in b.items()), reverse=True)[:12]); print('bottom', sorted((round(v.yMin), k) for k, v in b.items())[:12])

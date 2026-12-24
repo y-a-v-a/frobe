@@ -3,6 +3,7 @@ python3 tools/site/web_font.py [OG|Punch ...]"""
 import base64, json, os, plistlib, sys, ufoLib2
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../draw'))
 from cut import CUTS, ufo
+import hand
 WEB = 'web'
 KIND = {'curve': 1, 'line': 3}                                              # 0 handle, 1/2 smooth/corner curve point, 3/4 smooth/corner line point
 
@@ -15,7 +16,7 @@ def font(cut):
     for g in f:
         G[g.name] = dict(w=n(g.width), u=list(g.unicodes), c=[[[n(p.x), n(p.y), 0 if p.type is None else KIND[p.type] + (0 if p.smooth else 1)] for p in c.points] for c in g.contours], k=[[c.baseGlyph, *map(n, c.transformation)] for c in g.components], f=files[g.name], m=g.lib.get('public.markColor', ''))
     texts = {p: open(f'{u}/{p}').read() for p in ('metainfo.plist', 'fontinfo.plist', 'lib.plist', 'layercontents.plist', 'features.fea', 'glyphs/contents.plist')}
-    o = dict(cut=cut, family=i.familyName, style=i.styleName, version=f'{i.versionMajor}.{i.versionMinor:03d}', upm=1000, asc=i.ascender, desc=i.descender, x=i.xHeight, H=i.capHeight, order=f.glyphOrder, glyphs=G, ufo=texts, otf=base64.b64encode(open(f'fonts/Frobe-{cut}.otf', 'rb').read()).decode())
+    o = dict(cut=cut, family=i.familyName, style=i.styleName, version=f'{i.versionMajor}.{i.versionMinor:03d}', upm=1000, asc=i.ascender, desc=i.descender, x=i.xHeight, H=i.capHeight, order=f.glyphOrder, hand=hand.changed(cut, f), glyphs=G, ufo=texts, otf=base64.b64encode(open(f'fonts/Frobe-{cut}.otf', 'rb').read()).decode())
     open(f'{WEB}/data/font-{cut.lower()}.js', 'w').write(f'(window.FROBE_FONTS ??= {{}}).{cut} = {json.dumps(o, separators=(",", ":"), ensure_ascii=False)};\n'); return f
 
 

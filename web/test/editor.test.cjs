@@ -61,6 +61,7 @@ test('each cut has its own edits; the other one can be shown and taken over', op
   await page.click('.top [data-cut-to=OG]'); assert.deepEqual(await g('n'), og); assert.deepEqual(await page.evaluate(() => FrobeEditor.edited()), []); await page.click('[data-layer=other]'); assert.equal(await page.locator('#canvas .other').count(), 1);
   await page.click('#take'); assert.deepEqual((await g('n')).c, b.c); await page.click('#undo'); assert.deepEqual(await g('n'), og);
   await page.click('.top [data-cut-to=Punch]'); await page.click('#tosrc'); await page.waitForFunction(() => /Saved|Not saved/.test(document.querySelector('#msg').textContent), null, { timeout: 60000 }); assert.match(fs.readFileSync(path.join(tmp, 'sources/Frobe-Punch.ufo/glyphs/n.glif'), 'utf8'), new RegExp(`y="${b.c[0][0][1]}"`)); assert.deepEqual(await page.evaluate(() => FrobeEditor.edited()), []);
+  const p = await browser.newPage(); await p.goto(`http://localhost:${port}/web/evidence.html?cut=Punch`); assert.ok((await p.evaluate(() => FROBE_FONTS.Punch.hand)).includes('n'), 'a redraw will keep it'); assert.equal(await p.textContent('#n .fit'), 'changed by hand'); assert.notEqual(await p.textContent('#m .fit'), 'changed by hand'); await p.close();
 });
 test('taking over works for letters built from parts too', opts, async () => {
   await page.click('.top [data-cut-to=OG]'); await page.evaluate(() => { location.hash = 'J'; }); await page.waitForTimeout(100); const og = await g('J'); assert.ok(og.k.length, 'J is built from parts');

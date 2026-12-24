@@ -1,5 +1,5 @@
 #!/bin/sh
-# from averaged sorts to fonts, both cuts (eight minutes or so)
+# from averaged sorts to fonts, both cuts; letters changed by hand are kept, see tools/draw/hand.py (eight minutes or so)
 set -e
 cd "$(dirname "$0")/.."
 export OPENBLAS_NUM_THREADS=1 PYTHONPATH=tools/measure:tools/draw:tools/site
@@ -10,6 +10,7 @@ for CUT in OG Punch; do
   python3 tools/draw/supplement.py
   python3 tools/draw/compose.py
 done
+python3 tools/draw/hand.py place
 python3 tools/draw/build.py
 [ -f research/castings.json ] || python3 tools/measure/castings.py
 [ -f research/cases.json ] || python3 tools/measure/cases.py

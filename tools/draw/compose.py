@@ -1,13 +1,13 @@
 """Accented letters, foreign letters and signs, put together from sorts of the book. The rules of supplement.py hold here too: every piece is a
 measured one, moved, turned or cut. A few are scaled, with their weight restored (small K and Z were first): superior a and o, TM, the R in its ring, braces.
-Runs after supplement.py. Writes glyphs into the UFO and the glyph lists into sources/features.fea.
+Runs after supplement.py. Writes glyphs into the draft and the glyph lists into sources/features.fea.
 """
 import json, re, unicodedata, numpy as np, cv2, ufoLib2
 from fontTools.pens.statisticsPen import StatisticsPen
 from draw import outline, to_glyph
 from average import AOS, ALEAD
 from supplement import Sort, U
-from cut import CUT, UFO, EVIDENCE, ufo
+from cut import CUT, DRAFT, EVIDENCE, draft
 from accents import AT
 import register as R
 
@@ -20,7 +20,7 @@ CAPITAL_GAP = 42                                                            # ab
 
 
 class Case:
-    def __init__(s): s.f = ufoLib2.Font.open(UFO); s.ev = json.load(open(EVIDENCE)); s.place = json.load(open('research/accents.json')); s.new = []
+    def __init__(s): s.f = ufoLib2.Font.open(DRAFT); s.ev = json.load(open(EVIDENCE)); s.place = json.load(open('research/accents.json')); s.new = []
     def box(s, n): return s.f[n].getBounds(s.f)
     def glyph(s, name, uni, note, width):
         if name in s.f: del s.f[name]
@@ -198,7 +198,7 @@ def features(c, made):
 
 def same_widths(f):
     """A few glyphs take their width from their own outline (loose accents, scaled small capitals). In the Punch they keep that of OG, centered, so a text runs the same in both cuts."""
-    og = ufoLib2.Font.open(ufo('OG')); moved = {}
+    og = ufoLib2.Font.open(draft('OG')); moved = {}
     for g in f:
         d = og[g.name].width - g.width
         if d: moved[g.name] = round(d / 2); g.width = og[g.name].width
@@ -210,7 +210,7 @@ def same_widths(f):
 def main():
     c = Case(); marks(c); letters(c); made = accented(c); signs(c)
     if CUT == 'Punch': same_widths(c.f)
-    c.f.save(UFO, overwrite=True); features(c, made); json.dump(c.ev, open(EVIDENCE, 'w'), indent=1); print(len(c.new), 'composed glyphs'); return c, made
+    c.f.save(DRAFT, overwrite=True); features(c, made); json.dump(c.ev, open(EVIDENCE, 'w'), indent=1); print(len(c.new), 'composed glyphs'); return c, made
 
 
 if __name__ == '__main__': main()

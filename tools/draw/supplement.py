@@ -7,7 +7,7 @@ from fontTools.pens.transformPen import TransformPen
 from draw import outline, to_glyph
 from average import AOS, ALEAD
 import register as R
-from cut import CUT, UFO, EVIDENCE
+from cut import CUT, DRAFT, EVIDENCE
 U = 1000 / 84
 
 
@@ -44,7 +44,7 @@ def make_small(name, ratio):
 
 
 def main():
-    f = ufoLib2.Font.open(UFO); ev = json.load(open(EVIDENCE)); new = {}
+    f = ufoLib2.Font.open(DRAFT); ev = json.load(open(EVIDENCE)); new = {}
     def glyph(name, uni, note, width):
         if name in f: del f[name]
         g = f.newGlyph(name); g.width = round(width); g.unicodes = [uni] if uni else []; ev[name] = dict(status='supplement', note=note); new[name] = g; return g
@@ -77,7 +77,7 @@ def main():
     g = glyph('.notdef', None, 'empty box', 460); pen = g.getPen()
     for a, b, c_, d_ in ((40, 0, 420, 700), (80, 40, 380, 660)):
         q = [(a, b), (c_, b), (c_, d_), (a, d_)]; q = q if a == 40 else q[::-1]; pen.moveTo(q[0]); [pen.lineTo(z) for z in q[1:]]; pen.closePath()
-    f.save(UFO, overwrite=True); json.dump(ev, open(EVIDENCE, 'w'), indent=1); print(len(new), 'supplement glyphs', sorted(new))
+    f.save(DRAFT, overwrite=True); json.dump(ev, open(EVIDENCE, 'w'), indent=1); print(len(new), 'supplement glyphs', sorted(new))
 
 
 if __name__ == '__main__': main()
