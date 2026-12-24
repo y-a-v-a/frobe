@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="section" format="2">
+  <advance width="374"/>
+  <unicode hex="00A7"/>
+  <outline>
+    <component base="s" xOffset="20" yOffset="225"/>
+    <component base="s" xOffset="20" yOffset="-65"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

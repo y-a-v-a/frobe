@@ -2,7 +2,7 @@
 languagesystem DFLT dflt;
 languagesystem latn dflt;
 
-# --- written by tools/compose.py: begin
+# --- written by tools/draw/compose.py: begin
 @low.more = [agrave aacute acircumflex atilde adieresis aring ccedilla egrave eacute ecircumflex edieresis igrave iacute icircumflex
         idieresis ntilde ograve oacute ocircumflex otilde odieresis ugrave uacute ucircumflex udieresis yacute ydieresis amacron
         abreve aogonek cacute ccircumflex cdotaccent ccaron dcaron emacron ebreve edotaccent eogonek ecaron gcircumflex gbreve
@@ -242,7 +242,7 @@ lookup small_more_caps {
         wdieresis.sc etilde.sc ygrave.sc bdotaccent.sc ddotaccent.sc fdotaccent.sc mdotaccent.sc pdotaccent.sc sdotaccent.sc tdotaccent.sc ae.sc oe.sc oslash.sc lslash.sc
         dcroat.sc dcroat.sc germandbls.sc];
 } small_more_caps;
-# --- written by tools/compose.py: end
+# --- written by tools/draw/compose.py: end
 
 @low  = [a b c d e f g h i j k l m n o p q r s t u v w x y z longs ae oe
          atilde etilde itilde otilde utilde ntilde mtilde ptilde qtilde dotlessi];

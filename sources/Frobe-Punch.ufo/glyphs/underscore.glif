@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="underscore" format="2">
+  <advance width="470"/>
+  <unicode hex="005F"/>
+  <outline>
+    <component base="hyphen.long" xScale="0.856" xyScale="-0.516" yxScale="0.516" yScale="0.856" xOffset="-80" yOffset="-218"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="perispomenicomb" format="2">
+  <unicode hex="0342"/>
+  <outline>
+    <contour>
+      <point x="-167" y="480" type="line"/>
+      <point x="-118" y="497"/>
+      <point x="-89" y="524"/>
+      <point x="-61" y="568" type="curve"/>
+      <point x="-74" y="605"/>
+      <point x="-79" y="617"/>
+      <point x="-117" y="633" type="curve"/>
+      <point x="-136" y="527" type="line"/>
+      <point x="-162" y="542"/>
+      <point x="-183" y="551"/>
+      <point x="-202" y="576" type="curve" smooth="yes"/>
+      <point x="-218" y="595"/>
+      <point x="-226" y="616"/>
+      <point x="-254" y="616" type="curve" smooth="yes"/>
+      <point x="-263" y="616"/>
+      <point x="-282" y="612"/>
+      <point x="-289" y="607" type="curve" smooth="yes"/>
+      <point x="-372" y="535" type="line"/>
+      <point x="-366" y="496" type="line"/>
+      <point x="-348" y="490" type="line"/>
+      <point x="-266" y="562" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.55,0.75,0.55,1</string>
+    </dict>
+  </lib>
+</glyph>

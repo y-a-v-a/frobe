@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="divide" format="2">
+  <advance width="520"/>
+  <unicode hex="00F7"/>
+  <outline>
+    <component base="hyphen.long" xScale="0.856" xyScale="-0.516" yxScale="0.516" yScale="0.856" xOffset="-55" yOffset="117"/>
+    <component base="dotaccentcomb" xOffset="460" yOffset="-207"/>
+    <component base="dotaccentcomb" xOffset="460" yOffset="-435"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>
