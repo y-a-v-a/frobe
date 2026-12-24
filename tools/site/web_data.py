@@ -2,6 +2,7 @@
 web/data/font-*.js    per cut: outlines and metrics from the UFO, the built OTF as base64
 web/data/evidence.js  per glyph: counts, bearings, where its average impression and samples sit
 web/data/study.js     distributions behind the findings
+web/data/ink.js       light and heavy prints, corners and strokes, for the part on Punch;  web/img/g-joined.webp
 web/data/john.js      folio 192 set with the font;  web/img/john-*.{webp,jpg}
 web/img/avg/*.webp    median impressions;  web/img/seen/*.webp  ten impressions of each sort, picked at random, straight from the scans
 """
@@ -149,6 +150,17 @@ def greek(most=450):
     dump('greek', dict(of=len(k), twice=sum(n > 1 for n in k), punches=sum(k), seen=int(sum(len(Z[s]) for s in V)), cells=cells, first=37, step=10, parts=G['parts'], mix=mix, share=share, prints=G['prints'], letters=G['letters']))
 
 
+def ink():
+    """How Punch was found: what tools/measure/ink.py and link.py measured, made small enough for the page."""
+    from punch import HAND
+    D = json.load(open('research/ink.json')); L = json.load(open('research/link.json')); C = D['corners'].values(); gain = [round(float(np.mean([c['groups'][g]['gain'] for c in C])), 1) for g in range(8)]; side = {}
+    for w in ('outer', 'inner'):
+        a = np.hstack([v[:, ~np.isnan(v).any(0)] for v in (np.array([[np.nan if x is None else x for x in g[w]] for g in c['groups']], float) for c in C) if v.size]); side[w] = dict(n=a.shape[1], mid=np.median(a, 1).round(1).tolist(), sharper=int((a[-1] < a[0]).sum()))
+    a = np.load('work/link_g.npz')['med']; m = json.load(open('research/metrics.json'))['sorts']['g']; ys, xs = np.nonzero(a > .06); x0, x1, y0, y1 = xs.min() - 6, xs.max() + 7, ys.min() - 6, ys.max() + 7; u = U / AOS      # the g of the prints that have the hairline
+    r = np.zeros((y1 - y0, x1 - x0, 4), np.uint8); r[..., 3] = np.clip(a[y0:y1, x0:x1], 0, 1) * 255; r[..., 2] = 255; r[..., 1] = 40; r[..., 0] = 24; cv2.imwrite(f'{WEB}/img/g-joined.webp', r, [cv2.IMWRITE_WEBP_QUALITY, 82]); L['img'] = [round(float(t), 1) for t in (x0 * u - ALEAD * U + m['left'], R.UP * U - y0 * u - m['base'], (x1 - x0) * u, (y1 - y0) * u)]
+    dump('ink', dict(gain=gain, corners=side, letters=len(C), again=[[a['rounding'], a['outer'], a['inner']] for a in D['again']], tested=D['again'][-1]['corners'], of=D['again_letters'], by_hand=len(HAND), strokes=[[SORT[t['sort']][0], t['stroke'], *t['light_to_heavy']] for t in D['strokes']], link=L, weights=D['weights'], figure=D['figure']))
+
+
 def heads(I, n=5):
     """Running heads that end in a colon: page, colon, foot of the capitals; the clearest ones."""
     L = defaultdict(list); [L[i['page'], i['line']].append(i) for i in I if i['sort'] == 'colon' or i['sort'].endswith('.sc')]; out = []
@@ -189,6 +201,6 @@ def study():
 
 
 if __name__ == '__main__':
-    os.makedirs(f'{WEB}/data', exist_ok=True); os.makedirs(f'{WEB}/img', exist_ok=True); f = [font(c) for c in CUTS][0]; what = sys.argv[1:] or ['evidence', 'john', 'athens', 'making', 'study', 'greek']      # web_data.py evidence: only that part
+    os.makedirs(f'{WEB}/data', exist_ok=True); os.makedirs(f'{WEB}/img', exist_ok=True); f = [font(c) for c in CUTS][0]; what = sys.argv[1:] or ['evidence', 'john', 'athens', 'making', 'study', 'greek', 'ink']      # web_data.py evidence: only that part
     for w in what: evidence(f) if w == 'evidence' else globals()[w]()
     os.system(f'du -sh {WEB}/data {WEB}/img/*; ls {WEB}/img/avg | wc -l')

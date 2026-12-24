@@ -1551,8 +1551,8 @@
   "rsb": 31.3,
   "base_sd": 5.7,
   "gain": -0.21,
-  "fit": 1.2,
-  "nodes": 22,
+  "fit": 1.1,
+  "nodes": 21,
   "borrowed": null
  },
  "per": {
@@ -1727,8 +1727,8 @@
   "rsb": 34.2,
   "base_sd": 5.9,
   "gain": 1.13,
-  "fit": 1.15,
-  "nodes": 35,
+  "fit": 1.17,
+  "nodes": 34,
   "borrowed": null
  },
  "que.alt": {

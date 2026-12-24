@@ -28,7 +28,7 @@ ROUND, INK, STEM, LINE = 12., 5., 90., 3.       # INK is what a stroke of STEM u
 HAND = {
     '#8': dict(rings=True), '#9': dict(rings=True), '#9_2': dict(rings=True), '#6': dict(rings=True, round=[(340, 122)]), '#0': dict(rings=True),
     'q_tilde': dict(ink=[(350, 36)]), 'at': dict(ink=[(600, 120, .8), (588, 60, .8)]), 'Q_z': dict(round=[(764, 395)], calm=3.),
-    'O': dict(bend=[(560, 80)]), 'Q': dict(bend=[(600, 90)]), 'H': dict(line=[(350, 385)]), 'g': dict(rings=True), 'm': dict(sharp=[(30, 14), (29, 46)]), 'S': dict(round=[(440, 212)]), 'B': dict(round=[(194, 655)]), 'L': dict(round=[(227, 588)]),
+    'O': dict(bend=[(560, 80)]), 'Q': dict(bend=[(600, 90)]), 'H': dict(line=[(350, 385)]), 'g': dict(rings=True), 'm': dict(sharp=[(30, 14), (29, 46)]), 'p': dict(round=[(217, -257)]), 'thorn': dict(round=[(217, -257)]), 'que': dict(round=[(298, -252), (528, -247)]), 'S': dict(round=[(440, 212)]), 'B': dict(round=[(194, 655)]), 'L': dict(round=[(227, 588)]),
 }
 
 
