@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="threequarters" format="2">
+  <advance width="959"/>
+  <unicode hex="00BE"/>
+  <outline>
+    <component base="threesuperior"/>
+    <component base="slash" xScale="0.975" xyScale="-0.224" yxScale="0.224" yScale="0.975" xOffset="190" yOffset="113"/>
+    <component base="four" xOffset="437" yOffset="150"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

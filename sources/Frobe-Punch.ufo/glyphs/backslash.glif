@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="backslash" format="2">
+  <advance width="227"/>
+  <unicode hex="005C"/>
+  <outline>
+    <component base="slash" xScale="0.828" xyScale="0.56" yxScale="-0.56" yScale="0.828" xOffset="143" yOffset="-40"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

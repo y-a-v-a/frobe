@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="i" format="2">
+  <advance width="214"/>
+  <unicode hex="0069"/>
+  <outline>
+    <contour>
+      <point x="190" y="8" type="line"/>
+      <point x="186" y="47" type="line"/>
+      <point x="136" y="62" type="line"/>
+      <point x="133" y="352" type="line" smooth="yes"/>
+      <point x="133" y="375"/>
+      <point x="144" y="404"/>
+      <point x="145" y="432" type="curve"/>
+      <point x="23" y="367" type="line"/>
+      <point x="21" y="342" type="line"/>
+      <point x="54" y="328" type="line"/>
+      <point x="54" y="79" type="line"/>
+      <point x="19" y="47" type="line"/>
+      <point x="23" y="19" type="line"/>
+    </contour>
+    <contour>
+      <point x="133" y="503" type="line"/>
+      <point x="197" y="595" type="line"/>
+      <point x="137" y="631" type="line"/>
+      <point x="84" y="524" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.55,0.75,0.55,1</string>
+    </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="cent" format="2">
+  <advance width="310"/>
+  <unicode hex="00A2"/>
+  <outline>
+    <component base="c" xOffset="15"/>
+    <component base="hyphen" xScale="0.71" xyScale="0.704" yxScale="-0.704" yScale="0.71" xOffset="237" yOffset="182"/>
+    <component base="hyphen" xScale="0.71" xyScale="0.704" yxScale="-0.704" yScale="0.71" xOffset="192" yOffset="-268"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

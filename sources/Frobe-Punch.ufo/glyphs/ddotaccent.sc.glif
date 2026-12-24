@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ddotaccent.sc" format="2">
+  <advance width="605"/>
+  <outline>
+    <component base="d.sc"/>
+    <component base="dotaccentcomb" xOffset="489" yOffset="52"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.9,0.65,0.35,1</string>
+    </dict>
+  </lib>
+</glyph>

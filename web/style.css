@@ -1,13 +1,15 @@
 /* Red is what Froben printed, blue is the font, black is where they agree. Everything else is black on white (white on black at night). */
-@font-face { font-family: Frobe; src: url(../fonts/Frobe-Regular.woff2) format("woff2"), url(../fonts/Frobe-Regular.otf) format("opentype"); font-display: block; }
-:root { color-scheme: light dark; --bg: light-dark(#fff, #0c0c0d); --ink: light-dark(#0b0b0c, #f5f5f5); --soft: light-dark(#5d5d62, #a5a5ab); --line: light-dark(#d5d5d8, #37373b); --tint: light-dark(#f3f3f4, #18181a);
+@font-face { font-family: "Frobe OG"; src: url(../fonts/Frobe-OG.woff2) format("woff2"), url(../fonts/Frobe-OG.otf) format("opentype"); font-display: block; }
+@font-face { font-family: "Frobe Punch"; src: url(../fonts/Frobe-Punch.woff2) format("woff2"), url(../fonts/Frobe-Punch.otf) format("opentype"); font-display: block; }
+:root { --face: "Frobe OG"; color-scheme: light dark; --bg: light-dark(#fff, #0c0c0d); --ink: light-dark(#0b0b0c, #f5f5f5); --soft: light-dark(#5d5d62, #a5a5ab); --line: light-dark(#d5d5d8, #37373b); --tint: light-dark(#f3f3f4, #18181a);
   --red: #ff2818; --blue: light-dark(#00b4e6, #00dcf0); --red-text: light-dark(#cf1a0c, #ff6a5c); --blue-text: light-dark(#00719a, #3fd6f0); --mix: multiply; --pad: max(4vw, 16px); }
+:root[data-cut=Punch] { --face: "Frobe Punch" } .og { font-family: "Frobe OG", serif } .pu { font-family: "Frobe Punch", serif } :root[data-cut=Punch] .if-og, :root:not([data-cut=Punch]) .if-punch { display: none }
 :root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark; --mix: screen }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --mix: screen } }
 * { box-sizing: border-box; min-width: 0 } [hidden] { display: none !important }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; overflow-x: clip }
-.f, h1, h2 { font-family: Frobe, serif; font-weight: 400; line-height: 1 }
+.f, h1, h2 { font-family: var(--face), serif; font-weight: 400; line-height: 1 }
 h1, h2, h3, p, figure, ul { margin: 0; padding: 0 }
 h2 { font-size: clamp(36px, 5vw, 72px); text-wrap: balance }
 h3 { font-size: 17px; font-weight: 700 }
@@ -16,7 +18,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px
 small, .small { font-size: 14px; line-height: 1.45 } .soft { color: var(--soft) }
 section { padding: clamp(40px, 7vw, 104px) var(--pad) }
 .top { display: flex; gap: 6px 26px; align-items: baseline; flex-wrap: wrap; padding: 14px var(--pad) }
-.top a { text-decoration: none; padding: 8px 0 } .top a:first-child { font: 30px/1 Frobe, serif; margin-right: auto } .top a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px }
+.top a { text-decoration: none; padding: 8px 0 } .top a:first-child { font: 30px/1 var(--face), serif; margin-right: auto } .top a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px }
 .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px clamp(16px, 2.4vw, 40px) } .cols > * { grid-column: span 12 }
 @media (min-width: 860px) { .s4 { grid-column: span 4 !important } .s5 { grid-column: span 5 !important } .s6 { grid-column: span 6 !important } .s7 { grid-column: span 7 !important } .s8 { grid-column: span 8 !important } }
 button, .btn, input, select, textarea { font: inherit; color: inherit }
@@ -25,10 +27,11 @@ button:hover, .btn:hover { background: var(--ink); color: var(--bg) } button[ari
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
 .night { display: none } :root[data-theme=dark] :is(.day) { display: none } :root[data-theme=dark] .night { display: inline }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .day { display: none } :root:not([data-theme=light]) .night { display: inline } }
+.cuts { display: inline-flex } .cuts button + button { border-left: 0 } .top .cuts button { min-height: 32px; padding: 0 11px; font-size: 14px }
 .row { display: flex; flex-wrap: wrap; gap: 8px }
 .red { background: var(--red); color: #0b0b0c } .blue { background: #00b4e6; color: #0b0b0c }
 .plate { position: relative; isolation: isolate; background: var(--bg); overflow: hidden } .plate img, .plate svg { position: absolute; inset: 0; width: 100%; height: auto; display: block }
-.plate .font, .over { mix-blend-mode: var(--mix); fill: var(--blue) } .plate text { font-family: Frobe; fill: var(--blue) }
+.plate .font, .over { mix-blend-mode: var(--mix); fill: var(--blue) } .plate text { font-family: var(--face); fill: var(--blue) }
 @media (max-width: 600px) { .top { gap: 4px 11px; font-size: 14px } .top a:first-child { font-size: 26px } }
 footer { padding: 40px var(--pad) 56px; border-top: 1px solid var(--line) }
 input[type=range] { accent-color: var(--ink); height: 44px; width: 100% }

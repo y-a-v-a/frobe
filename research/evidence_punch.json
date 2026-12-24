@@ -1,0 +1,4077 @@
+{
+ "zero": {
+  "sort": "#0",
+  "note": "from folio numerals",
+  "status": "attested",
+  "seen": 89,
+  "averaged": 67,
+  "left": 67,
+  "right": 24,
+  "lsb": 22.1,
+  "rsb": 7.8,
+  "base_sd": 5.7,
+  "gain": 0.17,
+  "fit": 0.96,
+  "nodes": 10,
+  "borrowed": null
+ },
+ "one": {
+  "sort": "#1",
+  "note": "from folio numerals",
+  "status": "attested",
+  "seen": 249,
+  "averaged": 187,
+  "left": 57,
+  "right": 154,
+  "lsb": 12.0,
+  "rsb": 16.2,
+  "base_sd": 7.0,
+  "gain": 0.46,
+  "fit": 1.47,
+  "nodes": 12,
+  "borrowed": null
+ },
+ "two": {
+  "sort": "#2",
+  "note": "from folio numerals",
+  "status": "attested",
+  "seen": 180,
+  "averaged": 135,
+  "left": 60,
+  "right": 114,
+  "lsb": 7.4,
+  "rsb": 8.3,
+  "base_sd": 4.9,
+  "gain": 0.4,
+  "fit": 0.97,
+  "nodes": 13,
+  "borrowed": null
+ },
+ "three": {
+  "sort": "#3",
+  "note": "from folio numerals",
+  "status": "attested",
+  "seen": 85,
+  "averaged": 64,
+  "left": 48,
+  "right": 51,
+  "lsb": 5.5,
+  "rsb": 27.2,
+  "base_sd": 12.9,
+  "gain": 0.13,
+  "fit": 0.89,
+  "nodes": 12,
+  "borrowed": null
+ },
+ "four": {
+  "sort": "#4",
+  "note": "from folio numerals",
+  "status": "attested",
+  "seen": 72,
+  "averaged": 54,
+  "left": 52,
+  "right": 31,
+  "lsb": 19.7,
+  "rsb": -9.7,
+  "base_sd": 10.0,
+  "gain": -0.71,
+  "fit": 1.35,
+  "nodes": 18,
+  "borrowed": null
+ },
+ "five": {
+  "sort": "#5",
+  "note": "from folio numerals",
+  "status": "attested",
+  "seen": 71,
+  "averaged": 53,
+  "left": 53,
+  "right": 28,
+  "lsb": 19.6,
+  "rsb": -7.5,
+  "base_sd": 9.8,
+  "gain": 0.56,
+  "fit": 1.03,
+  "nodes": 13,
+  "borrowed": null
+ },
+ "six": {
+  "sort": "#6",
+  "note": "from folio numerals",
+  "status": "attested",
+  "seen": 66,
+  "averaged": 49,
+  "left": 42,
+  "right": 34,
+  "lsb": 14.2,
+  "rsb": 2.4,
+  "base_sd": 10.2,
+  "gain": -0.42,
+  "fit": 1.17,
+  "nodes": 16,
+  "borrowed": null
+ },
+ "seven": {
+  "sort": "#7",
+  "note": "from folio numerals",
+  "status": "attested",
+  "seen": 71,
+  "averaged": 53,
+  "left": 50,
+  "right": 30,
+  "lsb": 21.1,
+  "rsb": 14.6,
+  "base_sd": 11.4,
+  "gain": 0.94,
+  "fit": 1.45,
+  "nodes": 14,
+  "borrowed": null
+ },
+ "eight": {
+  "sort": "#8",
+  "note": "from folio numerals",
+  "status": "attested",
+  "seen": 67,
+  "averaged": 50,
+  "left": 46,
+  "right": 33,
+  "lsb": 17.2,
+  "rsb": 17.2,
+  "base_sd": 21.5,
+  "gain": -0.15,
+  "fit": 1.24,
+  "nodes": 17,
+  "borrowed": null
+ },
+ "nine": {
+  "sort": "#9",
+  "note": "from folio numerals",
+  "status": "attested",
+  "seen": 27,
+  "averaged": 20,
+  "left": 23,
+  "right": 8,
+  "lsb": 15.3,
+  "rsb": 3.0,
+  "base_sd": 15.5,
+  "gain": 0.96,
+  "fit": 1.8,
+  "nodes": 15,
+  "borrowed": null
+ },
+ "nine.alt": {
+  "sort": "#9_2",
+  "note": "a 6 turned upside down; more than half of the nines in the folio numbers are",
+  "status": "attested",
+  "seen": 37,
+  "averaged": 28,
+  "left": 25,
+  "right": 16,
+  "lsb": 20.6,
+  "rsb": 4.2,
+  "base_sd": 17.0,
+  "gain": 0.27,
+  "fit": 1.35,
+  "nodes": 16,
+  "borrowed": null
+ },
+ "A": {
+  "sort": "A",
+  "note": "",
+  "status": "attested",
+  "seen": 1159,
+  "averaged": 360,
+  "left": 230,
+  "right": 1061,
+  "lsb": 26.4,
+  "rsb": 26.0,
+  "base_sd": 6.0,
+  "gain": 0.15,
+  "fit": 1.07,
+  "nodes": 29,
+  "borrowed": null
+ },
+ "a.sc": {
+  "sort": "A.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 667,
+  "averaged": 334,
+  "left": 497,
+  "right": 470,
+  "lsb": 29.9,
+  "rsb": 25.5,
+  "base_sd": 7.4,
+  "gain": 0.49,
+  "fit": 1.19,
+  "nodes": 27,
+  "borrowed": null
+ },
+ "B": {
+  "sort": "B",
+  "note": "",
+  "status": "attested",
+  "seen": 221,
+  "averaged": 166,
+  "left": 26,
+  "right": 198,
+  "lsb": 15.5,
+  "rsb": 43.0,
+  "base_sd": 5.6,
+  "gain": 0.13,
+  "fit": 1.24,
+  "nodes": 27,
+  "borrowed": null
+ },
+ "b.sc": {
+  "sort": "B.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 20,
+  "averaged": 15,
+  "left": 16,
+  "right": 16,
+  "lsb": 18.6,
+  "rsb": 46.1,
+  "base_sd": 10.5,
+  "gain": -0.82,
+  "fit": 1.9,
+  "nodes": 20,
+  "borrowed": null
+ },
+ "C": {
+  "sort": "C",
+  "note": "",
+  "status": "attested",
+  "seen": 1288,
+  "averaged": 360,
+  "left": 134,
+  "right": 1116,
+  "lsb": 40.9,
+  "rsb": -4.8,
+  "base_sd": 9.8,
+  "gain": 0.44,
+  "fit": 1.16,
+  "nodes": 18,
+  "borrowed": null
+ },
+ "c.sc": {
+  "sort": "C.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 213,
+  "averaged": 160,
+  "left": 151,
+  "right": 203,
+  "lsb": 43.0,
+  "rsb": 21.3,
+  "base_sd": 18.9,
+  "gain": 1.42,
+  "fit": 1.21,
+  "nodes": 15,
+  "borrowed": null
+ },
+ "D": {
+  "sort": "D",
+  "note": "",
+  "status": "attested",
+  "seen": 728,
+  "averaged": 360,
+  "left": 136,
+  "right": 677,
+  "lsb": 24.4,
+  "rsb": 46.0,
+  "base_sd": 6.6,
+  "gain": -0.43,
+  "fit": 1.35,
+  "nodes": 22,
+  "borrowed": null
+ },
+ "d.sc": {
+  "sort": "D.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 197,
+  "averaged": 148,
+  "left": 155,
+  "right": 145,
+  "lsb": 22.7,
+  "rsb": 46.2,
+  "base_sd": 9.5,
+  "gain": -0.15,
+  "fit": 1.26,
+  "nodes": 19,
+  "borrowed": null
+ },
+ "E": {
+  "sort": "E",
+  "note": "",
+  "status": "attested",
+  "seen": 1967,
+  "averaged": 360,
+  "left": 415,
+  "right": 1871,
+  "lsb": 19.5,
+  "rsb": 17.8,
+  "base_sd": 6.5,
+  "gain": 0.33,
+  "fit": 1.69,
+  "nodes": 31,
+  "borrowed": null
+ },
+ "e.sc": {
+  "sort": "E.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 518,
+  "averaged": 259,
+  "left": 280,
+  "right": 476,
+  "lsb": 10.5,
+  "rsb": 7.9,
+  "base_sd": 7.8,
+  "gain": -0.02,
+  "fit": 1.49,
+  "nodes": 26,
+  "borrowed": null
+ },
+ "F": {
+  "sort": "F",
+  "note": "",
+  "status": "attested",
+  "seen": 155,
+  "averaged": 116,
+  "left": 33,
+  "right": 145,
+  "lsb": 13.0,
+  "rsb": -7.4,
+  "base_sd": 5.3,
+  "gain": -0.18,
+  "fit": 1.47,
+  "nodes": 29,
+  "borrowed": null
+ },
+ "f.sc": {
+  "sort": "F.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 10,
+  "averaged": 10,
+  "left": 4,
+  "right": 8,
+  "lsb": 10.5,
+  "rsb": -5.6,
+  "base_sd": 3.5,
+  "gain": -3.72,
+  "fit": 2.35,
+  "nodes": 23,
+  "borrowed": "E.sc F"
+ },
+ "G": {
+  "sort": "G",
+  "note": "",
+  "status": "attested",
+  "seen": 187,
+  "averaged": 140,
+  "left": 20,
+  "right": 168,
+  "lsb": 63.3,
+  "rsb": 13.3,
+  "base_sd": 6.5,
+  "gain": -1.36,
+  "fit": 1.33,
+  "nodes": 26,
+  "borrowed": null
+ },
+ "g.sc": {
+  "sort": "G.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 123,
+  "averaged": 92,
+  "left": 100,
+  "right": 118,
+  "lsb": 55.0,
+  "rsb": 29.8,
+  "base_sd": 11.0,
+  "gain": -0.05,
+  "fit": 1.27,
+  "nodes": 22,
+  "borrowed": null
+ },
+ "H": {
+  "sort": "H",
+  "note": "",
+  "status": "attested",
+  "seen": 436,
+  "averaged": 218,
+  "left": 75,
+  "right": 396,
+  "lsb": 22.4,
+  "rsb": 3.1,
+  "base_sd": 6.3,
+  "gain": -0.32,
+  "fit": 1.94,
+  "nodes": 35,
+  "borrowed": null
+ },
+ "h.sc": {
+  "sort": "H.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 82,
+  "averaged": 61,
+  "left": 71,
+  "right": 79,
+  "lsb": 19.2,
+  "rsb": 18.1,
+  "base_sd": 7.3,
+  "gain": -1.47,
+  "fit": 1.36,
+  "nodes": 30,
+  "borrowed": null
+ },
+ "H.alt": {
+  "sort": "H_2",
+  "note": "second casting of H, with its left serifs whole",
+  "status": "attested",
+  "seen": 157,
+  "averaged": 118,
+  "left": 14,
+  "right": 148,
+  "lsb": 16.7,
+  "rsb": 31.7,
+  "base_sd": 6.9,
+  "gain": 1.12,
+  "fit": 1.58,
+  "nodes": 39,
+  "borrowed": null
+ },
+ "I": {
+  "sort": "I",
+  "note": "",
+  "status": "attested",
+  "seen": 1681,
+  "averaged": 360,
+  "left": 158,
+  "right": 1579,
+  "lsb": 21.1,
+  "rsb": 9.1,
+  "base_sd": 6.3,
+  "gain": 0.23,
+  "fit": 1.61,
+  "nodes": 17,
+  "borrowed": null
+ },
+ "i.sc": {
+  "sort": "I.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 436,
+  "averaged": 218,
+  "left": 343,
+  "right": 347,
+  "lsb": 11.4,
+  "rsb": 12.6,
+  "base_sd": 9.6,
+  "gain": 0.2,
+  "fit": 1.84,
+  "nodes": 15,
+  "borrowed": null
+ },
+ "K": {
+  "sort": "K",
+  "note": "",
+  "status": "attested",
+  "seen": 8,
+  "averaged": 8,
+  "left": 0,
+  "right": 0,
+  "lsb": 22.4,
+  "rsb": 6.2,
+  "base_sd": 7.0,
+  "gain": 2.73,
+  "fit": 2.12,
+  "nodes": 37,
+  "borrowed": "H R"
+ },
+ "L": {
+  "sort": "L",
+  "note": "",
+  "status": "attested",
+  "seen": 108,
+  "averaged": 81,
+  "left": 13,
+  "right": 94,
+  "lsb": 21.8,
+  "rsb": -2.0,
+  "base_sd": 6.9,
+  "gain": -0.21,
+  "fit": 1.44,
+  "nodes": 20,
+  "borrowed": null
+ },
+ "l.sc": {
+  "sort": "L.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 327,
+  "averaged": 245,
+  "left": 276,
+  "right": 290,
+  "lsb": 5.8,
+  "rsb": 3.8,
+  "base_sd": 10.5,
+  "gain": 1.41,
+  "fit": 1.71,
+  "nodes": 18,
+  "borrowed": null
+ },
+ "M": {
+  "sort": "M",
+  "note": "",
+  "status": "attested",
+  "seen": 424,
+  "averaged": 212,
+  "left": 67,
+  "right": 387,
+  "lsb": 14.7,
+  "rsb": 4.2,
+  "base_sd": 6.4,
+  "gain": 0.11,
+  "fit": 1.59,
+  "nodes": 49,
+  "borrowed": null
+ },
+ "m.sc": {
+  "sort": "M.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 514,
+  "averaged": 257,
+  "left": 389,
+  "right": 103,
+  "lsb": 8.5,
+  "rsb": 6.7,
+  "base_sd": 8.6,
+  "gain": 0.74,
+  "fit": 1.19,
+  "nodes": 33,
+  "borrowed": null
+ },
+ "N": {
+  "sort": "N",
+  "note": "",
+  "status": "attested",
+  "seen": 1008,
+  "averaged": 360,
+  "left": 220,
+  "right": 832,
+  "lsb": 27.3,
+  "rsb": 2.8,
+  "base_sd": 6.2,
+  "gain": -1.27,
+  "fit": 1.46,
+  "nodes": 30,
+  "borrowed": null
+ },
+ "n.sc": {
+  "sort": "N.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 375,
+  "averaged": 281,
+  "left": 302,
+  "right": 337,
+  "lsb": 16.7,
+  "rsb": 24.3,
+  "base_sd": 6.7,
+  "gain": 0.27,
+  "fit": 1.65,
+  "nodes": 25,
+  "borrowed": null
+ },
+ "O": {
+  "sort": "O",
+  "note": "",
+  "status": "attested",
+  "seen": 200,
+  "averaged": 150,
+  "left": 35,
+  "right": 113,
+  "lsb": 30.0,
+  "rsb": 80.6,
+  "base_sd": 10.3,
+  "gain": -1.32,
+  "fit": 1.16,
+  "nodes": 15,
+  "borrowed": null
+ },
+ "o.sc": {
+  "sort": "O.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 394,
+  "averaged": 295,
+  "left": 350,
+  "right": 343,
+  "lsb": 29.9,
+  "rsb": 54.5,
+  "base_sd": 8.1,
+  "gain": -0.17,
+  "fit": 1.06,
+  "nodes": 8,
+  "borrowed": null
+ },
+ "P": {
+  "sort": "P",
+  "note": "",
+  "status": "attested",
+  "seen": 853,
+  "averaged": 360,
+  "left": 123,
+  "right": 815,
+  "lsb": 23.7,
+  "rsb": 23.4,
+  "base_sd": 6.0,
+  "gain": 0.5,
+  "fit": 1.54,
+  "nodes": 22,
+  "borrowed": null
+ },
+ "p.sc": {
+  "sort": "P.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 234,
+  "averaged": 175,
+  "left": 176,
+  "right": 205,
+  "lsb": 10.9,
+  "rsb": 30.7,
+  "base_sd": 7.3,
+  "gain": 0.71,
+  "fit": 1.19,
+  "nodes": 21,
+  "borrowed": null
+ },
+ "Q": {
+  "sort": "Q",
+  "note": "",
+  "status": "attested",
+  "seen": 830,
+  "averaged": 360,
+  "left": 188,
+  "right": 751,
+  "lsb": 31.8,
+  "rsb": -95.9,
+  "base_sd": 6.5,
+  "gain": -0.43,
+  "fit": 1.12,
+  "nodes": 23,
+  "borrowed": null
+ },
+ "q.sc": {
+  "sort": "Q.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 3,
+  "averaged": 3,
+  "left": 0,
+  "right": 2,
+  "lsb": 29.9,
+  "rsb": -71.9,
+  "base_sd": 9.3,
+  "gain": -2.62,
+  "fit": 2.84,
+  "nodes": 15,
+  "borrowed": "O.sc Q"
+ },
+ "Quod": {
+  "sort": "Q_z",
+  "note": "Quod, in all but one case \"Quod si\"",
+  "status": "attested",
+  "seen": 33,
+  "averaged": 25,
+  "left": 8,
+  "right": 3,
+  "lsb": 21.7,
+  "rsb": 46.0,
+  "base_sd": 6.2,
+  "gain": -1.59,
+  "fit": 2.34,
+  "nodes": 36,
+  "borrowed": null
+ },
+ "R": {
+  "sort": "R",
+  "note": "",
+  "status": "attested",
+  "seen": 262,
+  "averaged": 196,
+  "left": 47,
+  "right": 235,
+  "lsb": 16.9,
+  "rsb": 6.2,
+  "base_sd": 5.6,
+  "gain": -0.51,
+  "fit": 1.18,
+  "nodes": 28,
+  "borrowed": null
+ },
+ "r.sc": {
+  "sort": "R.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 164,
+  "averaged": 123,
+  "left": 118,
+  "right": 141,
+  "lsb": 17.9,
+  "rsb": 17.1,
+  "base_sd": 6.9,
+  "gain": 0.81,
+  "fit": 1.03,
+  "nodes": 28,
+  "borrowed": null
+ },
+ "rum.alt": {
+  "sort": "R_rum.sc",
+  "note": "second -rum sort, a small capital R; mixed freely with the other",
+  "status": "attested",
+  "seen": 90,
+  "averaged": 67,
+  "left": 87,
+  "right": 12,
+  "lsb": 18.7,
+  "rsb": 9.5,
+  "base_sd": 5.1,
+  "gain": 2.08,
+  "fit": 1.36,
+  "nodes": 42,
+  "borrowed": null
+ },
+ "S": {
+  "sort": "S",
+  "note": "",
+  "status": "attested",
+  "seen": 1060,
+  "averaged": 360,
+  "left": 215,
+  "right": 934,
+  "lsb": 12.2,
+  "rsb": 16.5,
+  "base_sd": 8.4,
+  "gain": 0.83,
+  "fit": 0.95,
+  "nodes": 25,
+  "borrowed": null
+ },
+ "s.sc": {
+  "sort": "S.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 308,
+  "averaged": 231,
+  "left": 245,
+  "right": 188,
+  "lsb": 50.3,
+  "rsb": 36.3,
+  "base_sd": 8.9,
+  "gain": -0.66,
+  "fit": 0.96,
+  "nodes": 16,
+  "borrowed": null
+ },
+ "T": {
+  "sort": "T",
+  "note": "",
+  "status": "attested",
+  "seen": 385,
+  "averaged": 289,
+  "left": 95,
+  "right": 351,
+  "lsb": 6.9,
+  "rsb": 14.4,
+  "base_sd": 6.1,
+  "gain": -0.75,
+  "fit": 1.63,
+  "nodes": 23,
+  "borrowed": null
+ },
+ "t.sc": {
+  "sort": "T.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 300,
+  "averaged": 225,
+  "left": 258,
+  "right": 281,
+  "lsb": 15.8,
+  "rsb": -2.6,
+  "base_sd": 6.5,
+  "gain": -0.66,
+  "fit": 1.37,
+  "nodes": 22,
+  "borrowed": null
+ },
+ "V": {
+  "sort": "V",
+  "note": "",
+  "status": "attested",
+  "seen": 568,
+  "averaged": 284,
+  "left": 140,
+  "right": 505,
+  "lsb": 15.8,
+  "rsb": 0.9,
+  "base_sd": 9.4,
+  "gain": -0.48,
+  "fit": 1.04,
+  "nodes": 20,
+  "borrowed": null
+ },
+ "v.sc": {
+  "sort": "V.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 614,
+  "averaged": 307,
+  "left": 540,
+  "right": 521,
+  "lsb": 12.1,
+  "rsb": 15.6,
+  "base_sd": 11.9,
+  "gain": 0.96,
+  "fit": 1.29,
+  "nodes": 19,
+  "borrowed": null
+ },
+ "X": {
+  "sort": "X",
+  "note": "",
+  "status": "attested",
+  "seen": 51,
+  "averaged": 38,
+  "left": 0,
+  "right": 0,
+  "lsb": 26.4,
+  "rsb": 26.0,
+  "base_sd": 25.1,
+  "gain": 8.31,
+  "fit": 1.47,
+  "nodes": 37,
+  "borrowed": "A A"
+ },
+ "x.sc": {
+  "sort": "X.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 7,
+  "averaged": 7,
+  "left": 2,
+  "right": 1,
+  "lsb": 29.9,
+  "rsb": 25.5,
+  "base_sd": 15.1,
+  "gain": 1.78,
+  "fit": 3.07,
+  "nodes": 31,
+  "borrowed": "A.sc A.sc"
+ },
+ "Y": {
+  "sort": "Y",
+  "note": "",
+  "status": "attested",
+  "seen": 7,
+  "averaged": 7,
+  "left": 0,
+  "right": 0,
+  "lsb": 15.8,
+  "rsb": 0.9,
+  "base_sd": 10.3,
+  "gain": 2.52,
+  "fit": 2.68,
+  "nodes": 23,
+  "borrowed": "V V"
+ },
+ "y.sc": {
+  "sort": "Y.sc",
+  "note": "capital of the heading fount",
+  "status": "attested",
+  "seen": 30,
+  "averaged": 22,
+  "left": 29,
+  "right": 28,
+  "lsb": 10.2,
+  "rsb": 18.6,
+  "base_sd": 9.6,
+  "gain": 2.19,
+  "fit": 1.54,
+  "nodes": 22,
+  "borrowed": null
+ },
+ "Z": {
+  "sort": "Z",
+  "note": "",
+  "status": "attested",
+  "seen": 33,
+  "averaged": 25,
+  "left": 0,
+  "right": 0,
+  "lsb": 19.5,
+  "rsb": 17.8,
+  "base_sd": 8.4,
+  "gain": -1.57,
+  "fit": 1.68,
+  "nodes": 28,
+  "borrowed": "E E"
+ },
+ "a": {
+  "sort": "a",
+  "note": "",
+  "status": "attested",
+  "seen": 44252,
+  "averaged": 360,
+  "left": 31921,
+  "right": 34826,
+  "lsb": 12.6,
+  "rsb": 11.4,
+  "base_sd": 6.8,
+  "gain": 0.1,
+  "fit": 0.99,
+  "nodes": 20,
+  "borrowed": null
+ },
+ "atilde": {
+  "sort": "a~",
+  "note": "am / an",
+  "status": "attested",
+  "seen": 2677,
+  "averaged": 360,
+  "left": 2415,
+  "right": 1050,
+  "lsb": 11.8,
+  "rsb": -2.4,
+  "base_sd": 9.2,
+  "gain": -0.96,
+  "fit": 0.92,
+  "nodes": 33,
+  "borrowed": null
+ },
+ "ae": {
+  "sort": "ae",
+  "note": "",
+  "status": "attested",
+  "seen": 3682,
+  "averaged": 360,
+  "left": 3242,
+  "right": 1927,
+  "lsb": 7.8,
+  "rsb": -1.7,
+  "base_sd": 8.2,
+  "gain": 0.08,
+  "fit": 0.78,
+  "nodes": 33,
+  "borrowed": null
+ },
+ "ampersand": {
+  "sort": "ampersand",
+  "note": "",
+  "status": "attested",
+  "seen": 6852,
+  "averaged": 360,
+  "left": 1539,
+  "right": 169,
+  "lsb": 16.6,
+  "rsb": 0.0,
+  "base_sd": 5.8,
+  "gain": -0.21,
+  "fit": 0.98,
+  "nodes": 30,
+  "borrowed": null
+ },
+ "b": {
+  "sort": "b",
+  "note": "",
+  "status": "attested",
+  "seen": 10680,
+  "averaged": 360,
+  "left": 8742,
+  "right": 9557,
+  "lsb": 12.0,
+  "rsb": 37.6,
+  "base_sd": 6.6,
+  "gain": -0.63,
+  "fit": 1.33,
+  "nodes": 17,
+  "borrowed": null
+ },
+ "c": {
+  "sort": "c",
+  "note": "",
+  "status": "attested",
+  "seen": 20302,
+  "averaged": 360,
+  "left": 13185,
+  "right": 16820,
+  "lsb": 11.2,
+  "rsb": -4.6,
+  "base_sd": 8.4,
+  "gain": -0.52,
+  "fit": 0.98,
+  "nodes": 12,
+  "borrowed": null
+ },
+ "c_t": {
+  "sort": "c_t",
+  "note": "ligature",
+  "status": "attested",
+  "seen": 1819,
+  "averaged": 360,
+  "left": 1561,
+  "right": 1698,
+  "lsb": 9.7,
+  "rsb": 5.6,
+  "base_sd": 7.1,
+  "gain": -0.24,
+  "fit": 1.09,
+  "nodes": 35,
+  "borrowed": null
+ },
+ "colon": {
+  "status": "supplement",
+  "note": "two periods, as in the clean colons; the ragged upper dot of the common one is a flaw in the casting"
+ },
+ "comma": {
+  "sort": "comma",
+  "note": "",
+  "status": "attested",
+  "seen": 14932,
+  "averaged": 360,
+  "left": 9614,
+  "right": 6407,
+  "lsb": 18.0,
+  "rsb": 33.0,
+  "base_sd": 15.7,
+  "gain": 0.05,
+  "fit": 0.84,
+  "nodes": 7,
+  "borrowed": null
+ },
+ "d": {
+  "sort": "d",
+  "note": "",
+  "status": "attested",
+  "seen": 24252,
+  "averaged": 360,
+  "left": 14043,
+  "right": 18828,
+  "lsb": 19.3,
+  "rsb": 22.2,
+  "base_sd": 8.1,
+  "gain": -0.54,
+  "fit": 1.29,
+  "nodes": 21,
+  "borrowed": null
+ },
+ "d_er": {
+  "sort": "d_hook",
+  "note": "d with hook, in qd = quod",
+  "status": "attested",
+  "seen": 220,
+  "averaged": 165,
+  "left": 206,
+  "right": 99,
+  "lsb": 53.8,
+  "rsb": 33.1,
+  "base_sd": 6.0,
+  "gain": -0.48,
+  "fit": 1.12,
+  "nodes": 32,
+  "borrowed": null
+ },
+ "dcroat": {
+  "sort": "d_stroke",
+  "note": "d with stroke, in qd = quod",
+  "status": "attested",
+  "seen": 54,
+  "averaged": 40,
+  "left": 47,
+  "right": 2,
+  "lsb": 47.6,
+  "rsb": 0.1,
+  "base_sd": 6.4,
+  "gain": -1.19,
+  "fit": 1.2,
+  "nodes": 37,
+  "borrowed": null
+ },
+ "dotlessi": {
+  "sort": "dotlessi",
+  "note": "",
+  "status": "attested",
+  "seen": 6274,
+  "averaged": 360,
+  "left": 4055,
+  "right": 2332,
+  "lsb": 17.2,
+  "rsb": 22.2,
+  "base_sd": 8.4,
+  "gain": -0.8,
+  "fit": 1.61,
+  "nodes": 11,
+  "borrowed": null
+ },
+ "e": {
+  "sort": "e",
+  "note": "",
+  "status": "attested",
+  "seen": 64546,
+  "averaged": 360,
+  "left": 50593,
+  "right": 52077,
+  "lsb": 14.8,
+  "rsb": 4.6,
+  "base_sd": 11.6,
+  "gain": 1.01,
+  "fit": 0.87,
+  "nodes": 12,
+  "borrowed": null
+ },
+ "etilde": {
+  "sort": "e~",
+  "note": "em / en",
+  "status": "attested",
+  "seen": 3346,
+  "averaged": 360,
+  "left": 3010,
+  "right": 1679,
+  "lsb": 9.7,
+  "rsb": -2.9,
+  "base_sd": 9.4,
+  "gain": -0.3,
+  "fit": 0.92,
+  "nodes": 24,
+  "borrowed": null
+ },
+ "f": {
+  "sort": "f",
+  "note": "",
+  "status": "attested",
+  "seen": 4650,
+  "averaged": 360,
+  "left": 1097,
+  "right": 4308,
+  "lsb": 15.8,
+  "rsb": -108.7,
+  "base_sd": 9.3,
+  "gain": 0.24,
+  "fit": 1.1,
+  "nodes": 21,
+  "borrowed": null
+ },
+ "f_f": {
+  "sort": "f_f",
+  "note": "ligature",
+  "status": "attested",
+  "seen": 304,
+  "averaged": 228,
+  "left": 293,
+  "right": 275,
+  "lsb": 18.7,
+  "rsb": -112.1,
+  "base_sd": 6.3,
+  "gain": 1.9,
+  "fit": 1.23,
+  "nodes": 40,
+  "borrowed": null
+ },
+ "f_l": {
+  "sort": "f_l",
+  "note": "ligature",
+  "status": "attested",
+  "seen": 206,
+  "averaged": 154,
+  "left": 86,
+  "right": 194,
+  "lsb": 18.7,
+  "rsb": 28.9,
+  "base_sd": 7.5,
+  "gain": -1.19,
+  "fit": 1.21,
+  "nodes": 37,
+  "borrowed": null
+ },
+ "g": {
+  "sort": "g",
+  "note": "",
+  "status": "attested",
+  "seen": 6087,
+  "averaged": 360,
+  "left": 4654,
+  "right": 5775,
+  "lsb": 11.0,
+  "rsb": -5.4,
+  "base_sd": 6.2,
+  "gain": -0.12,
+  "fit": 1.06,
+  "nodes": 27,
+  "borrowed": null
+ },
+ "h": {
+  "sort": "h",
+  "note": "",
+  "status": "attested",
+  "seen": 6116,
+  "averaged": 360,
+  "left": 2710,
+  "right": 5587,
+  "lsb": 18.3,
+  "rsb": 28.6,
+  "base_sd": 6.7,
+  "gain": 0.05,
+  "fit": 1.39,
+  "nodes": 22,
+  "borrowed": null
+ },
+ "hyphen": {
+  "sort": "hyphen",
+  "note": "the common short sloped hyphen",
+  "status": "attested",
+  "seen": 1443,
+  "averaged": 360,
+  "left": 2310,
+  "right": 1190,
+  "lsb": 11.0,
+  "rsb": 11.0,
+  "base_sd": 11.5,
+  "gain": 1.2,
+  "fit": 0.8,
+  "nodes": 7,
+  "borrowed": null
+ },
+ "hyphen.mid": {
+  "sort": "hyphen_2",
+  "note": "sloped hyphen, middle length",
+  "status": "attested",
+  "seen": 391,
+  "averaged": 293,
+  "left": 609,
+  "right": 294,
+  "lsb": 13.3,
+  "rsb": 13.3,
+  "base_sd": 9.0,
+  "gain": 1.08,
+  "fit": 0.99,
+  "nodes": 7,
+  "borrowed": null
+ },
+ "hyphen.long": {
+  "sort": "hyphen_3",
+  "note": "long sloped hyphen",
+  "status": "attested",
+  "seen": 350,
+  "averaged": 262,
+  "left": 563,
+  "right": 276,
+  "lsb": 9.6,
+  "rsb": 9.6,
+  "base_sd": 8.3,
+  "gain": 0.71,
+  "fit": 1.17,
+  "nodes": 7,
+  "borrowed": null
+ },
+ "i": {
+  "sort": "i",
+  "note": "",
+  "status": "attested",
+  "seen": 77437,
+  "averaged": 360,
+  "left": 61360,
+  "right": 63006,
+  "lsb": 17.2,
+  "rsb": 22.2,
+  "base_sd": 9.6,
+  "gain": 0.15,
+  "fit": 1.81,
+  "nodes": 15,
+  "borrowed": null
+ },
+ "itilde": {
+  "sort": "i~",
+  "note": "im / in",
+  "status": "attested",
+  "seen": 157,
+  "averaged": 118,
+  "left": 0,
+  "right": 30,
+  "lsb": -143.3,
+  "rsb": 30.2,
+  "base_sd": 6.6,
+  "gain": -2.01,
+  "fit": 1.37,
+  "nodes": 20,
+  "borrowed": null
+ },
+ "ij": {
+  "sort": "ij",
+  "note": "ligature for final -ii",
+  "status": "attested",
+  "seen": 715,
+  "averaged": 358,
+  "left": 593,
+  "right": 393,
+  "lsb": 20.0,
+  "rsb": 30.6,
+  "base_sd": 6.0,
+  "gain": -0.21,
+  "fit": 1.33,
+  "nodes": 32,
+  "borrowed": null
+ },
+ "k": {
+  "sort": "k",
+  "note": "",
+  "status": "attested",
+  "seen": 8,
+  "averaged": 8,
+  "left": 0,
+  "right": 0,
+  "lsb": 18.3,
+  "rsb": 8.4,
+  "base_sd": 0.2,
+  "gain": 1.45,
+  "fit": 2.26,
+  "nodes": 23,
+  "borrowed": "h x"
+ },
+ "l": {
+  "sort": "l",
+  "note": "",
+  "status": "attested",
+  "seen": 19646,
+  "averaged": 360,
+  "left": 15975,
+  "right": 17633,
+  "lsb": 12.8,
+  "rsb": 16.8,
+  "base_sd": 6.0,
+  "gain": -0.81,
+  "fit": 1.52,
+  "nodes": 13,
+  "borrowed": null
+ },
+ "l_er": {
+  "sort": "l_hook",
+  "note": "l with hook, in epla = epistola, pplo = populo",
+  "status": "attested",
+  "seen": 92,
+  "averaged": 69,
+  "left": 85,
+  "right": 75,
+  "lsb": 8.1,
+  "rsb": -126.5,
+  "base_sd": 7.9,
+  "gain": -1.39,
+  "fit": 1.14,
+  "nodes": 28,
+  "borrowed": null
+ },
+ "longs": {
+  "sort": "longs",
+  "note": "long s",
+  "status": "attested",
+  "seen": 18949,
+  "averaged": 360,
+  "left": 8076,
+  "right": 17330,
+  "lsb": 23.9,
+  "rsb": -125.0,
+  "base_sd": 6.8,
+  "gain": -0.33,
+  "fit": 1.19,
+  "nodes": 17,
+  "borrowed": null
+ },
+ "longs_longs": {
+  "sort": "longs_longs",
+  "note": "ligature, long s + long s",
+  "status": "attested",
+  "seen": 1887,
+  "averaged": 360,
+  "left": 1802,
+  "right": 1775,
+  "lsb": 22.4,
+  "rsb": -124.0,
+  "base_sd": 6.0,
+  "gain": 0.33,
+  "fit": 1.32,
+  "nodes": 33,
+  "borrowed": null
+ },
+ "longs_t": {
+  "sort": "longs_t",
+  "note": "ligature, long s + t",
+  "status": "attested",
+  "seen": 7184,
+  "averaged": 360,
+  "left": 6167,
+  "right": 4917,
+  "lsb": 20.0,
+  "rsb": 1.3,
+  "base_sd": 6.6,
+  "gain": 0.64,
+  "fit": 1.36,
+  "nodes": 34,
+  "borrowed": null
+ },
+ "m": {
+  "sort": "m",
+  "note": "",
+  "status": "attested",
+  "seen": 25622,
+  "averaged": 360,
+  "left": 18301,
+  "right": 15267,
+  "lsb": 24.1,
+  "rsb": 33.1,
+  "base_sd": 6.6,
+  "gain": 0.53,
+  "fit": 1.32,
+  "nodes": 37,
+  "borrowed": null
+ },
+ "mtilde": {
+  "sort": "m~",
+  "note": "mm, or a contraction",
+  "status": "attested",
+  "seen": 73,
+  "averaged": 55,
+  "left": 69,
+  "right": 14,
+  "lsb": 29.8,
+  "rsb": 20.8,
+  "base_sd": 8.0,
+  "gain": 1.92,
+  "fit": 1.38,
+  "nodes": 46,
+  "borrowed": null
+ },
+ "n": {
+  "sort": "n",
+  "note": "",
+  "status": "attested",
+  "seen": 39109,
+  "averaged": 360,
+  "left": 30384,
+  "right": 29513,
+  "lsb": 19.3,
+  "rsb": 20.9,
+  "base_sd": 6.4,
+  "gain": -0.17,
+  "fit": 1.37,
+  "nodes": 23,
+  "borrowed": null
+ },
+ "ntilde": {
+  "sort": "n~",
+  "note": "nn, or a contraction",
+  "status": "attested",
+  "seen": 486,
+  "averaged": 243,
+  "left": 453,
+  "right": 398,
+  "lsb": 16.6,
+  "rsb": 20.2,
+  "base_sd": 5.7,
+  "gain": -0.47,
+  "fit": 1.07,
+  "nodes": 37,
+  "borrowed": null
+ },
+ "o": {
+  "sort": "o",
+  "note": "",
+  "status": "attested",
+  "seen": 35280,
+  "averaged": 360,
+  "left": 29589,
+  "right": 26251,
+  "lsb": 22.7,
+  "rsb": 35.4,
+  "base_sd": 6.7,
+  "gain": -0.2,
+  "fit": 0.88,
+  "nodes": 9,
+  "borrowed": null
+ },
+ "otilde": {
+  "sort": "o~",
+  "note": "om / on",
+  "status": "attested",
+  "seen": 1830,
+  "averaged": 360,
+  "left": 1679,
+  "right": 771,
+  "lsb": 18.5,
+  "rsb": 39.4,
+  "base_sd": 7.2,
+  "gain": 0.25,
+  "fit": 0.87,
+  "nodes": 17,
+  "borrowed": null
+ },
+ "oe": {
+  "sort": "oe",
+  "note": "",
+  "status": "attested",
+  "seen": 500,
+  "averaged": 250,
+  "left": 460,
+  "right": 454,
+  "lsb": 14.5,
+  "rsb": 6.2,
+  "base_sd": 5.0,
+  "gain": 0.25,
+  "fit": 1.08,
+  "nodes": 21,
+  "borrowed": null
+ },
+ "p": {
+  "sort": "p",
+  "note": "",
+  "status": "attested",
+  "seen": 15237,
+  "averaged": 360,
+  "left": 7937,
+  "right": 14218,
+  "lsb": 10.4,
+  "rsb": 31.3,
+  "base_sd": 5.7,
+  "gain": -0.21,
+  "fit": 1.1,
+  "nodes": 21,
+  "borrowed": null
+ },
+ "per": {
+  "sort": "p_per",
+  "note": "per / par",
+  "status": "attested",
+  "seen": 505,
+  "averaged": 253,
+  "left": 261,
+  "right": 251,
+  "lsb": 12.8,
+  "rsb": 36.1,
+  "base_sd": 6.1,
+  "gain": -1.26,
+  "fit": 1.14,
+  "nodes": 40,
+  "borrowed": null
+ },
+ "pro": {
+  "sort": "p_ro",
+  "note": "pro",
+  "status": "attested",
+  "seen": 363,
+  "averaged": 272,
+  "left": 134,
+  "right": 284,
+  "lsb": 28.7,
+  "rsb": 40.3,
+  "base_sd": 6.8,
+  "gain": -0.28,
+  "fit": 1.06,
+  "nodes": 33,
+  "borrowed": null
+ },
+ "ptilde": {
+  "sort": "p~",
+  "note": "prae / pre",
+  "status": "attested",
+  "seen": 80,
+  "averaged": 60,
+  "left": 27,
+  "right": 74,
+  "lsb": 16.1,
+  "rsb": 35.6,
+  "base_sd": 5.9,
+  "gain": 1.61,
+  "fit": 1.17,
+  "nodes": 33,
+  "borrowed": null
+ },
+ "parenleft": {
+  "sort": "parenleft",
+  "note": "",
+  "status": "attested",
+  "seen": 12,
+  "averaged": 12,
+  "left": 3,
+  "right": 11,
+  "lsb": 48.7,
+  "rsb": -10.1,
+  "base_sd": 4.1,
+  "gain": 2.61,
+  "fit": 1.56,
+  "nodes": 8,
+  "borrowed": null
+ },
+ "parenright": {
+  "sort": "parenright",
+  "note": "",
+  "status": "attested",
+  "seen": 17,
+  "averaged": 13,
+  "left": 11,
+  "right": 4,
+  "lsb": 5.0,
+  "rsb": 35.2,
+  "base_sd": 8.0,
+  "gain": -1.05,
+  "fit": 1.7,
+  "nodes": 10,
+  "borrowed": null
+ },
+ "period": {
+  "sort": "period",
+  "note": "",
+  "status": "attested",
+  "seen": 7286,
+  "averaged": 360,
+  "left": 4147,
+  "right": 2182,
+  "lsb": 16.9,
+  "rsb": 19.1,
+  "base_sd": 12.7,
+  "gain": -0.13,
+  "fit": 0.84,
+  "nodes": 9,
+  "borrowed": null
+ },
+ "q": {
+  "sort": "q",
+  "note": "",
+  "status": "attested",
+  "seen": 7207,
+  "averaged": 360,
+  "left": 1984,
+  "right": 6577,
+  "lsb": 16.0,
+  "rsb": 5.5,
+  "base_sd": 6.7,
+  "gain": 0.09,
+  "fit": 1.17,
+  "nodes": 19,
+  "borrowed": null
+ },
+ "qui": {
+  "sort": "q_stroke",
+  "note": "qui",
+  "status": "attested",
+  "seen": 817,
+  "averaged": 360,
+  "left": 193,
+  "right": 333,
+  "lsb": 12.3,
+  "rsb": -1.5,
+  "base_sd": 7.9,
+  "gain": -0.31,
+  "fit": 1.15,
+  "nodes": 28,
+  "borrowed": null
+ },
+ "qtilde": {
+  "sort": "q~",
+  "note": "quae / qua",
+  "status": "attested",
+  "seen": 238,
+  "averaged": 178,
+  "left": 35,
+  "right": 60,
+  "lsb": 44.0,
+  "rsb": 20.0,
+  "base_sd": 5.9,
+  "gain": -0.19,
+  "fit": 1.23,
+  "nodes": 33,
+  "borrowed": null
+ },
+ "quod": {
+  "sort": "q_uod",
+  "note": "quod",
+  "status": "attested",
+  "seen": 156,
+  "averaged": 117,
+  "left": 21,
+  "right": 2,
+  "lsb": 11.0,
+  "rsb": 9.6,
+  "base_sd": 5.3,
+  "gain": -0.2,
+  "fit": 1.21,
+  "nodes": 35,
+  "borrowed": null
+ },
+ "que": {
+  "sort": "que",
+  "note": "que (q + et)",
+  "status": "attested",
+  "seen": 472,
+  "averaged": 236,
+  "left": 355,
+  "right": 15,
+  "lsb": 51.8,
+  "rsb": 34.2,
+  "base_sd": 5.9,
+  "gain": 1.13,
+  "fit": 1.17,
+  "nodes": 34,
+  "borrowed": null
+ },
+ "que.alt": {
+  "sort": "que_2",
+  "note": "second que sort, flat foot",
+  "status": "attested",
+  "seen": 263,
+  "averaged": 197,
+  "left": 247,
+  "right": 6,
+  "lsb": 47.4,
+  "rsb": 33.9,
+  "base_sd": 12.3,
+  "gain": 0.86,
+  "fit": 1.14,
+  "nodes": 36,
+  "borrowed": null
+ },
+ "quam": {
+  "sort": "que~",
+  "note": "quam (q + et with double tilde)",
+  "status": "attested",
+  "seen": 386,
+  "averaged": 289,
+  "left": 259,
+  "right": 26,
+  "lsb": 29.8,
+  "rsb": 38.2,
+  "base_sd": 9.5,
+  "gain": 0.7,
+  "fit": 1.07,
+  "nodes": 51,
+  "borrowed": null
+ },
+ "question": {
+  "sort": "question",
+  "note": "",
+  "status": "attested",
+  "seen": 344,
+  "averaged": 258,
+  "left": 188,
+  "right": 95,
+  "lsb": 37.7,
+  "rsb": -7.4,
+  "base_sd": 5.1,
+  "gain": 1.79,
+  "fit": 1.1,
+  "nodes": 23,
+  "borrowed": null
+ },
+ "r": {
+  "sort": "r",
+  "note": "",
+  "status": "attested",
+  "seen": 34544,
+  "averaged": 360,
+  "left": 29732,
+  "right": 29300,
+  "lsb": 17.4,
+  "rsb": -1.3,
+  "base_sd": 6.4,
+  "gain": -0.67,
+  "fit": 0.91,
+  "nodes": 19,
+  "borrowed": null
+ },
+ "rum": {
+  "sort": "rum",
+  "note": "-rum",
+  "status": "attested",
+  "seen": 393,
+  "averaged": 295,
+  "left": 371,
+  "right": 95,
+  "lsb": 23.1,
+  "rsb": 0.4,
+  "base_sd": 5.6,
+  "gain": -0.61,
+  "fit": 0.92,
+  "nodes": 33,
+  "borrowed": null
+ },
+ "s": {
+  "sort": "s",
+  "note": "",
+  "status": "attested",
+  "seen": 24479,
+  "averaged": 360,
+  "left": 22032,
+  "right": 3708,
+  "lsb": 19.4,
+  "rsb": 11.2,
+  "base_sd": 9.7,
+  "gain": 0.05,
+  "fit": 1.02,
+  "nodes": 15,
+  "borrowed": null
+ },
+ "semicolon": {
+  "sort": "semicolon",
+  "note": "the question mark of the Greek type, set once in the Latin (Acts 17)",
+  "status": "attested",
+  "seen": 186,
+  "averaged": 139,
+  "left": 0,
+  "right": 0,
+  "lsb": 18.0,
+  "rsb": 33.0,
+  "base_sd": 0.0,
+  "gain": -0.31,
+  "fit": 0.95,
+  "nodes": 14,
+  "borrowed": "comma comma"
+ },
+ "slash": {
+  "sort": "slash",
+  "note": "long steep hyphen; the usual one next to the short sloped one",
+  "status": "attested",
+  "seen": 1508,
+  "averaged": 360,
+  "left": 2214,
+  "right": 921,
+  "lsb": 14.1,
+  "rsb": 14.1,
+  "base_sd": 10.8,
+  "gain": 0.66,
+  "fit": 0.85,
+  "nodes": 8,
+  "borrowed": null
+ },
+ "slash.short": {
+  "sort": "slash_2",
+  "note": "short steep hyphen",
+  "status": "attested",
+  "seen": 966,
+  "averaged": 360,
+  "left": 1493,
+  "right": 642,
+  "lsb": 15.6,
+  "rsb": 15.6,
+  "base_sd": 16.0,
+  "gain": 1.05,
+  "fit": 0.95,
+  "nodes": 7,
+  "borrowed": null
+ },
+ "t": {
+  "sort": "t",
+  "note": "",
+  "status": "attested",
+  "seen": 46466,
+  "averaged": 360,
+  "left": 38300,
+  "right": 27716,
+  "lsb": 15.5,
+  "rsb": -2.2,
+  "base_sd": 9.9,
+  "gain": -0.18,
+  "fit": 1.18,
+  "nodes": 15,
+  "borrowed": null
+ },
+ "tur": {
+  "sort": "t^",
+  "note": "t with hook, -tur / ter",
+  "status": "attested",
+  "seen": 388,
+  "averaged": 291,
+  "left": 370,
+  "right": 122,
+  "lsb": 13.2,
+  "rsb": -7.9,
+  "base_sd": 9.7,
+  "gain": 0.1,
+  "fit": 1.08,
+  "nodes": 29,
+  "borrowed": null
+ },
+ "u": {
+  "sort": "u",
+  "note": "",
+  "status": "attested",
+  "seen": 53847,
+  "averaged": 360,
+  "left": 42430,
+  "right": 49747,
+  "lsb": 17.6,
+  "rsb": 18.0,
+  "base_sd": 8.2,
+  "gain": -0.74,
+  "fit": 1.32,
+  "nodes": 20,
+  "borrowed": null
+ },
+ "utilde": {
+  "sort": "u~",
+  "note": "um / un",
+  "status": "attested",
+  "seen": 7094,
+  "averaged": 360,
+  "left": 6742,
+  "right": 2739,
+  "lsb": 25.9,
+  "rsb": 17.4,
+  "base_sd": 7.1,
+  "gain": 0.35,
+  "fit": 1.24,
+  "nodes": 27,
+  "borrowed": null
+ },
+ "us": {
+  "sort": "usmod",
+  "note": "-us",
+  "status": "attested",
+  "seen": 931,
+  "averaged": 360,
+  "left": 867,
+  "right": 241,
+  "lsb": 6.4,
+  "rsb": -0.2,
+  "base_sd": 19.6,
+  "gain": -0.06,
+  "fit": 0.95,
+  "nodes": 12,
+  "borrowed": null
+ },
+ "ver": {
+  "sort": "v_er",
+  "note": "ver",
+  "status": "attested",
+  "seen": 16,
+  "averaged": 12,
+  "left": 4,
+  "right": 15,
+  "lsb": 11.0,
+  "rsb": 23.4,
+  "base_sd": 4.7,
+  "gain": -0.75,
+  "fit": 1.81,
+  "nodes": 35,
+  "borrowed": null
+ },
+ "x": {
+  "sort": "x",
+  "note": "",
+  "status": "attested",
+  "seen": 2887,
+  "averaged": 360,
+  "left": 2651,
+  "right": 1962,
+  "lsb": 18.4,
+  "rsb": 8.4,
+  "base_sd": 5.4,
+  "gain": -0.0,
+  "fit": 0.91,
+  "nodes": 32,
+  "borrowed": null
+ },
+ "y": {
+  "sort": "y",
+  "note": "",
+  "status": "attested",
+  "seen": 523,
+  "averaged": 262,
+  "left": 484,
+  "right": 500,
+  "lsb": 7.0,
+  "rsb": 7.2,
+  "base_sd": 5.6,
+  "gain": 0.2,
+  "fit": 1.02,
+  "nodes": 24,
+  "borrowed": null
+ },
+ "z": {
+  "sort": "z",
+  "note": "",
+  "status": "attested",
+  "seen": 177,
+  "averaged": 133,
+  "left": 138,
+  "right": 163,
+  "lsb": 7.0,
+  "rsb": -3.4,
+  "base_sd": 5.4,
+  "gain": -0.24,
+  "fit": 1.31,
+  "nodes": 25,
+  "borrowed": null
+ },
+ "space": {
+  "status": "attested",
+  "note": "median of the word spaces",
+  "seen": 20748
+ },
+ "acutecomb.a": {
+  "sort": "a_acute",
+  "note": "the acute over alpha",
+  "status": "attested",
+  "greek": true,
+  "seen": 2740,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.28,
+  "nodes": 6,
+  "shift": [
+   -366.7,
+   91.6
+  ]
+ },
+ "acutecomb.e": {
+  "sort": "e_acute",
+  "note": "the acute over epsilon",
+  "status": "attested",
+  "greek": true,
+  "seen": 3417,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.6,
+  "nodes": 5,
+  "shift": [
+   -296.2,
+   111.4
+  ]
+ },
+ "acutecomb.i": {
+  "sort": "i_acute",
+  "note": "the acute over iota",
+  "status": "attested",
+  "greek": true,
+  "seen": 3504,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.37,
+  "nodes": 4,
+  "shift": [
+   -251.6,
+   121.3
+  ]
+ },
+ "acutecomb.o": {
+  "sort": "o_acute",
+  "note": "the acute over omicron",
+  "status": "attested",
+  "greek": true,
+  "seen": 1746,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.52,
+  "nodes": 6,
+  "shift": [
+   -314.1,
+   115.4
+  ]
+ },
+ "acutecomb.u": {
+  "sort": "u_acute",
+  "note": "the acute over upsilon",
+  "status": "attested",
+  "greek": true,
+  "seen": 1384,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.87,
+  "nodes": 5,
+  "shift": [
+   -321.0,
+   101.5
+  ]
+ },
+ "acutecomb": {
+  "sort": "h_acute",
+  "note": "the acute over eta",
+  "status": "attested",
+  "greek": true,
+  "seen": 2305,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.05,
+  "nodes": 5,
+  "shift": [
+   -310.1,
+   97.5
+  ]
+ },
+ "acutecomb.w": {
+  "sort": "w_acute",
+  "note": "the acute over omega",
+  "status": "attested",
+  "greek": true,
+  "seen": 590,
+  "averaged": 295,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.17,
+  "nodes": 6,
+  "shift": [
+   -378.6,
+   105.5
+  ]
+ },
+ "gravecomb.a": {
+  "sort": "a_grave",
+  "note": "the grave over alpha",
+  "status": "attested",
+  "greek": true,
+  "seen": 1730,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.88,
+  "nodes": 6,
+  "shift": [
+   -361.7,
+   107.5
+  ]
+ },
+ "gravecomb.e": {
+  "sort": "e_grave",
+  "note": "the grave over epsilon",
+  "status": "attested",
+  "greek": true,
+  "seen": 552,
+  "averaged": 276,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.85,
+  "nodes": 5,
+  "shift": [
+   -306.2,
+   103.5
+  ]
+ },
+ "gravecomb.i": {
+  "sort": "i_grave",
+  "note": "the grave over iota",
+  "status": "attested",
+  "greek": true,
+  "seen": 1437,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.22,
+  "nodes": 5,
+  "shift": [
+   -262.5,
+   73.7
+  ]
+ },
+ "gravecomb.o": {
+  "sort": "o_grave",
+  "note": "the grave over omicron",
+  "status": "attested",
+  "greek": true,
+  "seen": 1741,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.04,
+  "nodes": 5,
+  "shift": [
+   -310.1,
+   117.4
+  ]
+ },
+ "gravecomb.u": {
+  "sort": "u_grave",
+  "note": "the grave over upsilon",
+  "status": "attested",
+  "greek": true,
+  "seen": 1005,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.96,
+  "nodes": 5,
+  "shift": [
+   -313.1,
+   73.7
+  ]
+ },
+ "gravecomb": {
+  "sort": "h_grave",
+  "note": "the grave over eta",
+  "status": "attested",
+  "greek": true,
+  "seen": 1379,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.01,
+  "nodes": 5,
+  "shift": [
+   -305.2,
+   91.6
+  ]
+ },
+ "gravecomb.w": {
+  "sort": "w_grave",
+  "note": "the grave over omega",
+  "status": "attested",
+  "greek": true,
+  "seen": 260,
+  "averaged": 195,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.95,
+  "nodes": 7,
+  "shift": [
+   -380.6,
+   103.5
+  ]
+ },
+ "dasiacomb": {
+  "sort": "h_rough",
+  "note": "the rough breathing over eta",
+  "status": "attested",
+  "greek": true,
+  "seen": 734,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.82,
+  "nodes": 8,
+  "shift": [
+   -358.7,
+   97.5
+  ]
+ },
+ "psilicomb": {
+  "sort": "h_smooth",
+  "note": "the smooth breathing over eta",
+  "status": "attested",
+  "greek": true,
+  "seen": 254,
+  "averaged": 190,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.78,
+  "nodes": 8,
+  "shift": [
+   -337.9,
+   103.5
+  ]
+ },
+ "dasiacomb.w": {
+  "sort": "w_rough",
+  "note": "the rough breathing over omega",
+  "status": "attested",
+  "greek": true,
+  "seen": 211,
+  "averaged": 158,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.1,
+  "nodes": 8,
+  "shift": [
+   -394.4,
+   107.5
+  ]
+ },
+ "psilicomb.o": {
+  "sort": "o_smooth",
+  "note": "the smooth breathing over omicron",
+  "status": "attested",
+  "greek": true,
+  "seen": 1331,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.01,
+  "nodes": 7,
+  "shift": [
+   -316.1,
+   117.4
+  ]
+ },
+ "perispomenicomb": {
+  "sort": "a_circ",
+  "note": "the circumflex over alpha",
+  "status": "attested",
+  "greek": true,
+  "seen": 851,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 0.84,
+  "nodes": 10,
+  "shift": [
+   -375.6,
+   87.6
+  ]
+ },
+ "dieresiscomb": {
+  "sort": "dots",
+  "note": "the two dots over iota and upsilon, counted on every third page",
+  "status": "attested",
+  "greek": true,
+  "seen": 1352,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.32,
+  "nodes": 7,
+  "shift": [
+   -307.1,
+   108.0
+  ]
+ },
+ "mu": {
+  "sort": "mu",
+  "note": "the mu of the Greek type, counted on every third page",
+  "status": "attested",
+  "greek": true,
+  "seen": 1733,
+  "averaged": 360,
+  "left": 0,
+  "right": 0,
+  "base_sd": 0.0,
+  "gain": 0.0,
+  "fit": 1.11,
+  "nodes": 21,
+  "shift": [
+   23.3,
+   0.0
+  ]
+ },
+ "j": {
+  "status": "supplement",
+  "note": "head of the i, tail of the ij sort"
+ },
+ "v": {
+  "status": "supplement",
+  "note": "the y without its tail"
+ },
+ "w": {
+  "status": "supplement",
+  "note": "two v side by side, the printers' way of making a w"
+ },
+ "W": {
+  "status": "supplement",
+  "note": "two V side by side"
+ },
+ "J": {
+  "status": "supplement",
+  "note": "the I: one capital served for both letters"
+ },
+ "U": {
+  "status": "supplement",
+  "note": "the V: one capital served for both letters"
+ },
+ "k.sc": {
+  "status": "supplement",
+  "note": "the text capital, scaled to 0.70 with its weight restored"
+ },
+ "z.sc": {
+  "status": "supplement",
+  "note": "the text capital, scaled to 0.70 with its weight restored"
+ },
+ "j.sc": {
+  "status": "supplement",
+  "note": "the small I"
+ },
+ "u.sc": {
+  "status": "supplement",
+  "note": "the small V"
+ },
+ "w.sc": {
+  "status": "supplement",
+  "note": "two small V side by side"
+ },
+ "colon.alt": {
+  "status": "supplement",
+  "note": "two periods, 247 units apart, as in the clean colons on scans 300 and 335"
+ },
+ "quoteright": {
+  "status": "supplement",
+  "note": "a raised comma"
+ },
+ "quoteleft": {
+  "status": "supplement",
+  "note": "a raised comma, turned"
+ },
+ "quotedblright": {
+  "status": "supplement",
+  "note": "two raised commas"
+ },
+ "quotedblleft": {
+  "status": "supplement",
+  "note": "two raised commas, turned"
+ },
+ "exclam": {
+  "status": "supplement",
+  "note": "the steep hyphen over a period, after the \"punctus admirativus\" of the time"
+ },
+ "endash": {
+  "status": "supplement",
+  "note": "the long sloped hyphen"
+ },
+ "emdash": {
+  "status": "supplement",
+  "note": "two long sloped hyphens"
+ },
+ "tildecomb": {
+  "status": "supplement",
+  "note": "the stroke of the m-tilde sort"
+ },
+ "urcomb": {
+  "status": "supplement",
+  "note": "the hook of the -tur sort"
+ },
+ "zigzagcomb": {
+  "status": "supplement",
+  "note": "the hook of the -tur sort"
+ },
+ ".notdef": {
+  "status": "supplement",
+  "note": "empty box"
+ },
+ "circumflexcomb": {
+  "status": "supplement",
+  "note": "the acute and the grave of iota, leaning together: a circumflex is a rise and a fall"
+ },
+ "caroncomb": {
+  "status": "supplement",
+  "note": "the grave and the acute of iota, meeting at the foot"
+ },
+ "hungarumlautcomb": {
+  "status": "supplement",
+  "note": "the acute of iota, twice"
+ },
+ "ringcomb": {
+  "status": "supplement",
+  "note": "the rough breathing of omega and the smooth one of omicron, closed to a ring"
+ },
+ "brevecomb": {
+  "status": "supplement",
+  "note": "the second half of the circumflex over alpha"
+ },
+ "macroncomb": {
+  "status": "supplement",
+  "note": "the short hyphen, laid level"
+ },
+ "dotaccentcomb": {
+  "status": "supplement",
+  "note": "one of the two dots of the diaeresis"
+ },
+ "commaaccentcomb": {
+  "status": "supplement",
+  "note": "a comma under the letter"
+ },
+ "commaturnedabovecomb": {
+  "status": "supplement",
+  "note": "a comma, turned"
+ },
+ "cedillacomb": {
+  "status": "supplement",
+  "note": "the smooth breathing, hung under the letter"
+ },
+ "ogonekcomb": {
+  "status": "supplement",
+  "note": "the rough breathing, hung under the letter"
+ },
+ "acute": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "grave": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "dieresis": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "macron": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "cedilla": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "circumflex": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "caron": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "breve": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "dotaccent": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "ring": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "ogonek": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "tilde": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "hungarumlaut": {
+  "status": "supplement",
+  "note": "the mark by itself"
+ },
+ "dotlessj": {
+  "status": "supplement",
+  "note": "the j without its dot"
+ },
+ "oslash": {
+  "status": "supplement",
+  "note": "o and a steep hyphen"
+ },
+ "Oslash": {
+  "status": "supplement",
+  "note": "O and two long hyphens, end to end"
+ },
+ "oslash.sc": {
+  "status": "supplement",
+  "note": "o.sc and two long hyphens, end to end"
+ },
+ "lslash": {
+  "status": "supplement",
+  "note": "l and a hyphen"
+ },
+ "Lslash": {
+  "status": "supplement",
+  "note": "L and a hyphen"
+ },
+ "lslash.sc": {
+  "status": "supplement",
+  "note": "l.sc and a hyphen"
+ },
+ "Dcroat": {
+  "status": "supplement",
+  "note": "D and a hyphen, laid level"
+ },
+ "Eth": {
+  "status": "supplement",
+  "note": "D and a hyphen, laid level"
+ },
+ "dcroat.sc": {
+  "status": "supplement",
+  "note": "d.sc and a hyphen, laid level"
+ },
+ "hbar": {
+  "status": "supplement",
+  "note": "h and a hyphen, laid level"
+ },
+ "Tbar": {
+  "status": "supplement",
+  "note": "T and a hyphen, laid level"
+ },
+ "tbar": {
+  "status": "supplement",
+  "note": "t and a hyphen, laid level"
+ },
+ "Hbar": {
+  "status": "supplement",
+  "note": "H and two hyphens, laid level"
+ },
+ "AE": {
+  "status": "supplement",
+  "note": "A and E on one body"
+ },
+ "OE": {
+  "status": "supplement",
+  "note": "O and E on one body"
+ },
+ "ae.sc": {
+  "status": "supplement",
+  "note": "a.sc and e.sc on one body"
+ },
+ "oe.sc": {
+  "status": "supplement",
+  "note": "o.sc and e.sc on one body"
+ },
+ "germandbls": {
+  "status": "supplement",
+  "note": "long s and a raised 3: long s with a z of the time, as the letter began"
+ },
+ "uni1E9E": {
+  "status": "supplement",
+  "note": "two S, as W is two V"
+ },
+ "germandbls.sc": {
+  "status": "supplement",
+  "note": "two s.sc"
+ },
+ "IJ": {
+  "status": "supplement",
+  "note": "I and J"
+ },
+ "kgreenlandic": {
+  "status": "supplement",
+  "note": "the small capital K"
+ },
+ "napostrophe": {
+  "status": "supplement",
+  "note": "a raised comma and n"
+ },
+ "eng": {
+  "status": "supplement",
+  "note": "n with the tail of the ij sort"
+ },
+ "Eng": {
+  "status": "supplement",
+  "note": "N with the tail of the ij sort"
+ },
+ "thorn": {
+  "status": "supplement",
+  "note": "the p with the ascender of the b"
+ },
+ "Thorn": {
+  "status": "supplement",
+  "note": "the I with the bowl of the P, lowered"
+ },
+ "eth": {
+  "status": "supplement",
+  "note": "o, a steep hyphen turned to the left, a short one across"
+ },
+ "periodcentered": {
+  "status": "supplement",
+  "note": "a raised period"
+ },
+ "ldot": {
+  "status": "supplement",
+  "note": "l and a raised period"
+ },
+ "Ldot": {
+  "status": "supplement",
+  "note": "L and a raised period"
+ },
+ "Agrave": {
+  "status": "supplement",
+  "note": "A and gravecomb.a"
+ },
+ "Aacute": {
+  "status": "supplement",
+  "note": "A and acutecomb.a"
+ },
+ "Acircumflex": {
+  "status": "supplement",
+  "note": "A and circumflexcomb"
+ },
+ "Atilde": {
+  "status": "supplement",
+  "note": "A and tildecomb"
+ },
+ "Adieresis": {
+  "status": "supplement",
+  "note": "A and dieresiscomb"
+ },
+ "Aring": {
+  "status": "supplement",
+  "note": "A and ringcomb"
+ },
+ "Ccedilla": {
+  "status": "supplement",
+  "note": "C and cedillacomb"
+ },
+ "Egrave": {
+  "status": "supplement",
+  "note": "E and gravecomb.e"
+ },
+ "Eacute": {
+  "status": "supplement",
+  "note": "E and acutecomb.e"
+ },
+ "Ecircumflex": {
+  "status": "supplement",
+  "note": "E and circumflexcomb"
+ },
+ "Edieresis": {
+  "status": "supplement",
+  "note": "E and dieresiscomb"
+ },
+ "Igrave": {
+  "status": "supplement",
+  "note": "I and gravecomb.i"
+ },
+ "Iacute": {
+  "status": "supplement",
+  "note": "I and acutecomb.i"
+ },
+ "Icircumflex": {
+  "status": "supplement",
+  "note": "I and circumflexcomb"
+ },
+ "Idieresis": {
+  "status": "supplement",
+  "note": "I and dieresiscomb"
+ },
+ "Ntilde": {
+  "status": "supplement",
+  "note": "N and tildecomb"
+ },
+ "Ograve": {
+  "status": "supplement",
+  "note": "O and gravecomb.o"
+ },
+ "Oacute": {
+  "status": "supplement",
+  "note": "O and acutecomb.o"
+ },
+ "Ocircumflex": {
+  "status": "supplement",
+  "note": "O and circumflexcomb"
+ },
+ "Otilde": {
+  "status": "supplement",
+  "note": "O and tildecomb"
+ },
+ "Odieresis": {
+  "status": "supplement",
+  "note": "O and dieresiscomb"
+ },
+ "Ugrave": {
+  "status": "supplement",
+  "note": "U and gravecomb.u"
+ },
+ "Uacute": {
+  "status": "supplement",
+  "note": "U and acutecomb.u"
+ },
+ "Ucircumflex": {
+  "status": "supplement",
+  "note": "U and circumflexcomb"
+ },
+ "Udieresis": {
+  "status": "supplement",
+  "note": "U and dieresiscomb"
+ },
+ "Yacute": {
+  "status": "supplement",
+  "note": "Y and acutecomb.u"
+ },
+ "agrave": {
+  "status": "supplement",
+  "note": "a and gravecomb.a"
+ },
+ "aacute": {
+  "status": "supplement",
+  "note": "a and acutecomb.a"
+ },
+ "acircumflex": {
+  "status": "supplement",
+  "note": "a and circumflexcomb"
+ },
+ "adieresis": {
+  "status": "supplement",
+  "note": "a and dieresiscomb"
+ },
+ "aring": {
+  "status": "supplement",
+  "note": "a and ringcomb"
+ },
+ "ccedilla": {
+  "status": "supplement",
+  "note": "c and cedillacomb"
+ },
+ "egrave": {
+  "status": "supplement",
+  "note": "e and gravecomb.e"
+ },
+ "eacute": {
+  "status": "supplement",
+  "note": "e and acutecomb.e"
+ },
+ "ecircumflex": {
+  "status": "supplement",
+  "note": "e and circumflexcomb"
+ },
+ "edieresis": {
+  "status": "supplement",
+  "note": "e and dieresiscomb"
+ },
+ "igrave": {
+  "status": "supplement",
+  "note": "dotlessi and gravecomb.i"
+ },
+ "iacute": {
+  "status": "supplement",
+  "note": "dotlessi and acutecomb.i"
+ },
+ "icircumflex": {
+  "status": "supplement",
+  "note": "dotlessi and circumflexcomb"
+ },
+ "idieresis": {
+  "status": "supplement",
+  "note": "dotlessi and dieresiscomb"
+ },
+ "ograve": {
+  "status": "supplement",
+  "note": "o and gravecomb.o"
+ },
+ "oacute": {
+  "status": "supplement",
+  "note": "o and acutecomb.o"
+ },
+ "ocircumflex": {
+  "status": "supplement",
+  "note": "o and circumflexcomb"
+ },
+ "odieresis": {
+  "status": "supplement",
+  "note": "o and dieresiscomb"
+ },
+ "ugrave": {
+  "status": "supplement",
+  "note": "u and gravecomb.u"
+ },
+ "uacute": {
+  "status": "supplement",
+  "note": "u and acutecomb.u"
+ },
+ "ucircumflex": {
+  "status": "supplement",
+  "note": "u and circumflexcomb"
+ },
+ "udieresis": {
+  "status": "supplement",
+  "note": "u and dieresiscomb"
+ },
+ "yacute": {
+  "status": "supplement",
+  "note": "y and acutecomb.u"
+ },
+ "ydieresis": {
+  "status": "supplement",
+  "note": "y and dieresiscomb"
+ },
+ "Amacron": {
+  "status": "supplement",
+  "note": "A and macroncomb"
+ },
+ "amacron": {
+  "status": "supplement",
+  "note": "a and macroncomb"
+ },
+ "Abreve": {
+  "status": "supplement",
+  "note": "A and brevecomb"
+ },
+ "abreve": {
+  "status": "supplement",
+  "note": "a and brevecomb"
+ },
+ "Aogonek": {
+  "status": "supplement",
+  "note": "A and ogonekcomb"
+ },
+ "aogonek": {
+  "status": "supplement",
+  "note": "a and ogonekcomb"
+ },
+ "Cacute": {
+  "status": "supplement",
+  "note": "C and acutecomb"
+ },
+ "cacute": {
+  "status": "supplement",
+  "note": "c and acutecomb"
+ },
+ "Ccircumflex": {
+  "status": "supplement",
+  "note": "C and circumflexcomb"
+ },
+ "ccircumflex": {
+  "status": "supplement",
+  "note": "c and circumflexcomb"
+ },
+ "Cdotaccent": {
+  "status": "supplement",
+  "note": "C and dotaccentcomb"
+ },
+ "cdotaccent": {
+  "status": "supplement",
+  "note": "c and dotaccentcomb"
+ },
+ "Ccaron": {
+  "status": "supplement",
+  "note": "C and caroncomb"
+ },
+ "ccaron": {
+  "status": "supplement",
+  "note": "c and caroncomb"
+ },
+ "Dcaron": {
+  "status": "supplement",
+  "note": "D and caroncomb"
+ },
+ "dcaron": {
+  "status": "supplement",
+  "note": "d and a raised comma"
+ },
+ "Emacron": {
+  "status": "supplement",
+  "note": "E and macroncomb"
+ },
+ "emacron": {
+  "status": "supplement",
+  "note": "e and macroncomb"
+ },
+ "Ebreve": {
+  "status": "supplement",
+  "note": "E and brevecomb"
+ },
+ "ebreve": {
+  "status": "supplement",
+  "note": "e and brevecomb"
+ },
+ "Edotaccent": {
+  "status": "supplement",
+  "note": "E and dotaccentcomb"
+ },
+ "edotaccent": {
+  "status": "supplement",
+  "note": "e and dotaccentcomb"
+ },
+ "Eogonek": {
+  "status": "supplement",
+  "note": "E and ogonekcomb"
+ },
+ "eogonek": {
+  "status": "supplement",
+  "note": "e and ogonekcomb"
+ },
+ "Ecaron": {
+  "status": "supplement",
+  "note": "E and caroncomb"
+ },
+ "ecaron": {
+  "status": "supplement",
+  "note": "e and caroncomb"
+ },
+ "Gcircumflex": {
+  "status": "supplement",
+  "note": "G and circumflexcomb"
+ },
+ "gcircumflex": {
+  "status": "supplement",
+  "note": "g and circumflexcomb"
+ },
+ "Gbreve": {
+  "status": "supplement",
+  "note": "G and brevecomb"
+ },
+ "gbreve": {
+  "status": "supplement",
+  "note": "g and brevecomb"
+ },
+ "Gdotaccent": {
+  "status": "supplement",
+  "note": "G and dotaccentcomb"
+ },
+ "gdotaccent": {
+  "status": "supplement",
+  "note": "g and dotaccentcomb"
+ },
+ "Gcommaaccent": {
+  "status": "supplement",
+  "note": "G and a comma"
+ },
+ "gcommaaccent": {
+  "status": "supplement",
+  "note": "g and a comma"
+ },
+ "Hcircumflex": {
+  "status": "supplement",
+  "note": "H and circumflexcomb"
+ },
+ "hcircumflex": {
+  "status": "supplement",
+  "note": "h and circumflexcomb"
+ },
+ "Itilde": {
+  "status": "supplement",
+  "note": "I and tildecomb"
+ },
+ "Imacron": {
+  "status": "supplement",
+  "note": "I and macroncomb"
+ },
+ "imacron": {
+  "status": "supplement",
+  "note": "dotlessi and macroncomb"
+ },
+ "Ibreve": {
+  "status": "supplement",
+  "note": "I and brevecomb"
+ },
+ "ibreve": {
+  "status": "supplement",
+  "note": "dotlessi and brevecomb"
+ },
+ "Iogonek": {
+  "status": "supplement",
+  "note": "I and ogonekcomb"
+ },
+ "iogonek": {
+  "status": "supplement",
+  "note": "i and ogonekcomb"
+ },
+ "Idotaccent": {
+  "status": "supplement",
+  "note": "I and dotaccentcomb"
+ },
+ "Jcircumflex": {
+  "status": "supplement",
+  "note": "J and circumflexcomb"
+ },
+ "jcircumflex": {
+  "status": "supplement",
+  "note": "dotlessj and circumflexcomb"
+ },
+ "Kcommaaccent": {
+  "status": "supplement",
+  "note": "K and a comma"
+ },
+ "kcommaaccent": {
+  "status": "supplement",
+  "note": "k and a comma"
+ },
+ "Lacute": {
+  "status": "supplement",
+  "note": "L and acutecomb"
+ },
+ "lacute": {
+  "status": "supplement",
+  "note": "l and acutecomb"
+ },
+ "Lcommaaccent": {
+  "status": "supplement",
+  "note": "L and a comma"
+ },
+ "lcommaaccent": {
+  "status": "supplement",
+  "note": "l and a comma"
+ },
+ "Lcaron": {
+  "status": "supplement",
+  "note": "L and a raised comma"
+ },
+ "lcaron": {
+  "status": "supplement",
+  "note": "l and a raised comma"
+ },
+ "Nacute": {
+  "status": "supplement",
+  "note": "N and acutecomb"
+ },
+ "nacute": {
+  "status": "supplement",
+  "note": "n and acutecomb"
+ },
+ "Ncommaaccent": {
+  "status": "supplement",
+  "note": "N and a comma"
+ },
+ "ncommaaccent": {
+  "status": "supplement",
+  "note": "n and a comma"
+ },
+ "Ncaron": {
+  "status": "supplement",
+  "note": "N and caroncomb"
+ },
+ "ncaron": {
+  "status": "supplement",
+  "note": "n and caroncomb"
+ },
+ "Omacron": {
+  "status": "supplement",
+  "note": "O and macroncomb"
+ },
+ "omacron": {
+  "status": "supplement",
+  "note": "o and macroncomb"
+ },
+ "Obreve": {
+  "status": "supplement",
+  "note": "O and brevecomb"
+ },
+ "obreve": {
+  "status": "supplement",
+  "note": "o and brevecomb"
+ },
+ "Ohungarumlaut": {
+  "status": "supplement",
+  "note": "O and hungarumlautcomb"
+ },
+ "ohungarumlaut": {
+  "status": "supplement",
+  "note": "o and hungarumlautcomb"
+ },
+ "Racute": {
+  "status": "supplement",
+  "note": "R and acutecomb"
+ },
+ "racute": {
+  "status": "supplement",
+  "note": "r and acutecomb"
+ },
+ "Rcommaaccent": {
+  "status": "supplement",
+  "note": "R and a comma"
+ },
+ "rcommaaccent": {
+  "status": "supplement",
+  "note": "r and a comma"
+ },
+ "Rcaron": {
+  "status": "supplement",
+  "note": "R and caroncomb"
+ },
+ "rcaron": {
+  "status": "supplement",
+  "note": "r and caroncomb"
+ },
+ "Sacute": {
+  "status": "supplement",
+  "note": "S and acutecomb"
+ },
+ "sacute": {
+  "status": "supplement",
+  "note": "s and acutecomb"
+ },
+ "Scircumflex": {
+  "status": "supplement",
+  "note": "S and circumflexcomb"
+ },
+ "scircumflex": {
+  "status": "supplement",
+  "note": "s and circumflexcomb"
+ },
+ "Scedilla": {
+  "status": "supplement",
+  "note": "S and cedillacomb"
+ },
+ "scedilla": {
+  "status": "supplement",
+  "note": "s and cedillacomb"
+ },
+ "Scaron": {
+  "status": "supplement",
+  "note": "S and caroncomb"
+ },
+ "scaron": {
+  "status": "supplement",
+  "note": "s and caroncomb"
+ },
+ "Tcedilla": {
+  "status": "supplement",
+  "note": "T and cedillacomb"
+ },
+ "tcedilla": {
+  "status": "supplement",
+  "note": "t and cedillacomb"
+ },
+ "Tcaron": {
+  "status": "supplement",
+  "note": "T and caroncomb"
+ },
+ "tcaron": {
+  "status": "supplement",
+  "note": "t and a raised comma"
+ },
+ "Utilde": {
+  "status": "supplement",
+  "note": "U and tildecomb"
+ },
+ "Umacron": {
+  "status": "supplement",
+  "note": "U and macroncomb"
+ },
+ "umacron": {
+  "status": "supplement",
+  "note": "u and macroncomb"
+ },
+ "Ubreve": {
+  "status": "supplement",
+  "note": "U and brevecomb"
+ },
+ "ubreve": {
+  "status": "supplement",
+  "note": "u and brevecomb"
+ },
+ "Uring": {
+  "status": "supplement",
+  "note": "U and ringcomb"
+ },
+ "uring": {
+  "status": "supplement",
+  "note": "u and ringcomb"
+ },
+ "Uhungarumlaut": {
+  "status": "supplement",
+  "note": "U and hungarumlautcomb"
+ },
+ "uhungarumlaut": {
+  "status": "supplement",
+  "note": "u and hungarumlautcomb"
+ },
+ "Uogonek": {
+  "status": "supplement",
+  "note": "U and ogonekcomb"
+ },
+ "uogonek": {
+  "status": "supplement",
+  "note": "u and ogonekcomb"
+ },
+ "Wcircumflex": {
+  "status": "supplement",
+  "note": "W and circumflexcomb"
+ },
+ "wcircumflex": {
+  "status": "supplement",
+  "note": "w and circumflexcomb"
+ },
+ "Ycircumflex": {
+  "status": "supplement",
+  "note": "Y and circumflexcomb"
+ },
+ "ycircumflex": {
+  "status": "supplement",
+  "note": "y and circumflexcomb"
+ },
+ "Ydieresis": {
+  "status": "supplement",
+  "note": "Y and dieresiscomb"
+ },
+ "Zacute": {
+  "status": "supplement",
+  "note": "Z and acutecomb"
+ },
+ "zacute": {
+  "status": "supplement",
+  "note": "z and acutecomb"
+ },
+ "Zdotaccent": {
+  "status": "supplement",
+  "note": "Z and dotaccentcomb"
+ },
+ "zdotaccent": {
+  "status": "supplement",
+  "note": "z and dotaccentcomb"
+ },
+ "Zcaron": {
+  "status": "supplement",
+  "note": "Z and caroncomb"
+ },
+ "zcaron": {
+  "status": "supplement",
+  "note": "z and caroncomb"
+ },
+ "Scommaaccent": {
+  "status": "supplement",
+  "note": "S and commaaccentcomb"
+ },
+ "scommaaccent": {
+  "status": "supplement",
+  "note": "s and commaaccentcomb"
+ },
+ "Tcommaaccent": {
+  "status": "supplement",
+  "note": "T and commaaccentcomb"
+ },
+ "tcommaaccent": {
+  "status": "supplement",
+  "note": "t and commaaccentcomb"
+ },
+ "Wgrave": {
+  "status": "supplement",
+  "note": "W and gravecomb.w"
+ },
+ "wgrave": {
+  "status": "supplement",
+  "note": "w and gravecomb.w"
+ },
+ "Wacute": {
+  "status": "supplement",
+  "note": "W and acutecomb.w"
+ },
+ "wacute": {
+  "status": "supplement",
+  "note": "w and acutecomb.w"
+ },
+ "Wdieresis": {
+  "status": "supplement",
+  "note": "W and dieresiscomb"
+ },
+ "wdieresis": {
+  "status": "supplement",
+  "note": "w and dieresiscomb"
+ },
+ "Etilde": {
+  "status": "supplement",
+  "note": "E and tildecomb"
+ },
+ "Ygrave": {
+  "status": "supplement",
+  "note": "Y and gravecomb.u"
+ },
+ "ygrave": {
+  "status": "supplement",
+  "note": "y and gravecomb.u"
+ },
+ "Bdotaccent": {
+  "status": "supplement",
+  "note": "B and dotaccentcomb"
+ },
+ "bdotaccent": {
+  "status": "supplement",
+  "note": "b and dotaccentcomb"
+ },
+ "Ddotaccent": {
+  "status": "supplement",
+  "note": "D and dotaccentcomb"
+ },
+ "ddotaccent": {
+  "status": "supplement",
+  "note": "d and dotaccentcomb"
+ },
+ "Fdotaccent": {
+  "status": "supplement",
+  "note": "F and dotaccentcomb"
+ },
+ "fdotaccent": {
+  "status": "supplement",
+  "note": "f and dotaccentcomb"
+ },
+ "Mdotaccent": {
+  "status": "supplement",
+  "note": "M and dotaccentcomb"
+ },
+ "mdotaccent": {
+  "status": "supplement",
+  "note": "m and dotaccentcomb"
+ },
+ "Pdotaccent": {
+  "status": "supplement",
+  "note": "P and dotaccentcomb"
+ },
+ "pdotaccent": {
+  "status": "supplement",
+  "note": "p and dotaccentcomb"
+ },
+ "Sdotaccent": {
+  "status": "supplement",
+  "note": "S and dotaccentcomb"
+ },
+ "sdotaccent": {
+  "status": "supplement",
+  "note": "s and dotaccentcomb"
+ },
+ "Tdotaccent": {
+  "status": "supplement",
+  "note": "T and dotaccentcomb"
+ },
+ "tdotaccent": {
+  "status": "supplement",
+  "note": "t and dotaccentcomb"
+ },
+ "agrave.sc": {
+  "status": "supplement",
+  "note": "a.sc and gravecomb.a"
+ },
+ "aacute.sc": {
+  "status": "supplement",
+  "note": "a.sc and acutecomb.a"
+ },
+ "acircumflex.sc": {
+  "status": "supplement",
+  "note": "a.sc and circumflexcomb"
+ },
+ "atilde.sc": {
+  "status": "supplement",
+  "note": "a.sc and tildecomb"
+ },
+ "adieresis.sc": {
+  "status": "supplement",
+  "note": "a.sc and dieresiscomb"
+ },
+ "aring.sc": {
+  "status": "supplement",
+  "note": "a.sc and ringcomb"
+ },
+ "ccedilla.sc": {
+  "status": "supplement",
+  "note": "c.sc and cedillacomb"
+ },
+ "egrave.sc": {
+  "status": "supplement",
+  "note": "e.sc and gravecomb.e"
+ },
+ "eacute.sc": {
+  "status": "supplement",
+  "note": "e.sc and acutecomb.e"
+ },
+ "ecircumflex.sc": {
+  "status": "supplement",
+  "note": "e.sc and circumflexcomb"
+ },
+ "edieresis.sc": {
+  "status": "supplement",
+  "note": "e.sc and dieresiscomb"
+ },
+ "igrave.sc": {
+  "status": "supplement",
+  "note": "i.sc and gravecomb.i"
+ },
+ "iacute.sc": {
+  "status": "supplement",
+  "note": "i.sc and acutecomb.i"
+ },
+ "icircumflex.sc": {
+  "status": "supplement",
+  "note": "i.sc and circumflexcomb"
+ },
+ "idieresis.sc": {
+  "status": "supplement",
+  "note": "i.sc and dieresiscomb"
+ },
+ "ntilde.sc": {
+  "status": "supplement",
+  "note": "n.sc and tildecomb"
+ },
+ "ograve.sc": {
+  "status": "supplement",
+  "note": "o.sc and gravecomb.o"
+ },
+ "oacute.sc": {
+  "status": "supplement",
+  "note": "o.sc and acutecomb.o"
+ },
+ "ocircumflex.sc": {
+  "status": "supplement",
+  "note": "o.sc and circumflexcomb"
+ },
+ "otilde.sc": {
+  "status": "supplement",
+  "note": "o.sc and tildecomb"
+ },
+ "odieresis.sc": {
+  "status": "supplement",
+  "note": "o.sc and dieresiscomb"
+ },
+ "ugrave.sc": {
+  "status": "supplement",
+  "note": "u.sc and gravecomb.u"
+ },
+ "uacute.sc": {
+  "status": "supplement",
+  "note": "u.sc and acutecomb.u"
+ },
+ "ucircumflex.sc": {
+  "status": "supplement",
+  "note": "u.sc and circumflexcomb"
+ },
+ "udieresis.sc": {
+  "status": "supplement",
+  "note": "u.sc and dieresiscomb"
+ },
+ "yacute.sc": {
+  "status": "supplement",
+  "note": "y.sc and acutecomb.u"
+ },
+ "ydieresis.sc": {
+  "status": "supplement",
+  "note": "y.sc and dieresiscomb"
+ },
+ "amacron.sc": {
+  "status": "supplement",
+  "note": "a.sc and macroncomb"
+ },
+ "abreve.sc": {
+  "status": "supplement",
+  "note": "a.sc and brevecomb"
+ },
+ "aogonek.sc": {
+  "status": "supplement",
+  "note": "a.sc and ogonekcomb"
+ },
+ "cacute.sc": {
+  "status": "supplement",
+  "note": "c.sc and acutecomb"
+ },
+ "ccircumflex.sc": {
+  "status": "supplement",
+  "note": "c.sc and circumflexcomb"
+ },
+ "cdotaccent.sc": {
+  "status": "supplement",
+  "note": "c.sc and dotaccentcomb"
+ },
+ "ccaron.sc": {
+  "status": "supplement",
+  "note": "c.sc and caroncomb"
+ },
+ "dcaron.sc": {
+  "status": "supplement",
+  "note": "d.sc and caroncomb"
+ },
+ "emacron.sc": {
+  "status": "supplement",
+  "note": "e.sc and macroncomb"
+ },
+ "ebreve.sc": {
+  "status": "supplement",
+  "note": "e.sc and brevecomb"
+ },
+ "edotaccent.sc": {
+  "status": "supplement",
+  "note": "e.sc and dotaccentcomb"
+ },
+ "eogonek.sc": {
+  "status": "supplement",
+  "note": "e.sc and ogonekcomb"
+ },
+ "ecaron.sc": {
+  "status": "supplement",
+  "note": "e.sc and caroncomb"
+ },
+ "gcircumflex.sc": {
+  "status": "supplement",
+  "note": "g.sc and circumflexcomb"
+ },
+ "gbreve.sc": {
+  "status": "supplement",
+  "note": "g.sc and brevecomb"
+ },
+ "gdotaccent.sc": {
+  "status": "supplement",
+  "note": "g.sc and dotaccentcomb"
+ },
+ "gcommaaccent.sc": {
+  "status": "supplement",
+  "note": "g.sc and a comma"
+ },
+ "hcircumflex.sc": {
+  "status": "supplement",
+  "note": "h.sc and circumflexcomb"
+ },
+ "itilde.sc": {
+  "status": "supplement",
+  "note": "i.sc and tildecomb"
+ },
+ "imacron.sc": {
+  "status": "supplement",
+  "note": "i.sc and macroncomb"
+ },
+ "ibreve.sc": {
+  "status": "supplement",
+  "note": "i.sc and brevecomb"
+ },
+ "iogonek.sc": {
+  "status": "supplement",
+  "note": "i.sc and ogonekcomb"
+ },
+ "jcircumflex.sc": {
+  "status": "supplement",
+  "note": "j.sc and circumflexcomb"
+ },
+ "kcommaaccent.sc": {
+  "status": "supplement",
+  "note": "k.sc and a comma"
+ },
+ "lacute.sc": {
+  "status": "supplement",
+  "note": "l.sc and acutecomb"
+ },
+ "lcommaaccent.sc": {
+  "status": "supplement",
+  "note": "l.sc and a comma"
+ },
+ "lcaron.sc": {
+  "status": "supplement",
+  "note": "l.sc and caroncomb"
+ },
+ "nacute.sc": {
+  "status": "supplement",
+  "note": "n.sc and acutecomb"
+ },
+ "ncommaaccent.sc": {
+  "status": "supplement",
+  "note": "n.sc and a comma"
+ },
+ "ncaron.sc": {
+  "status": "supplement",
+  "note": "n.sc and caroncomb"
+ },
+ "omacron.sc": {
+  "status": "supplement",
+  "note": "o.sc and macroncomb"
+ },
+ "obreve.sc": {
+  "status": "supplement",
+  "note": "o.sc and brevecomb"
+ },
+ "ohungarumlaut.sc": {
+  "status": "supplement",
+  "note": "o.sc and hungarumlautcomb"
+ },
+ "racute.sc": {
+  "status": "supplement",
+  "note": "r.sc and acutecomb"
+ },
+ "rcommaaccent.sc": {
+  "status": "supplement",
+  "note": "r.sc and a comma"
+ },
+ "rcaron.sc": {
+  "status": "supplement",
+  "note": "r.sc and caroncomb"
+ },
+ "sacute.sc": {
+  "status": "supplement",
+  "note": "s.sc and acutecomb"
+ },
+ "scircumflex.sc": {
+  "status": "supplement",
+  "note": "s.sc and circumflexcomb"
+ },
+ "scedilla.sc": {
+  "status": "supplement",
+  "note": "s.sc and cedillacomb"
+ },
+ "scaron.sc": {
+  "status": "supplement",
+  "note": "s.sc and caroncomb"
+ },
+ "tcedilla.sc": {
+  "status": "supplement",
+  "note": "t.sc and cedillacomb"
+ },
+ "tcaron.sc": {
+  "status": "supplement",
+  "note": "t.sc and caroncomb"
+ },
+ "utilde.sc": {
+  "status": "supplement",
+  "note": "u.sc and tildecomb"
+ },
+ "umacron.sc": {
+  "status": "supplement",
+  "note": "u.sc and macroncomb"
+ },
+ "ubreve.sc": {
+  "status": "supplement",
+  "note": "u.sc and brevecomb"
+ },
+ "uring.sc": {
+  "status": "supplement",
+  "note": "u.sc and ringcomb"
+ },
+ "uhungarumlaut.sc": {
+  "status": "supplement",
+  "note": "u.sc and hungarumlautcomb"
+ },
+ "uogonek.sc": {
+  "status": "supplement",
+  "note": "u.sc and ogonekcomb"
+ },
+ "wcircumflex.sc": {
+  "status": "supplement",
+  "note": "w.sc and circumflexcomb"
+ },
+ "ycircumflex.sc": {
+  "status": "supplement",
+  "note": "y.sc and circumflexcomb"
+ },
+ "zacute.sc": {
+  "status": "supplement",
+  "note": "z.sc and acutecomb"
+ },
+ "zdotaccent.sc": {
+  "status": "supplement",
+  "note": "z.sc and dotaccentcomb"
+ },
+ "zcaron.sc": {
+  "status": "supplement",
+  "note": "z.sc and caroncomb"
+ },
+ "scommaaccent.sc": {
+  "status": "supplement",
+  "note": "s.sc and commaaccentcomb"
+ },
+ "tcommaaccent.sc": {
+  "status": "supplement",
+  "note": "t.sc and commaaccentcomb"
+ },
+ "wgrave.sc": {
+  "status": "supplement",
+  "note": "w.sc and gravecomb.w"
+ },
+ "wacute.sc": {
+  "status": "supplement",
+  "note": "w.sc and acutecomb.w"
+ },
+ "wdieresis.sc": {
+  "status": "supplement",
+  "note": "w.sc and dieresiscomb"
+ },
+ "etilde.sc": {
+  "status": "supplement",
+  "note": "e.sc and tildecomb"
+ },
+ "ygrave.sc": {
+  "status": "supplement",
+  "note": "y.sc and gravecomb.u"
+ },
+ "bdotaccent.sc": {
+  "status": "supplement",
+  "note": "b.sc and dotaccentcomb"
+ },
+ "ddotaccent.sc": {
+  "status": "supplement",
+  "note": "d.sc and dotaccentcomb"
+ },
+ "fdotaccent.sc": {
+  "status": "supplement",
+  "note": "f.sc and dotaccentcomb"
+ },
+ "mdotaccent.sc": {
+  "status": "supplement",
+  "note": "m.sc and dotaccentcomb"
+ },
+ "pdotaccent.sc": {
+  "status": "supplement",
+  "note": "p.sc and dotaccentcomb"
+ },
+ "sdotaccent.sc": {
+  "status": "supplement",
+  "note": "s.sc and dotaccentcomb"
+ },
+ "tdotaccent.sc": {
+  "status": "supplement",
+  "note": "t.sc and dotaccentcomb"
+ },
+ "minus": {
+  "status": "supplement",
+  "note": "the long hyphen, laid level"
+ },
+ "plus": {
+  "status": "supplement",
+  "note": "two long hyphens, level and upright"
+ },
+ "equal": {
+  "status": "supplement",
+  "note": "two long hyphens, laid level"
+ },
+ "notequal": {
+  "status": "supplement",
+  "note": "the equal sign and a steep hyphen"
+ },
+ "plusminus": {
+  "status": "supplement",
+  "note": "plus and minus"
+ },
+ "multiply": {
+  "status": "supplement",
+  "note": "two hyphens crossed"
+ },
+ "divide": {
+  "status": "supplement",
+  "note": "the long hyphen between two dots of the diaeresis"
+ },
+ "less": {
+  "status": "supplement",
+  "note": "two hyphens meeting"
+ },
+ "greater": {
+  "status": "supplement",
+  "note": "the less sign, turned"
+ },
+ "lessequal": {
+  "status": "supplement",
+  "note": "less and a level hyphen"
+ },
+ "greaterequal": {
+  "status": "supplement",
+  "note": "greater and a level hyphen"
+ },
+ "asciitilde": {
+  "status": "supplement",
+  "note": "the stroke of the m-tilde sort"
+ },
+ "approxequal": {
+  "status": "supplement",
+  "note": "two tildes"
+ },
+ "logicalnot": {
+  "status": "supplement",
+  "note": "a long hyphen laid level, a short one upright"
+ },
+ "asciicircum": {
+  "status": "supplement",
+  "note": "two steep hyphens leaning together"
+ },
+ "underscore": {
+  "status": "supplement",
+  "note": "the long hyphen, laid level"
+ },
+ "bar": {
+  "status": "supplement",
+  "note": "two steep hyphens, upright"
+ },
+ "brokenbar": {
+  "status": "supplement",
+  "note": "two short steep hyphens, upright"
+ },
+ "backslash": {
+  "status": "supplement",
+  "note": "the steep hyphen, leaning back"
+ },
+ "bracketleft": {
+  "status": "supplement",
+  "note": "hyphens, upright and level"
+ },
+ "bracketright": {
+  "status": "supplement",
+  "note": "the left bracket, turned"
+ },
+ "braceleft": {
+  "status": "supplement",
+  "note": "halves of the parentheses, scaled to .5 with their weight restored"
+ },
+ "braceright": {
+  "status": "supplement",
+  "note": "the left brace, turned"
+ },
+ "percent": {
+  "status": "supplement",
+  "note": "two zeros and a steep hyphen"
+ },
+ "perthousand": {
+  "status": "supplement",
+  "note": "three zeros and a steep hyphen"
+ },
+ "numbersign": {
+  "status": "supplement",
+  "note": "two steep hyphens crossed by two long ones"
+ },
+ "onesuperior": {
+  "status": "supplement",
+  "note": "the one of the page numbers, raised"
+ },
+ "twosuperior": {
+  "status": "supplement",
+  "note": "the two of the page numbers, raised"
+ },
+ "threesuperior": {
+  "status": "supplement",
+  "note": "the three of the page numbers, raised"
+ },
+ "fraction": {
+  "status": "supplement",
+  "note": "the steep hyphen"
+ },
+ "onehalf": {
+  "status": "supplement",
+  "note": "onesuperior, a steep hyphen and two"
+ },
+ "onequarter": {
+  "status": "supplement",
+  "note": "onesuperior, a steep hyphen and four"
+ },
+ "threequarters": {
+  "status": "supplement",
+  "note": "threesuperior, a steep hyphen and four"
+ },
+ "dollar": {
+  "status": "supplement",
+  "note": "s.sc and a steep hyphen, twice"
+ },
+ "cent": {
+  "status": "supplement",
+  "note": "c and two short hyphens, set steep"
+ },
+ "Euro": {
+  "status": "supplement",
+  "note": "c.sc and two hyphens, laid level"
+ },
+ "sterling": {
+  "status": "supplement",
+  "note": "the f, shortened, on the foot of l.sc"
+ },
+ "yen": {
+  "status": "supplement",
+  "note": "y.sc and two hyphens, laid level"
+ },
+ "currency": {
+  "status": "supplement",
+  "note": "o and four accents"
+ },
+ "florin": {
+  "status": "supplement",
+  "note": "f with the tail of the ij sort"
+ },
+ "exclamdown": {
+  "status": "supplement",
+  "note": "the exclamation mark, turned"
+ },
+ "questiondown": {
+  "status": "supplement",
+  "note": "the question mark, turned"
+ },
+ "ellipsis": {
+  "status": "supplement",
+  "note": "three periods"
+ },
+ "quotesinglbase": {
+  "status": "supplement",
+  "note": "the comma"
+ },
+ "quotedblbase": {
+  "status": "supplement",
+  "note": "two commas"
+ },
+ "guilsinglleft": {
+  "status": "supplement",
+  "note": "acute and grave of iota, meeting at the side"
+ },
+ "guilsinglright": {
+  "status": "supplement",
+  "note": "the same, turned"
+ },
+ "guillemotleft": {
+  "status": "supplement",
+  "note": "two single ones"
+ },
+ "guillemotright": {
+  "status": "supplement",
+  "note": "two single ones"
+ },
+ "dagger": {
+  "status": "supplement",
+  "note": "two steep hyphens, upright, and a level one"
+ },
+ "daggerdbl": {
+  "status": "supplement",
+  "note": "a dagger with two arms"
+ },
+ "section": {
+  "status": "supplement",
+  "note": "two s, one above the other: signum sectionis"
+ },
+ "asterisk": {
+  "status": "supplement",
+  "note": "the acute of iota, six times"
+ },
+ "bullet": {
+  "status": "supplement",
+  "note": "the zero, its inside filled"
+ },
+ "degree": {
+  "status": "supplement",
+  "note": "the ring"
+ },
+ "at": {
+  "status": "supplement",
+  "note": "an O, opened, around an a"
+ },
+ "copyright": {
+  "status": "supplement",
+  "note": "c inside an O"
+ },
+ "registered": {
+  "status": "supplement",
+  "note": "the small capital R, scaled, inside an O"
+ },
+ "ordfeminine": {
+  "status": "supplement",
+  "note": "the a, scaled to .68 with its weight restored, raised"
+ },
+ "ordmasculine": {
+  "status": "supplement",
+  "note": "the o, scaled to .68 with its weight restored, raised"
+ },
+ "trademark": {
+  "status": "supplement",
+  "note": "T and M of the heading fount, scaled, raised"
+ },
+ "paragraph": {
+  "status": "supplement",
+  "note": "the q, raised, its bowl filled, with two steep hyphens upright"
+ }
+}

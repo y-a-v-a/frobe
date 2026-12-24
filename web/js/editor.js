@@ -1,16 +1,17 @@
 /* Glyph editor. State is one plain object of glyphs (see frobe.js for the format); every change goes through edit(), which feeds undo, autosave and the previews. */
 (() => {
-  const F = FROBE_FONT, E = FROBE_EVIDENCE, KEY = 'frobe.edits.v1', $ = s => document.querySelector(s), clone = o => JSON.parse(JSON.stringify(o)), R = Math.round;
-  const base = Frobe.fromBase64(F.otf), slim = g => ({ w: g.w, c: g.c, k: g.k }), same = (a, b) => JSON.stringify(slim(a)) === JSON.stringify(slim(b));
-  const names = F.order.filter(n => n !== '.notdef'), G = clone(F.glyphs);
-  let cur = 'a', sel = new Set(), view = { x: 0, y: 0, k: .5 }, past = [], future = [], clip = null, layers = { print: true, fill: false, old: true, pts: true }, space = false, note = 0;
+  const E = FROBE_EVIDENCE, KEYS = { OG: 'frobe.edits.v1', Punch: 'frobe.edits.punch.v1' }, $ = s => document.querySelector(s), clone = o => JSON.parse(JSON.stringify(o)), R = Math.round;
+  const slim = g => ({ w: g.w, c: g.c, k: g.k }), same = (a, b) => JSON.stringify(slim(a)) === JSON.stringify(slim(b));
+  /* two cuts, each with its own edits, undo steps and place in storage: F the font as built, G its glyphs as edited */
+  const SET = Object.fromEntries(Cut.ALL.map(c => [c, { F: FROBE_FONTS[c], G: clone(FROBE_FONTS[c].glyphs), base: Frobe.fromBase64(FROBE_FONTS[c].otf), past: [], future: [] }])), names = SET.OG.F.order.filter(n => n !== '.notdef');
+  let cut = Cut.now, { F, G, base, past, future } = SET[cut], cur = 'a', sel = new Set(), view = { x: 0, y: 0, k: .5 }, clip = null, layers = { print: true, fill: false, old: true, other: false, pts: true }, space = false, note = 0;
 
   /* ---- storage: only edited glyphs, in this browser ---- */
   const edited = () => names.filter(n => !same(G[n], F.glyphs[n]));
-  const store = () => { try { const o = {}; for (const n of edited()) o[n] = slim(G[n]); Object.keys(o).length ? localStorage.setItem(KEY, JSON.stringify({ font: F.version, glyphs: o })) : localStorage.removeItem(KEY); } catch { /* private mode: edits live until the page closes */ } };
+  const store = () => { try { const o = {}; for (const n of edited()) o[n] = slim(G[n]); Object.keys(o).length ? localStorage.setItem(KEYS[cut], JSON.stringify({ font: F.version, cut, glyphs: o })) : localStorage.removeItem(KEYS[cut]); } catch { /* private mode: edits live until the page closes */ } };
   const valid = g => g && Number.isFinite(g.w) && Array.isArray(g.c) && g.c.every(c => Array.isArray(c) && c.length > 1 && c.every(p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite) && p[2] >= 0 && p[2] <= 4)) && (!g.k || g.k.every(k => F.glyphs[k[0]] && k.length === 7 && k.slice(1).every(Number.isFinite)));
-  const load = data => { let n = 0; for (const [name, g] of Object.entries(data?.glyphs || {})) if (Object.hasOwn(F.glyphs, name) && valid(g)) { Object.assign(G[name], { w: g.w, c: g.c, k: g.k || [] }); n++; } return n; };
-  try { load(JSON.parse(localStorage.getItem(KEY))); } catch { /* nothing usable stored */ }
+  const load = (data, G = SET[cut].G) => { let n = 0; for (const [name, g] of Object.entries(data?.glyphs || {})) if (Object.hasOwn(F.glyphs, name) && valid(g)) { Object.assign(G[name], { w: g.w, c: g.c, k: g.k || [] }); n++; } return n; };
+  for (const c of Cut.ALL) try { load(JSON.parse(localStorage.getItem(KEYS[c])), SET[c].G); } catch { /* nothing usable stored */ }
 
   /* ---- contours as nodes: { x, y, s: smooth, i: handle in, o: handle out } ---- */
   const toNodes = c => { const s = Frobe.segments(c); return s.map((q, k) => { const a = c[q.from], prev = s[(k || s.length) - 1]; return { x: a[0], y: a[1], s: a[2] % 2 === 1, o: q.off.length ? q.p[1].slice(0, 2) : null, i: prev.off.length ? prev.p[2].slice(0, 2) : null }; }); };
@@ -101,6 +102,7 @@
   const copy = () => { const g = G[cur], cs = new Set([...sel].map(k => parse(k)[0])), src = Frobe.resolve(G, cur); clip = clone(cs.size ? g.c.filter((_, i) => cs.has(i)) : src); $('#paste').disabled = !clip.length; say(`${clip.length} contour${clip.length === 1 ? '' : 's'} copied`); };
   const paste = () => { if (!clip?.length) return; edit(g => { const at = g.c.length; g.c.push(...clone(clip).map(round)); sel = new Set(clip.flatMap((c, i) => c.map((_, j) => key(at + i, j)))); }); };
   const reverseSel = () => edit(g => { const cs = new Set([...sel].map(k => parse(k)[0])); g.c = g.c.map((c, i) => !cs.size || cs.has(i) ? Frobe.reverse(c) : c); sel.clear(); });
+  const take = () => { const a = slim(G[cur]), b = slim(SET[Cut.other].G[cur]); if (JSON.stringify(a) === JSON.stringify(b)) return say(`The same in ${Cut.other}`); sel.clear(); edit(g => Object.assign(g, clone(b))); say(`Outline taken from ${Cut.other}`); };
   const detach = () => edit(g => { g.c = Frobe.resolve(G, cur).map(round); g.k = []; });
 
   /* ---- drawing ---- */
@@ -115,6 +117,7 @@
     if (layers.fill) out.push(`<path class="fill" transform="${tr}" d="${Frobe.path(all)}"/>`); out.push('</g>');
     if (g.k.length) out.push(`<path class="comp" transform="${tr}" d="${Frobe.path(all.slice(g.c.length))}"/>`);
     if (layers.old && mod) out.push(`<path class="old" transform="${tr}" d="${Frobe.path(Frobe.resolve(F.glyphs, cur))}"/>`);
+    if (layers.other) out.push(`<path class="other" transform="${tr}" d="${Frobe.path(Frobe.resolve(SET[Cut.other].G, cur))}"/>`);
     if (!layers.fill || layers.pts) out.push(`<path class="line" transform="${tr}" d="${Frobe.path(all)}"/>`);
     for (const [s, v] of [['l', 0], ['r', g.w]]) out.push(`<path class="side" d="M${X(v)} 0V${H}"/><path class="grab" data-side="${s}" d="M${X(v)} 0V${H}"/>`);
     if (layers.pts) g.c.forEach((c, ci) => {
@@ -179,7 +182,7 @@
     const d = e.shiftKey ? 10 : 1, A = { arrowleft: [-d, 0], arrowright: [d, 0], arrowup: [0, d], arrowdown: [0, -d] }[k]; if (A) return go(() => nudge(...A));
     if (k === 'delete' || k === 'backspace') return go(remove); if (k === 'escape') return go(() => { sel.clear(); draw(); }); if (k === ' ' && !onButton) { e.preventDefault(); space = true; svg.classList.add('pan'); return; }
     if (k === '0') return go(fit); if (k === '+' || k === '=') return go(() => zoom(1.25)); if (k === '-') return go(() => zoom(.8)); if (k === ',' || k === '.') return go(() => { const i = names.indexOf(cur) + (k === ',' ? -1 : 1); open(names[(i + names.length) % names.length], true); });
-    if (k === 'p' && !held) return go(() => { held = { ...layers }; layers = { print: false, fill: true, old: false, pts: false }; draw(); });
+    if (k === 'p' && !held) return go(() => { held = { ...layers }; layers = { print: false, fill: true, old: false, other: false, pts: false }; draw(); });
     if (k === 'tab' && document.activeElement === svg && sel.size) return go(() => { const L = G[cur].c.flatMap((c, i) => c.flatMap((p, j) => p[2] ? [key(i, j)] : [])), i = L.indexOf([...sel][0]); sel = new Set([L[(i + (e.shiftKey ? L.length - 1 : 1)) % L.length]]); draw(); });
   });
   addEventListener('keyup', e => { if (e.key === ' ') { space = false; svg.classList.remove('pan'); } if (e.key.toLowerCase() === 'p' && held) { layers = held; held = null; draw(); } }); addEventListener('blur', () => { space = false; if (held) { layers = held; held = null; draw(); } });
@@ -196,13 +199,17 @@
   /* ---- previews ---- */
   const context = () => { const up = /^[A-Z]/.test(cur) || /^(one|two|three|four|five|six|seven|eight|nine|zero)$/.test(cur), sc = cur.endsWith('.sc'), [a, b] = up ? ['H', 'O'] : sc ? ['h.sc', 'o.sc'] : ['n', 'o'], run = [a, a, cur, a, b, cur, b, cur, cur]; let x = 0; const s = run.map(n => { const t = `<path class="${n === cur ? 'me' : ''}" transform="translate(${x} 0) scale(1 -1)" d="${Frobe.path(Frobe.resolve(G, n))}"/>`; x += G[n].w; return t; }).join(''); const c = $('#ctx'); c.setAttribute('viewBox', `0 -760 ${Math.max(x, 1)} 1080`); c.innerHTML = s; };
   const TXT = 'frobe.text', T = $('#try'); let face = null, timer = 0, turn = 0; const feats = { ss01: true, ss02: false };
-  const refont = () => { clearTimeout(timer); timer = setTimeout(async () => { const id = ++turn; try { const f = new FontFace('FrobeEdit' + id, Frobe.buildOTF(G, F.order, base).buffer); await f.load(); if (id !== turn) return; document.fonts.add(f); T.style.fontFamily = `FrobeEdit${id}, Frobe, serif`; if (face) { const old = face; setTimeout(() => document.fonts.delete(old), 300); } face = f; T.dataset.font = id; } catch (e) { say('The preview font failed: ' + e.message); } }, 140); };
+  const refont = () => { clearTimeout(timer); timer = setTimeout(async () => { const id = ++turn; try { const f = new FontFace('FrobeEdit' + id, Frobe.buildOTF(G, F.order, base).buffer); await f.load(); if (id !== turn) return; document.fonts.add(f); T.style.fontFamily = `FrobeEdit${id}, var(--face), serif`; if (face) { const old = face; setTimeout(() => document.fonts.delete(old), 300); } face = f; T.dataset.font = id; } catch (e) { say('The preview font failed: ' + e.message); } }, 140); };
   const style = () => { T.style.fontFeatureSettings = Object.entries(feats).map(([k, v]) => `"${k}" ${+v}`).join(','); document.querySelectorAll('#feats button').forEach(b => b.setAttribute('aria-pressed', feats[b.dataset.f])); };
   $('#feats').insertAdjacentHTML('beforeend', '<button type="button" data-f="ss01">Spelling of 1516</button><button type="button" data-f="ss02">Contractions</button><input id="tsize" type="range" min="14" max="120" value="44" aria-label="Text size">'); $('#feats').onclick = e => { const f = e.target.dataset.f; if (f) { feats[f] = !feats[f]; style(); } }; $('#tsize').oninput = e => { T.style.fontSize = e.target.value + 'px'; };
   T.value = 'Quisquis igitur amas veram Theologiam, lege, cognosce, ac deinde judica.'; try { T.value = localStorage.getItem(TXT) || T.value; } catch { /* keep the default */ } T.oninput = () => { try { localStorage.setItem(TXT, T.value); } catch { /* fine */ } }; style();
 
+  /* ---- the other cut ---- */
+  const labels = () => { const b = document.querySelector('[data-layer=other]'); b.textContent = Cut.other; b.title = `Show the outline of ${Cut.other}`; $('#take').textContent = `Take outline from ${Cut.other}`; };
+  Cut.on(c => { Object.assign(SET[cut], { past, future }); cut = c; ({ F, G, base, past, future } = SET[c]); sel.clear(); labels(); names.forEach(tile); filter(); draw(); context(); if (edited().length) refont(); else { clearTimeout(timer); turn++; T.style.fontFamily = ''; } }); labels();
+
   /* ---- controls ---- */
-  const on = (id, f) => { $(id).addEventListener('click', f); }; on('#undo', undo); on('#redo', redo); on('#fit', fit); on('#in', () => zoom(1.3)); on('#out', () => zoom(1 / 1.3)); on('#smooth', () => toggleSmooth()); on('#straight', straighten); on('#del', remove); on('#all', selectAll); on('#copy', copy); on('#paste', paste); on('#apply', transform); on('#flip', reverseSel); on('#detach', detach); $('#paste').disabled = true;
+  const on = (id, f) => { $(id).addEventListener('click', f); }; on('#undo', undo); on('#redo', redo); on('#fit', fit); on('#in', () => zoom(1.3)); on('#out', () => zoom(1 / 1.3)); on('#smooth', () => toggleSmooth()); on('#straight', straighten); on('#del', remove); on('#all', selectAll); on('#copy', copy); on('#paste', paste); on('#apply', transform); on('#flip', reverseSel); on('#take', take); on('#detach', detach); $('#paste').disabled = true;
   on('#revert', () => { sel.clear(); edit(g => Object.assign(g, clone(slim(F.glyphs[cur])))); });
   document.querySelectorAll('[data-layer]').forEach(b => { const l = b.dataset.layer; b.setAttribute('aria-pressed', layers[l]); b.onclick = () => { layers[l] = !layers[l]; b.setAttribute('aria-pressed', layers[l]); draw(); }; });
   const field = (id, f) => { const el = $(id); el.addEventListener('change', () => { const v = Number(el.value); if (el.value !== '' && Number.isFinite(v)) f(R(v)); }); el.addEventListener('keydown', e => { if (e.key === 'Enter') { el.dispatchEvent(new Event('change')); svg.focus(); } }); };
@@ -215,18 +222,18 @@
     if (window.claude?.use) { const d = await window.claude.use('downloads'); if (d) { try { await d.save({ filename: name, data: blob }); say(`${name} saved`); } catch { say('Not saved'); } return; } }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); say(`${name} exported`);
   };
-  const EXPORT = { otf: () => save('Frobe-Regular.otf', Frobe.buildOTF(G, F.order, base)), woff: async () => save('Frobe-Regular.woff', await Frobe.toWOFF(Frobe.buildOTF(G, F.order, base))), ufo: () => save('Frobe-Regular.ufo.zip', Frobe.ufoZip(G, F)), json: () => { const o = {}; for (const n of edited()) o[n] = slim(G[n]); return save('frobe-edits.json', JSON.stringify({ font: F.version, glyphs: o }, null, 1)); },
+  const EXPORT = { otf: () => save(`Frobe-${cut}.otf`, Frobe.buildOTF(G, F.order, base)), woff: async () => save(`Frobe-${cut}.woff`, await Frobe.toWOFF(Frobe.buildOTF(G, F.order, base))), ufo: () => save(`Frobe-${cut}.ufo.zip`, Frobe.ufoZip(G, F)), json: () => { const o = {}; for (const n of edited()) o[n] = slim(G[n]); return save(`frobe-${cut.toLowerCase()}-edits.json`, JSON.stringify({ font: F.version, cut, glyphs: o }, null, 1)); },
     reset: () => { const b = $('[data-x=reset]'), n = edited().length; if (!n) return say('There are no edits'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = `Really drop ${n} edited letter${n === 1 ? '' : 's'}?`; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Drop all edits'; }, 4000); return true; } for (const m of names) Object.assign(G[m], clone(slim(F.glyphs[m]))); past = []; future = []; sel.clear(); names.forEach(tile); delete b.dataset.sure; b.textContent = 'Drop all edits'; changed(cur); draw(); } };
   document.querySelectorAll('[data-x]').forEach(b => { b.onclick = async () => { if (await EXPORT[b.dataset.x]() !== true) $('#menu').open = false; }; });
-  $('#file').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const n = load(JSON.parse(await f.text())); past = []; future = []; sel.clear(); names.forEach(tile); changed(cur); draw(); say(`${n} edited letter${n === 1 ? '' : 's'} loaded`); } catch { say('That is not a file of Frobe edits'); } e.target.value = ''; $('#menu').open = false; };
+  $('#file').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); Cut.choose(d.cut || 'OG'); const n = load(d); past = []; future = []; sel.clear(); names.forEach(tile); changed(cur); draw(); say(`${n} edited letter${n === 1 ? '' : 's'} loaded`); } catch { say('That is not a file of Frobe edits'); } e.target.value = ''; $('#menu').open = false; };
 
   /* ---- local server (node web/serve.mjs): write edits back into the UFO and rebuild ---- */
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) fetch('/api/status').then(r => r.ok && r.json()).then(s => {
     if (!s?.frobe) return; const b = $('#tosrc'); b.hidden = false;
-    b.onclick = async () => { const L = edited(); if (!L.length) return say('There are no edits to save'); b.disabled = true; say(`Saving ${L.length} letter${L.length === 1 ? '' : 's'}…`);
-      try { const r = await fetch('/api/save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ glyphs: Object.fromEntries(L.map(n => [n, Frobe.glif(n, G[n])])) }) }), j = await r.json(); if (!r.ok) throw Error(j.error); for (const n of L) F.glyphs[n] = clone(G[n]); store(); names.forEach(tile); draw(); say(j.built ? 'Saved to sources and fonts rebuilt' : 'Saved to sources. ' + j.note); } catch (e) { say('Not saved: ' + e.message); } b.disabled = false; };
+    b.onclick = async () => { const L = edited(), c = cut, f = SET[c]; if (!L.length) return say('There are no edits to save'); b.disabled = true; say(`Saving ${L.length} letter${L.length === 1 ? '' : 's'}…`);
+      try { const r = await fetch('/api/save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cut, glyphs: Object.fromEntries(L.map(n => [n, Frobe.glif(n, f.G[n])])) }) }), j = await r.json(); if (!r.ok) throw Error(j.error); for (const n of L) f.F.glyphs[n] = clone(f.G[n]); if (cut === c) store(); else localStorage.removeItem(KEYS[c]); names.forEach(tile); draw(); say(j.built ? 'Saved to sources and fonts rebuilt' : 'Saved to sources. ' + j.note); } catch (e) { say('Not saved: ' + e.message); } b.disabled = false; };
   }).catch(() => { /* plain file server */ });
 
   new ResizeObserver(() => { if (!drag) draw(); }).observe(svg); const n = decodeURIComponent(location.hash.slice(1)); open(names.includes(n) ? n : 'a'); if (edited().length) refont();
-  window.FrobeEditor = { glyphs: G, open, edited, get selection() { return [...sel]; }, get view() { return { ...view }; } };
+  window.FrobeEditor = { get glyphs() { return G; }, get cut() { return cut; }, open, edited, get selection() { return [...sel]; }, get view() { return { ...view }; } };
 })();

@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>ascender</key>
+    <integer>700</integer>
+    <key>capHeight</key>
+    <integer>705</integer>
+    <key>copyright</key>
+    <string>Copyright 2026 The Frobe Project Authors (https://github.com/y-a-v-a/frobe)</string>
+    <key>descender</key>
+    <integer>-300</integer>
+    <key>familyName</key>
+    <string>Frobe</string>
+    <key>italicAngle</key>
+    <integer>0</integer>
+    <key>openTypeHheaAscender</key>
+    <integer>700</integer>
+    <key>openTypeHheaDescender</key>
+    <integer>-300</integer>
+    <key>openTypeHheaLineGap</key>
+    <integer>0</integer>
+    <key>openTypeNameDescription</key>
+    <string>The text roman of Johann Froben, Basel, measured and averaged from the Novum Instrumentum omne of 1516. Outlines follow the printed impression without correction.</string>
+    <key>openTypeNameDesigner</key>
+    <string>After the types of Johann Froben, 1516</string>
+    <key>openTypeNameLicense</key>
+    <string>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org</string>
+    <key>openTypeNameLicenseURL</key>
+    <string>https://openfontlicense.org</string>
+    <key>openTypeNamePreferredFamilyName</key>
+    <string>Frobe</string>
+    <key>openTypeNamePreferredSubfamilyName</key>
+    <string>OG</string>
+    <key>openTypeNameWWSFamilyName</key>
+    <string>Frobe OG</string>
+    <key>openTypeNameWWSSubfamilyName</key>
+    <string>Regular</string>
+    <key>openTypeOS2FamilyClass</key>
+    <array>
+      <integer>1</integer>
+      <integer>0</integer>
+    </array>
+    <key>openTypeOS2Selection</key>
+    <array>
+      <integer>7</integer>
+    </array>
+    <key>openTypeOS2Type</key>
+    <array/>
+    <key>openTypeOS2TypoAscender</key>
+    <integer>700</integer>
+    <key>openTypeOS2TypoDescender</key>
+    <integer>-300</integer>
+    <key>openTypeOS2TypoLineGap</key>
+    <integer>0</integer>
+    <key>openTypeOS2VendorID</key>
+    <string>NONE</string>
+    <key>openTypeOS2WeightClass</key>
+    <integer>400</integer>
+    <key>openTypeOS2WidthClass</key>
+    <integer>5</integer>
+    <key>openTypeOS2WinAscent</key>
+    <integer>998</integer>
+    <key>openTypeOS2WinDescent</key>
+    <integer>314</integer>
+    <key>postscriptFontName</key>
+    <string>Frobe-OG</string>
+    <key>postscriptFullName</key>
+    <string>Frobe OG</string>
+    <key>postscriptUnderlinePosition</key>
+    <integer>-120</integer>
+    <key>postscriptUnderlineThickness</key>
+    <integer>40</integer>
+    <key>styleMapFamilyName</key>
+    <string>Frobe OG</string>
+    <key>styleMapStyleName</key>
+    <string>regular</string>
+    <key>styleName</key>
+    <string>OG</string>
+    <key>unitsPerEm</key>
+    <integer>1000</integer>
+    <key>versionMajor</key>
+    <integer>2</integer>
+    <key>versionMinor</key>
+    <integer>0</integer>
+    <key>xHeight</key>
+    <integer>415</integer>
+  </dict>
+</plist>

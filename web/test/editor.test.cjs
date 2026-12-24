@@ -8,7 +8,7 @@ const g = n => page.evaluate(n => JSON.parse(JSON.stringify(FrobeEditor.glyphs[n
 const key = k => page.keyboard.press(k), opts = { skip: !chromium };
 
 test.before(async () => {
-  if (!chromium) return; for (const d of ['web', 'fonts', 'sources', 'tools', 'research']) fs.cpSync(path.join(root, d), path.join(tmp, d), { recursive: true });
+  if (!chromium) return; for (const d of ['web', 'fonts', 'sources', 'tools', 'research']) fs.cpSync(path.join(root, d), path.join(tmp, d), { recursive: true }); fs.copyFileSync(path.join(root, 'OFL.txt'), path.join(tmp, 'OFL.txt'));
   srv = spawn('node', ['web/serve.mjs', String(port)], { cwd: tmp }); await new Promise(r => srv.stdout.once('data', r));
   browser = await chromium.launch(); page = await browser.newPage({ viewport: { width: 1440, height: 900 }, acceptDownloads: true }); page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text())); await page.goto(url + '#n'); await page.waitForTimeout(500);
 });
@@ -46,13 +46,20 @@ test('the live preview uses the edited font; edits survive a reload', opts, asyn
 test('exports: OTF opens in fontTools, UFO opens in ufoLib2, JSON goes round', opts, async () => {
   const get = async x => { await page.click('#menu summary'); const [d] = await Promise.all([page.waitForEvent('download'), page.click(`[data-x=${x}]`)]), f = path.join(tmp, d.suggestedFilename()); await d.saveAs(f); return f; };
   const otf = await get('otf'), woff = await get('woff'), ufo = await get('ufo'), js = await get('json'); assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(js, 'utf8')).glyphs), ['n']);
-  try { execFileSync('python3', ['-c', `import sys,zipfile,ufoLib2\nfrom fontTools.ttLib import TTFont\nfor p in sys.argv[1:3]: assert TTFont(p, checkChecksums=2)['hmtx']['n'][0] == 900\nzipfile.ZipFile(sys.argv[3]).extractall(sys.argv[4]); assert ufoLib2.Font.open(sys.argv[4] + '/Frobe-Regular.ufo')['n'].width == 900`, otf, woff, ufo, path.join(tmp, 'x')]); } catch (e) { if (!/No module/.test(String(e.stderr))) throw e; }
+  try { execFileSync('python3', ['-c', `import sys,zipfile,ufoLib2\nfrom fontTools.ttLib import TTFont\nfor p in sys.argv[1:3]: assert TTFont(p, checkChecksums=2)['hmtx']['n'][0] == 900\nzipfile.ZipFile(sys.argv[3]).extractall(sys.argv[4]); assert ufoLib2.Font.open(sys.argv[4] + '/Frobe-OG.ufo')['n'].width == 900`, otf, woff, ufo, path.join(tmp, 'x')]); } catch (e) { if (!/No module/.test(String(e.stderr))) throw e; }
   await page.click('#menu summary'); await page.click('[data-x=reset]'); await page.click('[data-x=reset]'); assert.equal((await g('n')).w === 900, false); await page.setInputFiles('#file', js); await page.waitForTimeout(200); assert.equal((await g('n')).w, 900);
 });
 test('save to sources writes the glif and rebuilds the font; foreign requests are refused', opts, async () => {
-  await page.click('#tosrc'); await page.waitForFunction(() => /Saved|Not saved/.test(document.querySelector('#msg').textContent), null, { timeout: 60000 }); const msg = await page.textContent('#msg'); assert.match(msg, /^Saved/); assert.match(fs.readFileSync(path.join(tmp, 'sources/Frobe-Regular.ufo/glyphs/n.glif'), 'utf8'), /advance width="900"/); assert.deepEqual(await page.evaluate(() => FrobeEditor.edited()), []);
-  if (/rebuilt/.test(msg) && !/not rebuilt/.test(msg)) { await page.reload(); await page.waitForTimeout(500); assert.equal((await g('n')).w, 900); }
+  await page.click('#tosrc'); await page.waitForFunction(() => /Saved|Not saved/.test(document.querySelector('#msg').textContent), null, { timeout: 60000 }); const msg = await page.textContent('#msg'); assert.match(msg, /^Saved/); assert.match(fs.readFileSync(path.join(tmp, 'sources/Frobe-OG.ufo/glyphs/n.glif'), 'utf8'), /advance width="900"/); assert.deepEqual(await page.evaluate(() => FrobeEditor.edited()), []);
+  if (/not rebuilt/.test(msg)) assert.match(msg, /No module/); else { await page.reload(); await page.waitForTimeout(500); assert.equal((await g('n')).w, 900); }
   const post = (h, body) => fetch(`http://localhost:${port}/api/save`, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify(body) }).then(r => r.status);
-  assert.equal(await post({}, { glyphs: {} }), 403); assert.equal(await post({ origin: 'https://example.com' }, { glyphs: { n: 'x' } }), 403); assert.equal(await post({ origin: `http://localhost:${port}` }, { glyphs: { '../../x': 'x' } }), 400); assert.equal((await fetch(`http://localhost:${port}/web/..%2f.git/config`)).status, 404);
+  assert.equal(await post({}, { glyphs: {} }), 403); assert.equal(await post({ origin: 'https://example.com' }, { glyphs: { n: 'x' } }), 403); for (const o of [{ cut: 'OG', glyphs: { '../../x': 'x' } }, { cut: '../OG', glyphs: { n: 'x' } }]) assert.equal(await post({ origin: `http://localhost:${port}` }, o), 400); assert.equal((await fetch(`http://localhost:${port}/web/..%2f.git/config`)).status, 404);
+});
+test('each cut has its own edits; the other one can be shown and taken over', opts, async () => {
+  await page.evaluate(() => { location.hash = 'n'; }); const og = await g('n'); await page.click('.top [data-cut-to=Punch]'); const pu = await g('n'); assert.notDeepEqual(pu.c, og.c); assert.equal(await page.evaluate(() => FrobeEditor.cut), 'Punch');
+  await page.locator('[data-p="0:0"]').click(); await key('ArrowUp'); await page.reload(); await page.waitForTimeout(600); assert.equal(await page.evaluate(() => FrobeEditor.cut), 'Punch'); const b = await g('n'); assert.equal(b.c[0][0][1], pu.c[0][0][1] + 1); assert.deepEqual(await page.evaluate(() => FrobeEditor.edited()), ['n']);
+  await page.click('.top [data-cut-to=OG]'); assert.deepEqual(await g('n'), og); assert.deepEqual(await page.evaluate(() => FrobeEditor.edited()), []); await page.click('[data-layer=other]'); assert.equal(await page.locator('#canvas .other').count(), 1);
+  await page.click('#take'); assert.deepEqual((await g('n')).c, b.c); await page.click('#undo'); assert.deepEqual(await g('n'), og);
+  await page.click('.top [data-cut-to=Punch]'); await page.click('#tosrc'); await page.waitForFunction(() => /Saved|Not saved/.test(document.querySelector('#msg').textContent), null, { timeout: 60000 }); assert.match(fs.readFileSync(path.join(tmp, 'sources/Frobe-Punch.ufo/glyphs/n.glif'), 'utf8'), new RegExp(`y="${b.c[0][0][1]}"`)); assert.deepEqual(await page.evaluate(() => FrobeEditor.edited()), []);
 });
 test('no errors in the console', opts, () => assert.deepEqual(errors, []));
