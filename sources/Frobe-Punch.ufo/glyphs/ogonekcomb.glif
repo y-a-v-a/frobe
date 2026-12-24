@@ -2,7 +2,7 @@
 <glyph name="ogonekcomb" format="2">
   <unicode hex="0328"/>
   <outline>
-    <component base="dasiacomb" yOffset="-613"/>
+    <component base="dasiacomb" yOffset="-617"/>
   </outline>
   <lib>
     <dict>

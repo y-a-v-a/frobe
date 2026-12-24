@@ -3,18 +3,18 @@
   <unicode hex="0301"/>
   <outline>
     <contour>
-      <point x="-130" y="455" type="line"/>
-      <point x="-52" y="582" type="line" smooth="yes"/>
-      <point x="-50" y="586"/>
-      <point x="-48" y="602"/>
-      <point x="-48" y="606" type="curve" smooth="yes"/>
-      <point x="-48" y="621"/>
-      <point x="-52" y="636"/>
-      <point x="-70" y="636" type="curve" smooth="yes"/>
-      <point x="-109" y="636"/>
-      <point x="-157" y="521"/>
-      <point x="-167" y="488" type="curve"/>
-      <point x="-167" y="460" type="line"/>
+      <point x="-128" y="457" type="line"/>
+      <point x="-108" y="486"/>
+      <point x="-47" y="577"/>
+      <point x="-47" y="608" type="curve" smooth="yes"/>
+      <point x="-47" y="623"/>
+      <point x="-52" y="638"/>
+      <point x="-70" y="638" type="curve" smooth="yes"/>
+      <point x="-78" y="638"/>
+      <point x="-96" y="633"/>
+      <point x="-100" y="625" type="curve" smooth="yes"/>
+      <point x="-169" y="494" type="line"/>
+      <point x="-169" y="462" type="line"/>
     </contour>
   </outline>
   <lib>

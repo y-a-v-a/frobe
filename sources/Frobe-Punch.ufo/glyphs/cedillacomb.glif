@@ -2,7 +2,7 @@
 <glyph name="cedillacomb" format="2">
   <unicode hex="0327"/>
   <outline>
-    <component base="psilicomb" yOffset="-635"/>
+    <component base="psilicomb" yOffset="-638"/>
   </outline>
   <lib>
     <dict>

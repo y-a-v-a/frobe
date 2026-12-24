@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="zacute.sc" format="2">
-  <advance width="590"/>
+  <advance width="593"/>
   <outline>
     <component base="z.sc"/>
-    <component base="acutecomb" xOffset="450" yOffset="104"/>
+    <component base="acutecomb" xOffset="451" yOffset="103"/>
   </outline>
   <lib>
     <dict>

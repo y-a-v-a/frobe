@@ -3,11 +3,11 @@
   <advance width="420"/>
   <unicode hex="002A"/>
   <outline>
-    <component base="acutecomb.i" xScale="0.906" xyScale="0.423" yxScale="-0.423" yScale="0.906" xOffset="609" yOffset="158"/>
-    <component base="acutecomb.i" xScale="0.087" xyScale="0.996" yxScale="-0.996" yScale="0.087" xOffset="740" yOffset="695"/>
+    <component base="acutecomb.i" xScale="0.906" xyScale="0.423" yxScale="-0.423" yScale="0.906" xOffset="610" yOffset="158"/>
+    <component base="acutecomb.i" xScale="0.087" xyScale="0.996" yxScale="-0.996" yScale="0.087" xOffset="741" yOffset="695"/>
     <component base="acutecomb.i" xScale="-0.819" xyScale="0.574" yxScale="-0.574" yScale="-0.819" xOffset="341" yOffset="1077"/>
-    <component base="acutecomb.i" xScale="-0.906" xyScale="-0.423" yxScale="0.423" yScale="-0.906" xOffset="-189" yOffset="922"/>
-    <component base="acutecomb.i" xScale="-0.087" xyScale="-0.996" yxScale="0.996" yScale="-0.087" xOffset="-320" yOffset="385"/>
+    <component base="acutecomb.i" xScale="-0.906" xyScale="-0.423" yxScale="0.423" yScale="-0.906" xOffset="-190" yOffset="922"/>
+    <component base="acutecomb.i" xScale="-0.087" xyScale="-0.996" yxScale="0.996" yScale="-0.087" xOffset="-321" yOffset="385"/>
     <component base="acutecomb.i" xScale="0.819" xyScale="-0.574" yxScale="0.574" yScale="0.819" xOffset="79" yOffset="3"/>
   </outline>
   <lib>

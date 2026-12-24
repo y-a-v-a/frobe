@@ -3,9 +3,9 @@
   <advance width="520"/>
   <unicode hex="00F7"/>
   <outline>
-    <component base="hyphen.long" xScale="0.856" xyScale="-0.516" yxScale="0.516" yScale="0.856" xOffset="-55" yOffset="117"/>
-    <component base="dotaccentcomb" xOffset="460" yOffset="-207"/>
-    <component base="dotaccentcomb" xOffset="460" yOffset="-435"/>
+    <component base="hyphen.long" xScale="0.856" xyScale="-0.517" yxScale="0.517" yScale="0.856" xOffset="-51" yOffset="118"/>
+    <component base="dotaccentcomb" xOffset="460" yOffset="-209"/>
+    <component base="dotaccentcomb" xOffset="460" yOffset="-437"/>
   </outline>
   <lib>
     <dict>

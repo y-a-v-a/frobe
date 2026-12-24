@@ -4,7 +4,7 @@
   <unicode hex="0145"/>
   <outline>
     <component base="N"/>
-    <component base="commaaccentcomb" xOffset="596"/>
+    <component base="commaaccentcomb" xOffset="597"/>
   </outline>
   <lib>
     <dict>

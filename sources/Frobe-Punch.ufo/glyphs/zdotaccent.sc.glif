@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="zdotaccent.sc" format="2">
-  <advance width="590"/>
+  <advance width="593"/>
   <outline>
     <component base="z.sc"/>
-    <component base="dotaccentcomb" xOffset="487" yOffset="87"/>
+    <component base="dotaccentcomb" xOffset="488" yOffset="86"/>
   </outline>
   <lib>
     <dict>

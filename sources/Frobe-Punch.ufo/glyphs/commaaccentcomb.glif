@@ -2,7 +2,7 @@
 <glyph name="commaaccentcomb" format="2">
   <unicode hex="0326"/>
   <outline>
-    <component base="comma" xOffset="-288" yOffset="-175"/>
+    <component base="comma" xOffset="-288" yOffset="-177"/>
   </outline>
   <lib>
     <dict>

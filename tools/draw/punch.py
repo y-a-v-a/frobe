@@ -6,7 +6,7 @@ scanned and averaged, gives that edge?
 1. unprint()   the printed edge is treated as a shape blurred by ROUND units; the blur is undone, with as few bends as the evidence allows
                (total variation of the tangent). Nobody tells it where the corners are: they appear, or they do not.
 2. corners()   places where the direction turns on a few units, while it hardly turns next to them
-3. INK units are taken off all along the edge
+3. some ink is taken off: 5 units on either side of a stem, less from thinner strokes, as in the leanest tenth of the prints
 4. between two corners: a straight line if that is within LINE units, otherwise the fewest curves; the corners are where these meet
 """
 import hashlib, os, numpy as np, scipy.sparse as sp
@@ -14,14 +14,16 @@ from scipy.sparse.linalg import splu
 from numba import njit
 from outline import resample, smooth, area, fit_seg, dp
 
-ROUND, INK, LINE = 12., 5., 2.2
+ROUND, INK, STEM, LINE = 12., 5., 90., 3.       # INK is what a stroke of STEM units loses on either side; thinner strokes lose less, in proportion
 
-# What the eye decided. Positions are in units of the averaged sort, as in the pictures of tools/draw/look.py.
+# What the eye decided, one letter at a time, with the pictures of look.py. Positions are font units.
 #   rings   the inside is a small ring that the rules read as a polygon
 #   round   no corner here: noise of a rare sort
+#   line    this edge is one straight line
 #   sharp   a corner here, though the print is too round for the rules: the same serif has one on every letter around it
 HAND = {
-    '#8': dict(rings=True), '#9': dict(rings=True), '#9_2': dict(rings=True), '#6': dict(rings=True), '#0': dict(rings=True),
+    '#8': dict(rings=True), '#9': dict(rings=True), '#9_2': dict(rings=True), '#6': dict(rings=True, round=[(340, 122)]), '#0': dict(rings=True),
+    'H': dict(line=[(350, 385)]), 'g': dict(rings=True), 'm': dict(sharp=[(30, 14), (29, 46)]), 'S': dict(round=[(440, 212)]), 'B': dict(round=[(194, 655)]), 'L': dict(round=[(227, 588)]),
 }
 
 
@@ -131,10 +133,10 @@ def longest(P, tol, least):
 
 class Edge:
     """What lies between two corners: P the points it was read from."""
-    def __init__(e, P, line, least): 
-        L = np.hypot(*np.diff(P, axis=0).T).sum(); e.P = P; tol = min(line, .6 + .035 * L); e.parts = []; e.rest = (0, 0)
+    def __init__(e, P, line, least, sure=False):
+        L = np.hypot(*np.diff(P, axis=0).T).sum(); e.P = P; tol = min(max(line, min(.013 * L, 5.)), .6 + .035 * L); e.parts = []; e.rest = (0, 0)
         m, d, r = straight(P)
-        if r <= tol: e.parts = [('line', *upright(m, d, P, line))]; return
+        if r <= tol or sure: e.parts = [('line', *upright(m, d, P, max(line, r)))]; return
         S = ease(P, 3.); hit = longest(P, line, least)
         if hit and hit[0] > 10 and hit[1] < len(P) - 11:                      # in the middle of a curve that bends the same way before and after, only a long flat counts: a round back stays round
             i, j = hit; m, d, _ = straight(P[i:j + 1]); n_ = np.array([-d[1], d[0]]); a, b = (P[max(i - 20, 0)] - m) @ n_, (P[min(j + 20, len(P) - 1)] - m) @ n_
@@ -142,9 +144,11 @@ class Edge:
         if hit and L > least * 1.15:
             i, j = hit; m, d, _ = straight(P[i:j + 1]); far = lambda k: abs((P[k] - m) @ np.array([-d[1], d[0]])) > 2.2 * line; e.rest = (i if 2 < i <= 14 and far(0) else 0, j if 2 < len(P) - 1 - j <= 14 and far(-1) else 0); m, d = upright(m, d, P[i:j + 1], line); cut = lambda k: m + d * ((P[k] - m) @ d); n = len(P)
             a, b = i + 6 if i > 10 else 0, j - 6 if j < n - 11 else n - 1                                   # leave the ends of the stretch to the curves beside it
-            if i > 10: e.parts.append(('curve', np.vstack([S[:a], [cut(a)]]), None, d))
+            def lean(Q, to):                                                  # the curve comes from the ink, the line lies up to `line` beside it: lead one into the other over 60 units
+                s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(Q[::-1], axis=0).T))])[::-1]; w = np.clip(1 - s / 60, 0, 1); return Q + (to - Q[-1]) * (w * w * (3 - 2 * w))[:, None]
+            if i > 10: e.parts.append(('curve', lean(np.vstack([S[:a], [S[a]]]), cut(a)), None, d))
             e.parts.append(('line', m, d, cut(a), cut(b)))
-            if j < n - 11: e.parts.append(('curve', np.vstack([[cut(b)], S[b + 1:]]), d, None))
+            if j < n - 11: e.parts.append(('curve', lean(S[b:][::-1], cut(b))[::-1], d, None))
         else: e.parts = [('curve', S, None, None)]
     def end(e, first):
         """Point and direction (along the outline) at one end."""
@@ -184,7 +188,8 @@ def curve(Q, t0, t1, tol, lam):
         for i in range(lead, n - lead):
             if z[i] == 0 or z[i] * z[i + 1] < 0:
                 if min(abs(P[i, ax] - P[0, ax]), abs(P[i, ax] - P[n, ax])) < 3.: continue                     # hardly bends beyond its end: no node for that
-                q = T[i].copy(); q[ax] = 0; T[i] = q / np.hypot(*q); must.add(i)
+                q = T[i].copy(); q[ax] = 0
+                if np.hypot(*q) > .3: T[i] = q / np.hypot(*q); must.add(i)
     keep = [0]
     for i in sorted(must)[1:]:
         if i - keep[-1] > 6: keep.append(i)
@@ -197,17 +202,30 @@ def curve(Q, t0, t1, tol, lam):
     return res
 
 
+@njit(cache=True)
+def through(P, N, A, B):
+    """From each point along N (into the ink): how far to the other side?"""
+    out = np.full(len(P), 1e9)
+    for i in range(len(P)):
+        for e in range(len(A)):
+            ax, ay = A[e, 0] - P[i, 0], A[e, 1] - P[i, 1]; ex, ey = B[e, 0] - A[e, 0], B[e, 1] - A[e, 1]; det = ex * N[i, 1] - ey * N[i, 0]
+            if abs(det) < 1e-9: continue
+            t = (ex * ay - ey * ax) / det; u = (N[i, 0] * ay - N[i, 1] * ax) / det
+            if t > 6. and 0. <= u < 1. and t < out[i]: out[i] = t
+    return out
+
+
 def past(Q, c, d, near=26.):
     """Q without the first points that lie before the corner c, seen along d."""
     s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]); k = np.where((s < min(near, s[-1] * .6)) & ((Q - c) @ d < 2.5))[0]; return Q[k[-1] + 1:] if len(k) else Q
 
 
-def draw(X, ink=INK, line=LINE, least=120., tol=3., lam=1.2, info=None, hand=None, need=24.):
-    """One sharpened outline -> nodes (P0, C1, C2, corner?, straight?) of segments that start at P0. `ink` is taken off on the way."""
+def draw(X, ink=None, line=LINE, least=120., tol=3., lam=1.2, info=None, hand=None, need=24.):
+    """One sharpened outline -> nodes (P0, C1, C2, corner?, straight?) of segments that start at P0. ink(P, normals): how much to take off at each point."""
     cr, L = corners(X, need, hand=hand) if not (hand or {}).get('rings') or area(X) > 0 else ([], np.hypot(*np.diff(np.vstack([X, X[:1]]), axis=0).T).sum())
     if info is not None: info += [(tuple(walk(X, c[1], c[1] + 1)[0]), c[3]) for c in cr]
     def inward(P):
-        t = np.gradient(P, axis=0); t /= np.maximum(np.hypot(*t.T), 1e-9)[:, None]; return P + ink * np.stack([-t[:, 1], t[:, 0]], 1)
+        t = np.gradient(P, axis=0); t /= np.maximum(np.hypot(*t.T), 1e-9)[:, None]; n = np.stack([-t[:, 1], t[:, 0]], 1); return P + (0. if ink is None else ink(P, n)[:, None]) * n
     if not cr:                                                               # a ring: start where it is lowest
         P = walk(X, 0, L); s0 = L * np.argmin(P[:, 1]) / (len(P) - 1); W = walk(X, s0 - 40, s0 + L + 40); W = ease(inward(ease(W, 3.)), 3.); k = int(round(40 / (L + 80) * (len(W) - 1))); Q = W[k:-k].copy(); Q[-1] = Q[0]; h = np.array([1., 0]) * np.sign(Q[2, 0] - Q[0, 0]); parts = [curve(Q, h, h, tol, lam)]
         return [(*map(tuple, q[:3]), False, False) for q in parts[0]]
@@ -216,7 +234,7 @@ def draw(X, ink=INK, line=LINE, least=120., tol=3., lam=1.2, info=None, hand=Non
         for i, c in enumerate(cr):
             d = cr[(i + 1) % m]; a, b = c[2], d[0] + (L if i == m - 1 else 0)
             if b - a < 8: q = (a + b) / 2; a, b = q - 4, q + 4
-            P = walk(X, a - 6, b + 6); e = Edge(inward(ease(P, 2.))[4:-4], line, least); edges.append(e); step = (b - a + 12) / (len(P) - 1)
+            P = walk(X, a - 6, b + 6); E = ease(P, 2.); I = inward(E); e = Edge(I[4:-4], line, least, any(np.hypot(*(E - q).T).min() < 25 for q in (hand or {}).get('line', ()))); e.ink = np.hypot(*(I[4] - E[4])), np.hypot(*(I[-5] - E[-5])); edges.append(e); step = (b - a + 12) / (len(P) - 1)
             for k, r in ((e.rest[0], -1), (e.rest[1], 1)):                    # a line that covers all but the last few units, and there turns away: two corners stood close together
                 n = d if r > 0 else c                                         # the corner next to it; an inner corner is just reached by the line
                 if k and n[3] > 0: s = a - 6 + (4 + k) * step; more.append((s - 2., s, s + 2., 30.))
@@ -226,7 +244,7 @@ def draw(X, ink=INK, line=LINE, least=120., tol=3., lam=1.2, info=None, hand=Non
     m = len(cr)
     at = []
     for i, c in enumerate(cr):
-        v = walk(X, c[1] - 5, c[1] + 5); way = v[-1] - v[0]; at.append(meet(edges[i - 1].end(False), edges[i].end(True), walk(X, c[1], c[1] + 1)[0], way / np.hypot(*way), ink))
+        v = walk(X, c[1] - 5, c[1] + 5); way = v[-1] - v[0]; at.append(meet(edges[i - 1].end(False), edges[i].end(True), walk(X, c[1], c[1] + 1)[0], way / np.hypot(*way), (edges[i - 1].ink[1] + edges[i].ink[0]) / 2))
     out = []; side = lambda a, b, k: (tuple(a), tuple(a + (b - a) / 3), tuple(b - (b - a) / 3), k, True)
     for i, e in enumerate(edges):
         p, q = at[i][-1], at[(i + 1) % m][0]
@@ -261,6 +279,9 @@ def outline(cs, dx=0., dy=0., thin=0., n=360, k=1., name=None):
     cs = sorted(cs, key=lambda c: -abs(area(c))); e = max(9.5 / n ** .5, .7) / .7; sig = ROUND * k; key = hashlib.sha1(b''.join(np.round(c, 2).tobytes() for c in cs) + f'{sig} {e:.3f} 1'.encode()).hexdigest()[:20]; f = f'work/unprint/{key}.npz'
     if os.path.exists(f): z = np.load(f); X = [z[f'arr_{i}'] for i in range(len(z.files))]
     else: X, _ = unprint(cs, sig, eps=.6 * e); os.makedirs('work/unprint', exist_ok=True); np.savez(f, *X)
-    hand = HAND.get(name); need = 24. * max(1., e / 1.9) ** .4; F = [flat(draw(x, 0., hand=hand, need=need)) for x in X]; A = [resample(x, 3.) for x in F]; P = np.vstack([resample(smooth(resample(c, 2.), 1.2), 3.) for c in cs])
+    hand = {a: b if a == 'rings' else [np.array(q) - (dx, dy) for q in b] for a, b in HAND.get(name, {}).items()}; loose = max(1., e / 1.9) ** .4; rule = dict(hand=hand, need=24. * loose, line=LINE * loose, tol=3. * loose)       # a rare sort is known less well, so it takes more to call something a corner and less to call it a line
+    F = [flat(draw(x, **rule)) for x in X]; A = [resample(x, 3.) for x in F]; P = np.vstack([resample(smooth(resample(c, 2.), 1.2), 3.) for c in cs])
     off = (field(P, np.vstack(A), np.vstack([np.roll(a, -1, 0) for a in A]), sig)[0] - .5) * sig * (2 * np.pi) ** .5
-    move = lambda q: (q[0] + dx, q[1] + dy); return [[(move(a), move(b), move(c), *w) for a, b, c, *w in draw(x, INK + thin, hand=hand, need=need)] for x in X], float(np.sqrt((off ** 2).mean()))
+    a = np.vstack(X); b = np.vstack([np.roll(x, -1, 0) for x in X])
+    def ink(P, N): w = np.minimum(through(P, N, a, b) / k, STEM); m = len(w); g = min(8., m / 6); return np.maximum(INK * np.convolve(np.pad(w, m, mode='edge'), np.exp(-.5 * (np.arange(-m, m + 1) / g) ** 2) / np.exp(-.5 * (np.arange(-m, m + 1) / g) ** 2).sum(), 'same')[m:-m] / STEM, .3 * INK) + thin
+    move = lambda q: (q[0] + dx, q[1] + dy); return [[(move(a), move(b), move(c), *w) for a, b, c, *w in draw(x, ink, **rule)] for x in X], float(np.sqrt((off ** 2).mean()))

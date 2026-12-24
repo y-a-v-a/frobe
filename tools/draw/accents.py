@@ -5,6 +5,7 @@ all others from eta), and its place over the letter as well. Input: the averages
 import json, numpy as np, cv2
 from average import AOS, ALEAD
 import register as R
+from cut import CUT
 U = 1000 / 84
 GREEK = {'a': 'alpha', 'e': 'epsilon', 'i': 'iota', 'o': 'omicron', 'u': 'upsilon', 'h': 'eta', 'w': 'omega'}
 MARK = {'acute': ('acutecomb', 0x301, 'acute'), 'grave': ('gravecomb', 0x300, 'grave')}
@@ -37,7 +38,8 @@ def draw(font, ev, outline, to_glyph):
         cs, w = outline(None, dx, dy, img=img * mask, n=int(z['n'])); add(name, uni, sort, note, cs, w, shift=(dx, dy)); place[name] = dict(gap=round(float(a[1] - l[3]), 1), off=round(float(a[0] + a[2] - l[0] - l[2]) / 2, 1), w=round(a[2] - a[0]), h=round(a[3] - a[1]), letter=[round(l[2] - l[0]), round(l[3])])
     z = np.load('work/avg/dots.npz'); m = z['med']; cs, w = outline(None, 0, 0, img=m, n=int(z['n'])); b = np.array([p[0] for c in cs for p in c]); dx, dy = AT - (b[:, 0].min() + b[:, 0].max()) / 2, top - DOTS; add('dieresiscomb', 0x308, 'dots', 'the two dots over iota and upsilon, counted on every third page', *outline(None, dx, dy, img=m, n=int(z['n'])), shift=(dx, dy)); place['dieresiscomb'] = dict(gap=round(float(b[:, 1].min() - DOTS), 1), off=0, w=round(float(np.ptp(b[:, 0]))), h=round(float(np.ptp(b[:, 1]))))
     z = np.load('work/avg/mu.npz'); cs, w = outline(None, 0, 0, img=z['med'], n=int(z['n'])); b = np.array([p[0] for c in cs for p in c]); print('mu', b.min(0), b.max(0)); dx = MU[0] - b[:, 0].min(); add('mu', 0xB5, 'mu', 'the mu of the Greek type, counted on every third page', *outline(None, dx, 0, img=z['med'], n=int(z['n'])), width=round(MU[0] + np.ptp(b[:, 0]) + MU[1]), shift=(dx, 0)); font['mu'].unicodes = [0xB5, 0x3BC]
-    json.dump(place, open('research/accents.json', 'w'), indent=0); print(new, 'sorts from the Greek'); return place
+    if CUT == 'OG': json.dump(place, open('research/accents.json', 'w'), indent=0)     # both cuts put them in the same places
+    print(new, 'sorts from the Greek'); return place
 
 
 DOTS, MU = 307, (30, 30)                                                     # height of the Greek vowels; half the usual distance between the mu and its neighbors, on either side

@@ -4,7 +4,7 @@
   <unicode hex="2260"/>
   <outline>
     <component base="equal"/>
-    <component base="slash" xScale="0.99" xyScale="-0.139" yxScale="0.139" yScale="0.99" xOffset="119" yOffset="-9"/>
+    <component base="slash" xScale="0.99" xyScale="-0.14" yxScale="0.14" yScale="0.99" xOffset="119" yOffset="-7"/>
   </outline>
   <lib>
     <dict>

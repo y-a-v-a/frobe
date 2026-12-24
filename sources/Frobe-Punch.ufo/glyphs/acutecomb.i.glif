@@ -2,12 +2,12 @@
 <glyph name="acutecomb.i" format="2">
   <outline>
     <contour>
-      <point x="-183" y="505" type="curve"/>
-      <point x="-99" y="665" type="line"/>
-      <point x="-160" y="683" type="line"/>
-      <point x="-210" y="533" type="line" smooth="yes"/>
-      <point x="-216" y="515"/>
-      <point x="-194" y="508"/>
+      <point x="-180" y="506" type="curve"/>
+      <point x="-98" y="667" type="line"/>
+      <point x="-160" y="685" type="line"/>
+      <point x="-212" y="534" type="line" smooth="yes"/>
+      <point x="-218" y="517"/>
+      <point x="-191" y="509"/>
     </contour>
   </outline>
   <lib>

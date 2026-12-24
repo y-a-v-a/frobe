@@ -4,7 +4,7 @@
   <unicode hex="00C9"/>
   <outline>
     <component base="E"/>
-    <component base="acutecomb.e" xOffset="433" yOffset="256"/>
+    <component base="acutecomb.e" xOffset="434" yOffset="254"/>
   </outline>
   <lib>
     <dict>

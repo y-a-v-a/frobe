@@ -5,7 +5,7 @@
     <key>ascender</key>
     <integer>700</integer>
     <key>capHeight</key>
-    <integer>701</integer>
+    <integer>700</integer>
     <key>copyright</key>
     <string>Copyright 2026 The Frobe Project Authors (https://github.com/y-a-v-a/frobe)</string>
     <key>descender</key>
@@ -62,7 +62,7 @@
     <key>openTypeOS2WinAscent</key>
     <integer>988</integer>
     <key>openTypeOS2WinDescent</key>
-    <integer>309</integer>
+    <integer>310</integer>
     <key>postscriptFontName</key>
     <string>Frobe-Punch</string>
     <key>postscriptFullName</key>
@@ -84,6 +84,6 @@
     <key>versionMinor</key>
     <integer>0</integer>
     <key>xHeight</key>
-    <integer>413</integer>
+    <integer>415</integer>
   </dict>
 </plist>

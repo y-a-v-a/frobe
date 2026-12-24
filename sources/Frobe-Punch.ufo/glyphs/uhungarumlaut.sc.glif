@@ -3,7 +3,7 @@
   <advance width="573"/>
   <outline>
     <component base="u.sc"/>
-    <component base="hungarumlautcomb" xOffset="465" yOffset="23"/>
+    <component base="hungarumlautcomb" xOffset="464" yOffset="21"/>
   </outline>
   <lib>
     <dict>

@@ -3,7 +3,7 @@
   <advance width="569"/>
   <outline>
     <component base="a.sc"/>
-    <component base="ogonekcomb" xOffset="677"/>
+    <component base="ogonekcomb" xOffset="679"/>
   </outline>
   <lib>
     <dict>

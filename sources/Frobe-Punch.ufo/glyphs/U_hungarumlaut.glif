@@ -4,7 +4,7 @@
   <unicode hex="0170"/>
   <outline>
     <component base="U"/>
-    <component base="hungarumlautcomb" xOffset="565" yOffset="234"/>
+    <component base="hungarumlautcomb" xOffset="564" yOffset="232"/>
   </outline>
   <lib>
     <dict>

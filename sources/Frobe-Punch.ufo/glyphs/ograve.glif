@@ -4,7 +4,7 @@
   <unicode hex="00F2"/>
   <outline>
     <component base="o"/>
-    <component base="gravecomb.o" xOffset="427" yOffset="-6"/>
+    <component base="gravecomb.o" xOffset="426" yOffset="-6"/>
   </outline>
   <lib>
     <dict>

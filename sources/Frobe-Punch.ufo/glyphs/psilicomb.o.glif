@@ -2,25 +2,25 @@
 <glyph name="psilicomb.o" format="2">
   <outline>
     <contour>
-      <point x="-271" y="527" type="curve" smooth="yes"/>
-      <point x="-221" y="527"/>
-      <point x="-129" y="568"/>
-      <point x="-129" y="626" type="curve" smooth="yes"/>
-      <point x="-129" y="684"/>
-      <point x="-175" y="732"/>
-      <point x="-234" y="732" type="curve" smooth="yes"/>
-      <point x="-249" y="732"/>
-      <point x="-290" y="726"/>
-      <point x="-290" y="706" type="curve" smooth="yes"/>
-      <point x="-290" y="675"/>
-      <point x="-196" y="680"/>
-      <point x="-196" y="629" type="curve" smooth="yes"/>
-      <point x="-196" y="577"/>
-      <point x="-261" y="574"/>
-      <point x="-298" y="561" type="curve"/>
       <point x="-303" y="530" type="line"/>
-      <point x="-292" y="529"/>
-      <point x="-281" y="527"/>
+      <point x="-255" y="524"/>
+      <point x="-221" y="528"/>
+      <point x="-181" y="556" type="curve" smooth="yes"/>
+      <point x="-155" y="574"/>
+      <point x="-129" y="593"/>
+      <point x="-129" y="628" type="curve" smooth="yes"/>
+      <point x="-129" y="687"/>
+      <point x="-176" y="735"/>
+      <point x="-235" y="735" type="curve" smooth="yes"/>
+      <point x="-250" y="735"/>
+      <point x="-291" y="730"/>
+      <point x="-291" y="708" type="curve" smooth="yes"/>
+      <point x="-291" y="673"/>
+      <point x="-197" y="683"/>
+      <point x="-197" y="631" type="curve" smooth="yes"/>
+      <point x="-197" y="581"/>
+      <point x="-262" y="577"/>
+      <point x="-298" y="566" type="curve"/>
     </contour>
   </outline>
   <lib>

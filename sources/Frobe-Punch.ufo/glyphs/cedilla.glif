@@ -3,7 +3,7 @@
   <advance width="213"/>
   <unicode hex="00B8"/>
   <outline>
-    <component base="cedillacomb" xOffset="370"/>
+    <component base="cedillacomb" xOffset="369"/>
   </outline>
   <lib>
     <dict>

@@ -27,8 +27,8 @@
   "rsb": 16.2,
   "base_sd": 7.0,
   "gain": 0.46,
-  "fit": 1.02,
-  "nodes": 13,
+  "fit": 1.47,
+  "nodes": 12,
   "borrowed": null
  },
  "two": {
@@ -43,7 +43,7 @@
   "rsb": 8.3,
   "base_sd": 4.9,
   "gain": 0.4,
-  "fit": 0.96,
+  "fit": 1.13,
   "nodes": 14,
   "borrowed": null
  },
@@ -59,8 +59,8 @@
   "rsb": 27.2,
   "base_sd": 12.9,
   "gain": 0.13,
-  "fit": 0.89,
-  "nodes": 13,
+  "fit": 1.05,
+  "nodes": 15,
   "borrowed": null
  },
  "four": {
@@ -75,8 +75,8 @@
   "rsb": -9.7,
   "base_sd": 10.0,
   "gain": -0.71,
-  "fit": 1.29,
-  "nodes": 20,
+  "fit": 1.58,
+  "nodes": 18,
   "borrowed": null
  },
  "five": {
@@ -91,8 +91,8 @@
   "rsb": -7.5,
   "base_sd": 9.8,
   "gain": 0.56,
-  "fit": 1.07,
-  "nodes": 14,
+  "fit": 1.23,
+  "nodes": 15,
   "borrowed": null
  },
  "six": {
@@ -107,8 +107,8 @@
   "rsb": 2.4,
   "base_sd": 10.2,
   "gain": -0.42,
-  "fit": 1.21,
-  "nodes": 14,
+  "fit": 1.17,
+  "nodes": 16,
   "borrowed": null
  },
  "seven": {
@@ -123,8 +123,8 @@
   "rsb": 14.6,
   "base_sd": 11.4,
   "gain": 0.94,
-  "fit": 1.27,
-  "nodes": 16,
+  "fit": 1.5,
+  "nodes": 14,
   "borrowed": null
  },
  "eight": {
@@ -155,8 +155,8 @@
   "rsb": 3.0,
   "base_sd": 15.5,
   "gain": 0.96,
-  "fit": 1.58,
-  "nodes": 17,
+  "fit": 1.8,
+  "nodes": 15,
   "borrowed": null
  },
  "nine.alt": {
@@ -171,8 +171,8 @@
   "rsb": 4.2,
   "base_sd": 17.0,
   "gain": 0.27,
-  "fit": 1.3,
-  "nodes": 15,
+  "fit": 1.35,
+  "nodes": 16,
   "borrowed": null
  },
  "A": {
@@ -187,8 +187,8 @@
   "rsb": 26.0,
   "base_sd": 6.0,
   "gain": 0.15,
-  "fit": 1.06,
-  "nodes": 28,
+  "fit": 1.29,
+  "nodes": 27,
   "borrowed": null
  },
  "a.sc": {
@@ -203,8 +203,8 @@
   "rsb": 25.5,
   "base_sd": 7.4,
   "gain": 0.49,
-  "fit": 1.03,
-  "nodes": 28,
+  "fit": 1.37,
+  "nodes": 27,
   "borrowed": null
  },
  "B": {
@@ -219,8 +219,8 @@
   "rsb": 43.0,
   "base_sd": 5.6,
   "gain": 0.13,
-  "fit": 1.12,
-  "nodes": 26,
+  "fit": 1.24,
+  "nodes": 27,
   "borrowed": null
  },
  "b.sc": {
@@ -235,8 +235,8 @@
   "rsb": 46.1,
   "base_sd": 10.5,
   "gain": -0.82,
-  "fit": 1.38,
-  "nodes": 22,
+  "fit": 1.9,
+  "nodes": 21,
   "borrowed": null
  },
  "C": {
@@ -251,8 +251,8 @@
   "rsb": -4.8,
   "base_sd": 9.8,
   "gain": 0.44,
-  "fit": 1.1,
-  "nodes": 17,
+  "fit": 1.2,
+  "nodes": 19,
   "borrowed": null
  },
  "c.sc": {
@@ -267,7 +267,7 @@
   "rsb": 21.3,
   "base_sd": 18.9,
   "gain": 1.42,
-  "fit": 1.1,
+  "fit": 1.21,
   "nodes": 15,
   "borrowed": null
  },
@@ -283,8 +283,8 @@
   "rsb": 46.0,
   "base_sd": 6.6,
   "gain": -0.43,
-  "fit": 1.02,
-  "nodes": 23,
+  "fit": 1.35,
+  "nodes": 22,
   "borrowed": null
  },
  "d.sc": {
@@ -299,8 +299,8 @@
   "rsb": 46.2,
   "base_sd": 9.5,
   "gain": -0.15,
-  "fit": 1.07,
-  "nodes": 20,
+  "fit": 1.26,
+  "nodes": 19,
   "borrowed": null
  },
  "E": {
@@ -315,8 +315,8 @@
   "rsb": 17.8,
   "base_sd": 6.5,
   "gain": 0.33,
-  "fit": 1.02,
-  "nodes": 33,
+  "fit": 1.71,
+  "nodes": 31,
   "borrowed": null
  },
  "e.sc": {
@@ -331,8 +331,8 @@
   "rsb": 7.9,
   "base_sd": 7.8,
   "gain": -0.02,
-  "fit": 1.1,
-  "nodes": 29,
+  "fit": 1.49,
+  "nodes": 26,
   "borrowed": null
  },
  "F": {
@@ -347,8 +347,8 @@
   "rsb": -7.4,
   "base_sd": 5.3,
   "gain": -0.18,
-  "fit": 1.13,
-  "nodes": 31,
+  "fit": 1.47,
+  "nodes": 29,
   "borrowed": null
  },
  "f.sc": {
@@ -363,7 +363,7 @@
   "rsb": -5.6,
   "base_sd": 3.5,
   "gain": -3.72,
-  "fit": 1.87,
+  "fit": 2.35,
   "nodes": 23,
   "borrowed": "E.sc F"
  },
@@ -379,7 +379,7 @@
   "rsb": 13.3,
   "base_sd": 6.5,
   "gain": -1.36,
-  "fit": 1.23,
+  "fit": 1.35,
   "nodes": 26,
   "borrowed": null
  },
@@ -395,7 +395,7 @@
   "rsb": 29.8,
   "base_sd": 11.0,
   "gain": -0.05,
-  "fit": 1.09,
+  "fit": 1.34,
   "nodes": 23,
   "borrowed": null
  },
@@ -411,8 +411,8 @@
   "rsb": 3.1,
   "base_sd": 6.3,
   "gain": -0.32,
-  "fit": 1.29,
-  "nodes": 39,
+  "fit": 1.94,
+  "nodes": 35,
   "borrowed": null
  },
  "h.sc": {
@@ -427,8 +427,8 @@
   "rsb": 18.1,
   "base_sd": 7.3,
   "gain": -1.47,
-  "fit": 1.12,
-  "nodes": 33,
+  "fit": 1.36,
+  "nodes": 30,
   "borrowed": null
  },
  "H.alt": {
@@ -443,8 +443,8 @@
   "rsb": 31.7,
   "base_sd": 6.9,
   "gain": 1.12,
-  "fit": 1.2,
-  "nodes": 41,
+  "fit": 1.58,
+  "nodes": 39,
   "borrowed": null
  },
  "I": {
@@ -459,8 +459,8 @@
   "rsb": 9.1,
   "base_sd": 6.3,
   "gain": 0.23,
-  "fit": 1.14,
-  "nodes": 19,
+  "fit": 1.61,
+  "nodes": 17,
   "borrowed": null
  },
  "i.sc": {
@@ -475,8 +475,8 @@
   "rsb": 12.6,
   "base_sd": 9.6,
   "gain": 0.2,
-  "fit": 1.26,
-  "nodes": 17,
+  "fit": 1.84,
+  "nodes": 15,
   "borrowed": null
  },
  "K": {
@@ -491,8 +491,8 @@
   "rsb": 6.2,
   "base_sd": 7.0,
   "gain": 2.73,
-  "fit": 1.85,
-  "nodes": 37,
+  "fit": 2.41,
+  "nodes": 35,
   "borrowed": "H R"
  },
  "L": {
@@ -507,8 +507,8 @@
   "rsb": -2.0,
   "base_sd": 6.9,
   "gain": -0.21,
-  "fit": 1.14,
-  "nodes": 21,
+  "fit": 1.44,
+  "nodes": 20,
   "borrowed": null
  },
  "l.sc": {
@@ -523,8 +523,8 @@
   "rsb": 3.8,
   "base_sd": 10.5,
   "gain": 1.41,
-  "fit": 1.07,
-  "nodes": 20,
+  "fit": 1.71,
+  "nodes": 18,
   "borrowed": null
  },
  "M": {
@@ -539,8 +539,8 @@
   "rsb": 4.2,
   "base_sd": 6.4,
   "gain": 0.11,
-  "fit": 1.15,
-  "nodes": 50,
+  "fit": 1.71,
+  "nodes": 47,
   "borrowed": null
  },
  "m.sc": {
@@ -555,8 +555,8 @@
   "rsb": 6.7,
   "base_sd": 8.6,
   "gain": 0.74,
-  "fit": 1.1,
-  "nodes": 34,
+  "fit": 1.4,
+  "nodes": 31,
   "borrowed": null
  },
  "N": {
@@ -571,8 +571,8 @@
   "rsb": 2.8,
   "base_sd": 6.2,
   "gain": -1.27,
-  "fit": 1.12,
-  "nodes": 30,
+  "fit": 1.55,
+  "nodes": 29,
   "borrowed": null
  },
  "n.sc": {
@@ -587,8 +587,8 @@
   "rsb": 24.3,
   "base_sd": 6.7,
   "gain": 0.27,
-  "fit": 1.08,
-  "nodes": 29,
+  "fit": 1.65,
+  "nodes": 25,
   "borrowed": null
  },
  "O": {
@@ -603,8 +603,8 @@
   "rsb": 80.6,
   "base_sd": 10.3,
   "gain": -1.32,
-  "fit": 1.16,
-  "nodes": 15,
+  "fit": 1.33,
+  "nodes": 16,
   "borrowed": null
  },
  "o.sc": {
@@ -635,8 +635,8 @@
   "rsb": 23.4,
   "base_sd": 6.0,
   "gain": 0.5,
-  "fit": 1.24,
-  "nodes": 23,
+  "fit": 1.54,
+  "nodes": 22,
   "borrowed": null
  },
  "p.sc": {
@@ -651,8 +651,8 @@
   "rsb": 30.7,
   "base_sd": 7.3,
   "gain": 0.71,
-  "fit": 1.04,
-  "nodes": 20,
+  "fit": 1.19,
+  "nodes": 21,
   "borrowed": null
  },
  "Q": {
@@ -667,8 +667,8 @@
   "rsb": -95.9,
   "base_sd": 6.5,
   "gain": -0.43,
-  "fit": 1.09,
-  "nodes": 21,
+  "fit": 1.18,
+  "nodes": 24,
   "borrowed": null
  },
  "q.sc": {
@@ -683,8 +683,8 @@
   "rsb": -71.9,
   "base_sd": 9.3,
   "gain": -2.62,
-  "fit": 2.46,
-  "nodes": 19,
+  "fit": 2.9,
+  "nodes": 15,
   "borrowed": "O.sc Q"
  },
  "Quod": {
@@ -699,7 +699,7 @@
   "rsb": 46.0,
   "base_sd": 6.2,
   "gain": -1.59,
-  "fit": 1.46,
+  "fit": 1.8,
   "nodes": 43,
   "borrowed": null
  },
@@ -715,8 +715,8 @@
   "rsb": 6.2,
   "base_sd": 5.6,
   "gain": -0.51,
-  "fit": 1.08,
-  "nodes": 30,
+  "fit": 1.27,
+  "nodes": 29,
   "borrowed": null
  },
  "r.sc": {
@@ -731,8 +731,8 @@
   "rsb": 17.1,
   "base_sd": 6.9,
   "gain": 0.81,
-  "fit": 0.98,
-  "nodes": 28,
+  "fit": 1.09,
+  "nodes": 29,
   "borrowed": null
  },
  "rum.alt": {
@@ -747,8 +747,8 @@
   "rsb": 9.5,
   "base_sd": 5.1,
   "gain": 2.08,
-  "fit": 1.2,
-  "nodes": 45,
+  "fit": 1.5,
+  "nodes": 42,
   "borrowed": null
  },
  "S": {
@@ -763,8 +763,8 @@
   "rsb": 16.5,
   "base_sd": 8.4,
   "gain": 0.83,
-  "fit": 0.97,
-  "nodes": 27,
+  "fit": 1.03,
+  "nodes": 25,
   "borrowed": null
  },
  "s.sc": {
@@ -779,8 +779,8 @@
   "rsb": 36.3,
   "base_sd": 8.9,
   "gain": -0.66,
-  "fit": 0.93,
-  "nodes": 18,
+  "fit": 1.04,
+  "nodes": 19,
   "borrowed": null
  },
  "T": {
@@ -795,8 +795,8 @@
   "rsb": 14.4,
   "base_sd": 6.1,
   "gain": -0.75,
-  "fit": 1.04,
-  "nodes": 26,
+  "fit": 1.63,
+  "nodes": 23,
   "borrowed": null
  },
  "t.sc": {
@@ -811,8 +811,8 @@
   "rsb": -2.6,
   "base_sd": 6.5,
   "gain": -0.66,
-  "fit": 0.95,
-  "nodes": 23,
+  "fit": 1.48,
+  "nodes": 21,
   "borrowed": null
  },
  "V": {
@@ -827,8 +827,8 @@
   "rsb": 0.9,
   "base_sd": 9.4,
   "gain": -0.48,
-  "fit": 1.11,
-  "nodes": 21,
+  "fit": 1.58,
+  "nodes": 20,
   "borrowed": null
  },
  "v.sc": {
@@ -843,8 +843,8 @@
   "rsb": 15.6,
   "base_sd": 11.9,
   "gain": 0.96,
-  "fit": 1.13,
-  "nodes": 21,
+  "fit": 1.71,
+  "nodes": 17,
   "borrowed": null
  },
  "X": {
@@ -859,8 +859,8 @@
   "rsb": 26.0,
   "base_sd": 25.1,
   "gain": 8.31,
-  "fit": 1.3,
-  "nodes": 38,
+  "fit": 1.63,
+  "nodes": 33,
   "borrowed": "A A"
  },
  "x.sc": {
@@ -875,8 +875,8 @@
   "rsb": 25.5,
   "base_sd": 15.1,
   "gain": 1.78,
-  "fit": 2.49,
-  "nodes": 30,
+  "fit": 3.22,
+  "nodes": 29,
   "borrowed": "A.sc A.sc"
  },
  "Y": {
@@ -891,8 +891,8 @@
   "rsb": 0.9,
   "base_sd": 10.3,
   "gain": 2.52,
-  "fit": 2.27,
-  "nodes": 27,
+  "fit": 2.77,
+  "nodes": 23,
   "borrowed": "V V"
  },
  "y.sc": {
@@ -907,7 +907,7 @@
   "rsb": 18.6,
   "base_sd": 9.6,
   "gain": 2.19,
-  "fit": 1.43,
+  "fit": 1.69,
   "nodes": 21,
   "borrowed": null
  },
@@ -923,8 +923,8 @@
   "rsb": 17.8,
   "base_sd": 8.4,
   "gain": -1.57,
-  "fit": 1.37,
-  "nodes": 33,
+  "fit": 1.76,
+  "nodes": 25,
   "borrowed": "E E"
  },
  "a": {
@@ -939,7 +939,7 @@
   "rsb": 11.4,
   "base_sd": 6.8,
   "gain": 0.1,
-  "fit": 0.88,
+  "fit": 1.08,
   "nodes": 21,
   "borrowed": null
  },
@@ -955,8 +955,8 @@
   "rsb": -2.4,
   "base_sd": 9.2,
   "gain": -0.96,
-  "fit": 0.71,
-  "nodes": 30,
+  "fit": 0.92,
+  "nodes": 33,
   "borrowed": null
  },
  "ae": {
@@ -971,8 +971,8 @@
   "rsb": -1.7,
   "base_sd": 8.2,
   "gain": 0.08,
-  "fit": 0.68,
-  "nodes": 33,
+  "fit": 0.86,
+  "nodes": 32,
   "borrowed": null
  },
  "ampersand": {
@@ -987,8 +987,8 @@
   "rsb": 0.0,
   "base_sd": 5.8,
   "gain": -0.21,
-  "fit": 0.98,
-  "nodes": 31,
+  "fit": 1.03,
+  "nodes": 32,
   "borrowed": null
  },
  "b": {
@@ -1003,8 +1003,8 @@
   "rsb": 37.6,
   "base_sd": 6.6,
   "gain": -0.63,
-  "fit": 1.03,
-  "nodes": 19,
+  "fit": 1.33,
+  "nodes": 17,
   "borrowed": null
  },
  "c": {
@@ -1019,8 +1019,8 @@
   "rsb": -4.6,
   "base_sd": 8.4,
   "gain": -0.52,
-  "fit": 0.91,
-  "nodes": 11,
+  "fit": 0.98,
+  "nodes": 12,
   "borrowed": null
  },
  "c_t": {
@@ -1035,8 +1035,8 @@
   "rsb": 5.6,
   "base_sd": 7.1,
   "gain": -0.24,
-  "fit": 0.96,
-  "nodes": 32,
+  "fit": 1.09,
+  "nodes": 35,
   "borrowed": null
  },
  "colon": {
@@ -1056,7 +1056,7 @@
   "base_sd": 15.7,
   "gain": 0.05,
   "fit": 0.84,
-  "nodes": 6,
+  "nodes": 7,
   "borrowed": null
  },
  "d": {
@@ -1071,7 +1071,7 @@
   "rsb": 22.2,
   "base_sd": 8.1,
   "gain": -0.54,
-  "fit": 1.08,
+  "fit": 1.34,
   "nodes": 22,
   "borrowed": null
  },
@@ -1087,8 +1087,8 @@
   "rsb": 33.1,
   "base_sd": 6.0,
   "gain": -0.48,
-  "fit": 0.95,
-  "nodes": 31,
+  "fit": 1.16,
+  "nodes": 32,
   "borrowed": null
  },
  "dcroat": {
@@ -1103,8 +1103,8 @@
   "rsb": 0.1,
   "base_sd": 6.4,
   "gain": -1.19,
-  "fit": 1.06,
-  "nodes": 38,
+  "fit": 1.23,
+  "nodes": 37,
   "borrowed": null
  },
  "dotlessi": {
@@ -1119,8 +1119,8 @@
   "rsb": 22.2,
   "base_sd": 8.4,
   "gain": -0.8,
-  "fit": 1.03,
-  "nodes": 12,
+  "fit": 1.61,
+  "nodes": 11,
   "borrowed": null
  },
  "e": {
@@ -1135,8 +1135,8 @@
   "rsb": 4.6,
   "base_sd": 11.6,
   "gain": 1.01,
-  "fit": 0.9,
-  "nodes": 13,
+  "fit": 0.98,
+  "nodes": 12,
   "borrowed": null
  },
  "etilde": {
@@ -1151,8 +1151,8 @@
   "rsb": -2.9,
   "base_sd": 9.4,
   "gain": -0.3,
-  "fit": 0.78,
-  "nodes": 23,
+  "fit": 1.03,
+  "nodes": 22,
   "borrowed": null
  },
  "f": {
@@ -1167,7 +1167,7 @@
   "rsb": -108.7,
   "base_sd": 9.3,
   "gain": 0.24,
-  "fit": 0.87,
+  "fit": 1.1,
   "nodes": 21,
   "borrowed": null
  },
@@ -1183,8 +1183,8 @@
   "rsb": -112.1,
   "base_sd": 6.3,
   "gain": 1.9,
-  "fit": 0.96,
-  "nodes": 42,
+  "fit": 1.23,
+  "nodes": 40,
   "borrowed": null
  },
  "f_l": {
@@ -1199,7 +1199,7 @@
   "rsb": 28.9,
   "base_sd": 7.5,
   "gain": -1.19,
-  "fit": 0.94,
+  "fit": 1.21,
   "nodes": 37,
   "borrowed": null
  },
@@ -1215,8 +1215,8 @@
   "rsb": -5.4,
   "base_sd": 6.2,
   "gain": -0.12,
-  "fit": 1.01,
-  "nodes": 31,
+  "fit": 1.11,
+  "nodes": 30,
   "borrowed": null
  },
  "h": {
@@ -1231,8 +1231,8 @@
   "rsb": 28.6,
   "base_sd": 6.7,
   "gain": 0.05,
-  "fit": 1.14,
-  "nodes": 25,
+  "fit": 1.39,
+  "nodes": 22,
   "borrowed": null
  },
  "hyphen": {
@@ -1247,7 +1247,7 @@
   "rsb": 11.0,
   "base_sd": 11.5,
   "gain": 1.2,
-  "fit": 1.05,
+  "fit": 1.34,
   "nodes": 7,
   "borrowed": null
  },
@@ -1263,7 +1263,7 @@
   "rsb": 13.3,
   "base_sd": 9.0,
   "gain": 1.08,
-  "fit": 1.05,
+  "fit": 1.24,
   "nodes": 7,
   "borrowed": null
  },
@@ -1279,7 +1279,7 @@
   "rsb": 9.6,
   "base_sd": 8.3,
   "gain": 0.71,
-  "fit": 1.35,
+  "fit": 1.58,
   "nodes": 6,
   "borrowed": null
  },
@@ -1295,8 +1295,8 @@
   "rsb": 22.2,
   "base_sd": 9.6,
   "gain": 0.15,
-  "fit": 1.18,
-  "nodes": 16,
+  "fit": 1.81,
+  "nodes": 15,
   "borrowed": null
  },
  "itilde": {
@@ -1311,8 +1311,8 @@
   "rsb": 30.2,
   "base_sd": 6.6,
   "gain": -2.01,
-  "fit": 1.15,
-  "nodes": 21,
+  "fit": 1.37,
+  "nodes": 20,
   "borrowed": null
  },
  "ij": {
@@ -1327,8 +1327,8 @@
   "rsb": 30.6,
   "base_sd": 6.0,
   "gain": -0.21,
-  "fit": 0.97,
-  "nodes": 31,
+  "fit": 1.33,
+  "nodes": 32,
   "borrowed": null
  },
  "k": {
@@ -1343,8 +1343,8 @@
   "rsb": 8.4,
   "base_sd": 0.2,
   "gain": 1.45,
-  "fit": 1.93,
-  "nodes": 28,
+  "fit": 2.34,
+  "nodes": 26,
   "borrowed": "h x"
  },
  "l": {
@@ -1359,8 +1359,8 @@
   "rsb": 16.8,
   "base_sd": 6.0,
   "gain": -0.81,
-  "fit": 1.12,
-  "nodes": 14,
+  "fit": 1.52,
+  "nodes": 13,
   "borrowed": null
  },
  "l_er": {
@@ -1375,8 +1375,8 @@
   "rsb": -126.5,
   "base_sd": 7.9,
   "gain": -1.39,
-  "fit": 1.0,
-  "nodes": 28,
+  "fit": 1.21,
+  "nodes": 29,
   "borrowed": null
  },
  "longs": {
@@ -1391,7 +1391,7 @@
   "rsb": -125.0,
   "base_sd": 6.8,
   "gain": -0.33,
-  "fit": 1.0,
+  "fit": 1.29,
   "nodes": 18,
   "borrowed": null
  },
@@ -1407,7 +1407,7 @@
   "rsb": -124.0,
   "base_sd": 6.0,
   "gain": 0.33,
-  "fit": 1.06,
+  "fit": 1.33,
   "nodes": 33,
   "borrowed": null
  },
@@ -1423,8 +1423,8 @@
   "rsb": 1.3,
   "base_sd": 6.6,
   "gain": 0.64,
-  "fit": 0.99,
-  "nodes": 33,
+  "fit": 1.36,
+  "nodes": 34,
   "borrowed": null
  },
  "m": {
@@ -1439,8 +1439,8 @@
   "rsb": 33.1,
   "base_sd": 6.6,
   "gain": 0.53,
-  "fit": 1.11,
-  "nodes": 36,
+  "fit": 1.32,
+  "nodes": 37,
   "borrowed": null
  },
  "mtilde": {
@@ -1455,7 +1455,7 @@
   "rsb": 20.8,
   "base_sd": 8.0,
   "gain": 1.92,
-  "fit": 1.08,
+  "fit": 1.49,
   "nodes": 47,
   "borrowed": null
  },
@@ -1471,8 +1471,8 @@
   "rsb": 20.9,
   "base_sd": 6.4,
   "gain": -0.17,
-  "fit": 1.08,
-  "nodes": 24,
+  "fit": 1.37,
+  "nodes": 23,
   "borrowed": null
  },
  "ntilde": {
@@ -1487,8 +1487,8 @@
   "rsb": 20.2,
   "base_sd": 5.7,
   "gain": -0.47,
-  "fit": 0.85,
-  "nodes": 36,
+  "fit": 1.09,
+  "nodes": 35,
   "borrowed": null
  },
  "o": {
@@ -1519,8 +1519,8 @@
   "rsb": 39.4,
   "base_sd": 7.2,
   "gain": 0.25,
-  "fit": 0.87,
-  "nodes": 18,
+  "fit": 1.03,
+  "nodes": 17,
   "borrowed": null
  },
  "oe": {
@@ -1535,8 +1535,8 @@
   "rsb": 6.2,
   "base_sd": 5.0,
   "gain": 0.25,
-  "fit": 1.03,
-  "nodes": 23,
+  "fit": 1.08,
+  "nodes": 21,
   "borrowed": null
  },
  "p": {
@@ -1551,8 +1551,8 @@
   "rsb": 31.3,
   "base_sd": 5.7,
   "gain": -0.21,
-  "fit": 0.9,
-  "nodes": 22,
+  "fit": 1.2,
+  "nodes": 25,
   "borrowed": null
  },
  "per": {
@@ -1567,7 +1567,7 @@
   "rsb": 36.1,
   "base_sd": 6.1,
   "gain": -1.26,
-  "fit": 1.0,
+  "fit": 1.15,
   "nodes": 40,
   "borrowed": null
  },
@@ -1583,7 +1583,7 @@
   "rsb": 40.3,
   "base_sd": 6.8,
   "gain": -0.28,
-  "fit": 0.86,
+  "fit": 1.14,
   "nodes": 32,
   "borrowed": null
  },
@@ -1599,8 +1599,8 @@
   "rsb": 35.6,
   "base_sd": 5.9,
   "gain": 1.61,
-  "fit": 1.02,
-  "nodes": 36,
+  "fit": 1.31,
+  "nodes": 33,
   "borrowed": null
  },
  "parenleft": {
@@ -1615,8 +1615,8 @@
   "rsb": -10.1,
   "base_sd": 4.1,
   "gain": 2.61,
-  "fit": 1.56,
-  "nodes": 8,
+  "fit": 1.86,
+  "nodes": 9,
   "borrowed": null
  },
  "parenright": {
@@ -1631,8 +1631,8 @@
   "rsb": 35.2,
   "base_sd": 8.0,
   "gain": -1.05,
-  "fit": 1.35,
-  "nodes": 10,
+  "fit": 1.88,
+  "nodes": 11,
   "borrowed": null
  },
  "period": {
@@ -1663,7 +1663,7 @@
   "rsb": 5.5,
   "base_sd": 6.7,
   "gain": 0.09,
-  "fit": 1.04,
+  "fit": 1.21,
   "nodes": 20,
   "borrowed": null
  },
@@ -1679,8 +1679,8 @@
   "rsb": -1.5,
   "base_sd": 7.9,
   "gain": -0.31,
-  "fit": 0.94,
-  "nodes": 29,
+  "fit": 1.15,
+  "nodes": 28,
   "borrowed": null
  },
  "qtilde": {
@@ -1695,8 +1695,8 @@
   "rsb": 20.0,
   "base_sd": 5.9,
   "gain": -0.19,
-  "fit": 0.98,
-  "nodes": 34,
+  "fit": 1.31,
+  "nodes": 33,
   "borrowed": null
  },
  "quod": {
@@ -1711,8 +1711,8 @@
   "rsb": 9.6,
   "base_sd": 5.3,
   "gain": -0.2,
-  "fit": 1.08,
-  "nodes": 40,
+  "fit": 1.25,
+  "nodes": 37,
   "borrowed": null
  },
  "que": {
@@ -1727,8 +1727,8 @@
   "rsb": 34.2,
   "base_sd": 5.9,
   "gain": 1.13,
-  "fit": 0.98,
-  "nodes": 39,
+  "fit": 1.23,
+  "nodes": 38,
   "borrowed": null
  },
  "que.alt": {
@@ -1743,7 +1743,7 @@
   "rsb": 33.9,
   "base_sd": 12.3,
   "gain": 0.86,
-  "fit": 0.99,
+  "fit": 1.21,
   "nodes": 39,
   "borrowed": null
  },
@@ -1759,7 +1759,7 @@
   "rsb": 38.2,
   "base_sd": 9.5,
   "gain": 0.7,
-  "fit": 0.94,
+  "fit": 1.22,
   "nodes": 55,
   "borrowed": null
  },
@@ -1775,8 +1775,8 @@
   "rsb": -7.4,
   "base_sd": 5.1,
   "gain": 1.79,
-  "fit": 1.14,
-  "nodes": 22,
+  "fit": 1.22,
+  "nodes": 23,
   "borrowed": null
  },
  "r": {
@@ -1791,8 +1791,8 @@
   "rsb": -1.3,
   "base_sd": 6.4,
   "gain": -0.67,
-  "fit": 0.9,
-  "nodes": 18,
+  "fit": 0.91,
+  "nodes": 19,
   "borrowed": null
  },
  "rum": {
@@ -1807,8 +1807,8 @@
   "rsb": 0.4,
   "base_sd": 5.6,
   "gain": -0.61,
-  "fit": 0.9,
-  "nodes": 35,
+  "fit": 1.17,
+  "nodes": 33,
   "borrowed": null
  },
  "s": {
@@ -1823,7 +1823,7 @@
   "rsb": 11.2,
   "base_sd": 9.7,
   "gain": 0.05,
-  "fit": 0.87,
+  "fit": 1.07,
   "nodes": 16,
   "borrowed": null
  },
@@ -1839,7 +1839,7 @@
   "rsb": 33.0,
   "base_sd": 0.0,
   "gain": -0.31,
-  "fit": 0.84,
+  "fit": 0.95,
   "nodes": 14,
   "borrowed": "comma comma"
  },
@@ -1855,7 +1855,7 @@
   "rsb": 14.1,
   "base_sd": 10.8,
   "gain": 0.66,
-  "fit": 1.31,
+  "fit": 1.61,
   "nodes": 7,
   "borrowed": null
  },
@@ -1871,8 +1871,8 @@
   "rsb": 15.6,
   "base_sd": 16.0,
   "gain": 1.05,
-  "fit": 1.13,
-  "nodes": 7,
+  "fit": 1.49,
+  "nodes": 6,
   "borrowed": null
  },
  "t": {
@@ -1887,8 +1887,8 @@
   "rsb": -2.2,
   "base_sd": 9.9,
   "gain": -0.18,
-  "fit": 0.94,
-  "nodes": 15,
+  "fit": 1.24,
+  "nodes": 14,
   "borrowed": null
  },
  "tur": {
@@ -1903,7 +1903,7 @@
   "rsb": -7.9,
   "base_sd": 9.7,
   "gain": 0.1,
-  "fit": 0.95,
+  "fit": 1.13,
   "nodes": 29,
   "borrowed": null
  },
@@ -1919,7 +1919,7 @@
   "rsb": 18.0,
   "base_sd": 8.2,
   "gain": -0.74,
-  "fit": 1.11,
+  "fit": 1.32,
   "nodes": 20,
   "borrowed": null
  },
@@ -1935,8 +1935,8 @@
   "rsb": 17.4,
   "base_sd": 7.1,
   "gain": 0.35,
-  "fit": 1.11,
-  "nodes": 29,
+  "fit": 1.32,
+  "nodes": 27,
   "borrowed": null
  },
  "us": {
@@ -1951,8 +1951,8 @@
   "rsb": -0.2,
   "base_sd": 19.6,
   "gain": -0.06,
-  "fit": 0.97,
-  "nodes": 14,
+  "fit": 0.95,
+  "nodes": 13,
   "borrowed": null
  },
  "ver": {
@@ -1967,8 +1967,8 @@
   "rsb": 23.4,
   "base_sd": 4.7,
   "gain": -0.75,
-  "fit": 1.68,
-  "nodes": 36,
+  "fit": 2.36,
+  "nodes": 33,
   "borrowed": null
  },
  "x": {
@@ -1983,8 +1983,8 @@
   "rsb": 8.4,
   "base_sd": 5.4,
   "gain": -0.0,
-  "fit": 0.86,
-  "nodes": 30,
+  "fit": 1.09,
+  "nodes": 32,
   "borrowed": null
  },
  "y": {
@@ -1999,7 +1999,7 @@
   "rsb": 7.2,
   "base_sd": 5.6,
   "gain": 0.2,
-  "fit": 1.07,
+  "fit": 1.36,
   "nodes": 23,
   "borrowed": null
  },
@@ -2015,8 +2015,8 @@
   "rsb": -3.4,
   "base_sd": 5.4,
   "gain": -0.24,
-  "fit": 1.14,
-  "nodes": 26,
+  "fit": 1.44,
+  "nodes": 24,
   "borrowed": null
  },
  "space": {
@@ -2035,11 +2035,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.3,
-  "nodes": 5,
+  "fit": 1.7,
+  "nodes": 6,
   "shift": [
    -366.7,
-   89.6
+   91.6
   ]
  },
  "acutecomb.e": {
@@ -2053,11 +2053,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 0.93,
+  "fit": 1.28,
   "nodes": 5,
   "shift": [
    -296.2,
-   109.4
+   111.4
   ]
  },
  "acutecomb.i": {
@@ -2071,11 +2071,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.55,
+  "fit": 1.78,
   "nodes": 4,
   "shift": [
    -251.6,
-   119.3
+   121.3
   ]
  },
  "acutecomb.o": {
@@ -2089,11 +2089,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.23,
-  "nodes": 7,
+  "fit": 1.52,
+  "nodes": 6,
   "shift": [
    -314.1,
-   113.4
+   115.4
   ]
  },
  "acutecomb.u": {
@@ -2111,7 +2111,7 @@
   "nodes": 5,
   "shift": [
    -321.0,
-   99.5
+   101.5
   ]
  },
  "acutecomb": {
@@ -2125,11 +2125,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.29,
+  "fit": 1.49,
   "nodes": 6,
   "shift": [
    -310.1,
-   95.5
+   97.5
   ]
  },
  "acutecomb.w": {
@@ -2143,11 +2143,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.18,
-  "nodes": 6,
+  "fit": 1.36,
+  "nodes": 5,
   "shift": [
    -378.6,
-   103.5
+   105.5
   ]
  },
  "gravecomb.a": {
@@ -2161,11 +2161,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 0.99,
+  "fit": 1.35,
   "nodes": 5,
   "shift": [
    -361.7,
-   105.5
+   107.5
   ]
  },
  "gravecomb.e": {
@@ -2179,11 +2179,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.02,
+  "fit": 1.18,
   "nodes": 5,
   "shift": [
    -306.2,
-   101.5
+   103.5
   ]
  },
  "gravecomb.i": {
@@ -2197,11 +2197,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.09,
-  "nodes": 4,
+  "fit": 1.3,
+  "nodes": 6,
   "shift": [
    -262.5,
-   71.7
+   73.7
   ]
  },
  "gravecomb.o": {
@@ -2215,11 +2215,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.16,
+  "fit": 1.33,
   "nodes": 5,
   "shift": [
    -310.1,
-   115.4
+   117.4
   ]
  },
  "gravecomb.u": {
@@ -2233,11 +2233,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.02,
-  "nodes": 5,
+  "fit": 1.16,
+  "nodes": 4,
   "shift": [
    -313.1,
-   71.7
+   73.7
   ]
  },
  "gravecomb": {
@@ -2251,11 +2251,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.04,
+  "fit": 1.23,
   "nodes": 5,
   "shift": [
    -305.2,
-   89.6
+   91.6
   ]
  },
  "gravecomb.w": {
@@ -2269,11 +2269,11 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 0.99,
-  "nodes": 7,
+  "fit": 1.37,
+  "nodes": 6,
   "shift": [
    -380.6,
-   101.5
+   103.5
   ]
  },
  "dasiacomb": {
@@ -2291,7 +2291,7 @@
   "nodes": 8,
   "shift": [
    -358.7,
-   95.5
+   97.5
   ]
  },
  "psilicomb": {
@@ -2309,7 +2309,7 @@
   "nodes": 8,
   "shift": [
    -337.9,
-   101.5
+   103.5
   ]
  },
  "dasiacomb.w": {
@@ -2327,7 +2327,7 @@
   "nodes": 8,
   "shift": [
    -394.4,
-   105.5
+   107.5
   ]
  },
  "psilicomb.o": {
@@ -2345,7 +2345,7 @@
   "nodes": 7,
   "shift": [
    -316.1,
-   115.4
+   117.4
   ]
  },
  "perispomenicomb": {
@@ -2363,7 +2363,7 @@
   "nodes": 11,
   "shift": [
    -375.6,
-   85.6
+   87.6
   ]
  },
  "dieresiscomb": {
@@ -2381,7 +2381,7 @@
   "nodes": 7,
   "shift": [
    -307.1,
-   106.0
+   108.0
   ]
  },
  "mu": {
@@ -2395,10 +2395,10 @@
   "right": 0,
   "base_sd": 0.0,
   "gain": 0.0,
-  "fit": 1.06,
+  "fit": 1.19,
   "nodes": 19,
   "shift": [
-   20.7,
+   21.7,
    0.0
   ]
  },

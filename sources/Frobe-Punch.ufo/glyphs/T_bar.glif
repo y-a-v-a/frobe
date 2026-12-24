@@ -4,7 +4,7 @@
   <unicode hex="0166"/>
   <outline>
     <component base="T"/>
-    <component base="hyphen.mid" xScale="0.844" xyScale="-0.536" yxScale="0.536" yScale="0.844" xOffset="73" yOffset="285"/>
+    <component base="hyphen.mid" xScale="0.845" xyScale="-0.535" yxScale="0.535" yScale="0.845" xOffset="72" yOffset="284"/>
   </outline>
   <lib>
     <dict>

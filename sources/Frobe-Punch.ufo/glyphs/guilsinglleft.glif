@@ -3,8 +3,8 @@
   <advance width="200"/>
   <unicode hex="2039"/>
   <outline>
-    <component base="acutecomb.i" xOffset="251" yOffset="-324"/>
-    <component base="gravecomb.i" xOffset="261" yOffset="-483"/>
+    <component base="acutecomb.i" xOffset="253" yOffset="-325"/>
+    <component base="gravecomb.i" xOffset="260" yOffset="-485"/>
   </outline>
   <lib>
     <dict>
