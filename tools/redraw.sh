@@ -1,5 +1,5 @@
 #!/bin/sh
-# from averaged sorts to fonts, both cuts (two minutes or so)
+# from averaged sorts to fonts, both cuts (eight minutes or so)
 set -e
 cd "$(dirname "$0")/.."
 export OPENBLAS_NUM_THREADS=1 PYTHONPATH=tools/measure:tools/draw:tools/site
@@ -14,4 +14,4 @@ python3 tools/draw/build.py
 [ -f research/castings.json ] || python3 tools/measure/castings.py
 [ -f research/cases.json ] || python3 tools/measure/cases.py
 python3 tools/site/web_data.py
-python3 tools/measure/verify.py 8 14 34 190 262
+for c in OG Punch; do CUT=$c python3 tools/measure/verify.py 8 14 34 190 262; done
