@@ -2718,6 +2718,26 @@
   "status": "supplement",
   "note": "L and a raised period"
  },
+ "U.alt": {
+  "status": "supplement",
+  "note": "the u, 1.55 times as large, thinned to the weight of a capital (Basel, 1569)"
+ },
+ "J.alt": {
+  "status": "supplement",
+  "note": "the I with half its head, the long s upside down for a tail (Basel, 1569)"
+ },
+ "j.sc.alt": {
+  "status": "supplement",
+  "note": "the J of its own, scaled to 0.69 with its weight restored"
+ },
+ "u.sc.alt": {
+  "status": "supplement",
+  "note": "the u: it already has the height and the weight"
+ },
+ "IJ.alt": {
+  "status": "supplement",
+  "note": "I and the J of its own"
+ },
  "Agrave": {
   "status": "supplement",
   "note": "A and gravecomb.a"
@@ -3450,6 +3470,22 @@
   "status": "supplement",
   "note": "t and dotaccentcomb"
  },
+ "Ugrave.alt": {
+  "status": "supplement",
+  "note": "U.alt and gravecomb.u"
+ },
+ "Uacute.alt": {
+  "status": "supplement",
+  "note": "U.alt and acutecomb.u"
+ },
+ "Ucircumflex.alt": {
+  "status": "supplement",
+  "note": "U.alt and circumflexcomb"
+ },
+ "Udieresis.alt": {
+  "status": "supplement",
+  "note": "U.alt and dieresiscomb"
+ },
  "agrave.sc": {
   "status": "supplement",
   "note": "a.sc and gravecomb.a"
@@ -3538,17 +3574,33 @@
   "status": "supplement",
   "note": "u.sc and gravecomb.u"
  },
+ "ugrave.sc.alt": {
+  "status": "supplement",
+  "note": "u.sc.alt and gravecomb.u"
+ },
  "uacute.sc": {
   "status": "supplement",
   "note": "u.sc and acutecomb.u"
+ },
+ "uacute.sc.alt": {
+  "status": "supplement",
+  "note": "u.sc.alt and acutecomb.u"
  },
  "ucircumflex.sc": {
   "status": "supplement",
   "note": "u.sc and circumflexcomb"
  },
+ "ucircumflex.sc.alt": {
+  "status": "supplement",
+  "note": "u.sc.alt and circumflexcomb"
+ },
  "udieresis.sc": {
   "status": "supplement",
   "note": "u.sc and dieresiscomb"
+ },
+ "udieresis.sc.alt": {
+  "status": "supplement",
+  "note": "u.sc.alt and dieresiscomb"
  },
  "yacute.sc": {
   "status": "supplement",
@@ -3646,9 +3698,17 @@
   "status": "supplement",
   "note": "i.sc and ogonekcomb"
  },
+ "Jcircumflex.alt": {
+  "status": "supplement",
+  "note": "J.alt and circumflexcomb"
+ },
  "jcircumflex.sc": {
   "status": "supplement",
   "note": "j.sc and circumflexcomb"
+ },
+ "jcircumflex.sc.alt": {
+  "status": "supplement",
+  "note": "j.sc.alt and circumflexcomb"
  },
  "kcommaaccent.sc": {
   "status": "supplement",
@@ -3726,29 +3786,77 @@
   "status": "supplement",
   "note": "t.sc and caroncomb"
  },
+ "Utilde.alt": {
+  "status": "supplement",
+  "note": "U.alt and tildecomb"
+ },
  "utilde.sc": {
   "status": "supplement",
   "note": "u.sc and tildecomb"
+ },
+ "utilde.sc.alt": {
+  "status": "supplement",
+  "note": "u.sc.alt and tildecomb"
+ },
+ "Umacron.alt": {
+  "status": "supplement",
+  "note": "U.alt and macroncomb"
  },
  "umacron.sc": {
   "status": "supplement",
   "note": "u.sc and macroncomb"
  },
+ "umacron.sc.alt": {
+  "status": "supplement",
+  "note": "u.sc.alt and macroncomb"
+ },
+ "Ubreve.alt": {
+  "status": "supplement",
+  "note": "U.alt and brevecomb"
+ },
  "ubreve.sc": {
   "status": "supplement",
   "note": "u.sc and brevecomb"
+ },
+ "ubreve.sc.alt": {
+  "status": "supplement",
+  "note": "u.sc.alt and brevecomb"
+ },
+ "Uring.alt": {
+  "status": "supplement",
+  "note": "U.alt and ringcomb"
  },
  "uring.sc": {
   "status": "supplement",
   "note": "u.sc and ringcomb"
  },
+ "uring.sc.alt": {
+  "status": "supplement",
+  "note": "u.sc.alt and ringcomb"
+ },
+ "Uhungarumlaut.alt": {
+  "status": "supplement",
+  "note": "U.alt and hungarumlautcomb"
+ },
  "uhungarumlaut.sc": {
   "status": "supplement",
   "note": "u.sc and hungarumlautcomb"
  },
+ "uhungarumlaut.sc.alt": {
+  "status": "supplement",
+  "note": "u.sc.alt and hungarumlautcomb"
+ },
+ "Uogonek.alt": {
+  "status": "supplement",
+  "note": "U.alt and ogonekcomb"
+ },
  "uogonek.sc": {
   "status": "supplement",
   "note": "u.sc and ogonekcomb"
+ },
+ "uogonek.sc.alt": {
+  "status": "supplement",
+  "note": "u.sc.alt and ogonekcomb"
  },
  "wcircumflex.sc": {
   "status": "supplement",

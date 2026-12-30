@@ -222,6 +222,11 @@ def through(P, N, A, B):
     return out
 
 
+def weight(P, N, A, B, k=1.):
+    """How thick is the stroke at each point of an edge, as a part of STEM and at most 1; evened out along the edge."""
+    w = np.minimum(through(P, N, A, B) / k, STEM); m = len(w); g = min(8., m / 6); x = np.arange(-m, m + 1); return np.convolve(np.pad(w, m, mode='edge'), np.exp(-.5 * (x / g) ** 2) / np.exp(-.5 * (x / g) ** 2).sum(), 'same')[m:-m] / STEM
+
+
 def past(Q, c, d, near=26.):
     """Q without the first points that lie before the corner c, seen along d."""
     s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]); k = np.where((s < min(near, s[-1] * .6)) & ((Q - c) @ d < 2.5))[0]; return Q[k[-1] + 1:] if len(k) else Q
@@ -285,9 +290,10 @@ def swell(F, d):
     o = pyclipper.PyclipperOffset(2.2); o.AddPaths([np.round(x * 256).astype(int).tolist() for x in F], pyclipper.JT_MITER, pyclipper.ET_CLOSEDPOLYGON); return [np.array(p, float) / 256 for p in o.Execute(d * 256)]
 
 
-def outline(cs, dx=0., dy=0., thin=0., n=360, k=1., name=None):
+def outline(cs, dx=0., dy=0., thin=0., n=360, k=1., name=None, lean=0.):
     """Contours of an averaged print -> what the metal may have looked like, as nodes, moved by dx, dy; and how far a print of it would be from the average.
-    thin: extra ink to take off (or, below zero, to give back). k: the image was scaled by k, and its rounding with it."""
+    thin: extra ink to take off (or, below zero, to give back). k: the image was scaled by k, and its rounding with it.
+    lean: ink to take off as well, in proportion to the stroke."""
     if sum(area(c) for c in cs) < 0: cs = [c[::-1] for c in cs]
     if k != 1:                                                               # a scaled piece: sharpen it at full size, then give back the weight it lost, then scale
         N, off = outline([c / k for c in cs], 0, 0, 0, n); X = sorted(swell([flat(q) for q in N], (INK - thin) / k - INK), key=lambda x: -abs(area(x))); m = lambda q: (q[0] * k + dx, q[1] * k + dy)
@@ -299,5 +305,5 @@ def outline(cs, dx=0., dy=0., thin=0., n=360, k=1., name=None):
     F = [flat(draw(x, **rule)) for x in X]; A = [resample(x, 3.) for x in F]; P = np.vstack([resample(smooth(resample(c, 2.), 1.2), 3.) for c in cs])
     off = (field(P, np.vstack(A), np.vstack([np.roll(a, -1, 0) for a in A]), sig)[0] - .5) * sig * (2 * np.pi) ** .5
     a = np.vstack(X); b = np.vstack([np.roll(x, -1, 0) for x in X])
-    def ink(P, N): w = np.minimum(through(P, N, a, b) / k, STEM); m = len(w); g = min(8., m / 6); return np.maximum(INK * np.convolve(np.pad(w, m, mode='edge'), np.exp(-.5 * (np.arange(-m, m + 1) / g) ** 2) / np.exp(-.5 * (np.arange(-m, m + 1) / g) ** 2).sum(), 'same')[m:-m] / STEM, .3 * INK) + thin
+    ink = lambda P, N: np.maximum((INK + lean) * weight(P, N, a, b, k), .3 * INK) + thin
     move = lambda q: (q[0] + dx, q[1] + dy); return [[(move(a), move(b), move(c), *w) for a, b, c, *w in draw(x, ink, **rule)] for x in X], float(np.sqrt((off ** 2).mean()))
