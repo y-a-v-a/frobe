@@ -104,6 +104,8 @@
     <string>I_.glif</string>
     <key>IJ</key>
     <string>I_J_.glif</string>
+    <key>IJ.alt</key>
+    <string>I_J_.alt.glif</string>
     <key>Iacute</key>
     <string>I_acute.glif</string>
     <key>Ibreve</key>
@@ -124,8 +126,12 @@
     <string>I_tilde.glif</string>
     <key>J</key>
     <string>J_.glif</string>
+    <key>J.alt</key>
+    <string>J_.alt.glif</string>
     <key>Jcircumflex</key>
     <string>J_circumflex.glif</string>
+    <key>Jcircumflex.alt</key>
+    <string>J_circumflex.alt.glif</string>
     <key>K</key>
     <string>K_.glif</string>
     <key>Kcommaaccent</key>
@@ -224,26 +230,48 @@
     <string>T_horn.glif</string>
     <key>U</key>
     <string>U_.glif</string>
+    <key>U.alt</key>
+    <string>U_.alt.glif</string>
     <key>Uacute</key>
     <string>U_acute.glif</string>
+    <key>Uacute.alt</key>
+    <string>U_acute.alt.glif</string>
     <key>Ubreve</key>
     <string>U_breve.glif</string>
+    <key>Ubreve.alt</key>
+    <string>U_breve.alt.glif</string>
     <key>Ucircumflex</key>
     <string>U_circumflex.glif</string>
+    <key>Ucircumflex.alt</key>
+    <string>U_circumflex.alt.glif</string>
     <key>Udieresis</key>
     <string>U_dieresis.glif</string>
+    <key>Udieresis.alt</key>
+    <string>U_dieresis.alt.glif</string>
     <key>Ugrave</key>
     <string>U_grave.glif</string>
+    <key>Ugrave.alt</key>
+    <string>U_grave.alt.glif</string>
     <key>Uhungarumlaut</key>
     <string>U_hungarumlaut.glif</string>
+    <key>Uhungarumlaut.alt</key>
+    <string>U_hungarumlaut.alt.glif</string>
     <key>Umacron</key>
     <string>U_macron.glif</string>
+    <key>Umacron.alt</key>
+    <string>U_macron.alt.glif</string>
     <key>Uogonek</key>
     <string>U_ogonek.glif</string>
+    <key>Uogonek.alt</key>
+    <string>U_ogonek.alt.glif</string>
     <key>Uring</key>
     <string>U_ring.glif</string>
+    <key>Uring.alt</key>
+    <string>U_ring.alt.glif</string>
     <key>Utilde</key>
     <string>U_tilde.glif</string>
+    <key>Utilde.alt</key>
+    <string>U_tilde.alt.glif</string>
     <key>V</key>
     <string>V_.glif</string>
     <key>W</key>
@@ -670,10 +698,14 @@
     <string>j.glif</string>
     <key>j.sc</key>
     <string>j.sc.glif</string>
+    <key>j.sc.alt</key>
+    <string>j.sc.alt.glif</string>
     <key>jcircumflex</key>
     <string>jcircumflex.glif</string>
     <key>jcircumflex.sc</key>
     <string>jcircumflex.sc.glif</string>
+    <key>jcircumflex.sc.alt</key>
+    <string>jcircumflex.sc.alt.glif</string>
     <key>k</key>
     <string>k.glif</string>
     <key>k.sc</key>
@@ -1016,34 +1048,50 @@
     <string>u.glif</string>
     <key>u.sc</key>
     <string>u.sc.glif</string>
+    <key>u.sc.alt</key>
+    <string>u.sc.alt.glif</string>
     <key>uacute</key>
     <string>uacute.glif</string>
     <key>uacute.sc</key>
     <string>uacute.sc.glif</string>
+    <key>uacute.sc.alt</key>
+    <string>uacute.sc.alt.glif</string>
     <key>ubreve</key>
     <string>ubreve.glif</string>
     <key>ubreve.sc</key>
     <string>ubreve.sc.glif</string>
+    <key>ubreve.sc.alt</key>
+    <string>ubreve.sc.alt.glif</string>
     <key>ucircumflex</key>
     <string>ucircumflex.glif</string>
     <key>ucircumflex.sc</key>
     <string>ucircumflex.sc.glif</string>
+    <key>ucircumflex.sc.alt</key>
+    <string>ucircumflex.sc.alt.glif</string>
     <key>udieresis</key>
     <string>udieresis.glif</string>
     <key>udieresis.sc</key>
     <string>udieresis.sc.glif</string>
+    <key>udieresis.sc.alt</key>
+    <string>udieresis.sc.alt.glif</string>
     <key>ugrave</key>
     <string>ugrave.glif</string>
     <key>ugrave.sc</key>
     <string>ugrave.sc.glif</string>
+    <key>ugrave.sc.alt</key>
+    <string>ugrave.sc.alt.glif</string>
     <key>uhungarumlaut</key>
     <string>uhungarumlaut.glif</string>
     <key>uhungarumlaut.sc</key>
     <string>uhungarumlaut.sc.glif</string>
+    <key>uhungarumlaut.sc.alt</key>
+    <string>uhungarumlaut.sc.alt.glif</string>
     <key>umacron</key>
     <string>umacron.glif</string>
     <key>umacron.sc</key>
     <string>umacron.sc.glif</string>
+    <key>umacron.sc.alt</key>
+    <string>umacron.sc.alt.glif</string>
     <key>underscore</key>
     <string>underscore.glif</string>
     <key>uni1E9E</key>
@@ -1052,18 +1100,24 @@
     <string>uogonek.glif</string>
     <key>uogonek.sc</key>
     <string>uogonek.sc.glif</string>
+    <key>uogonek.sc.alt</key>
+    <string>uogonek.sc.alt.glif</string>
     <key>urcomb</key>
     <string>urcomb.glif</string>
     <key>uring</key>
     <string>uring.glif</string>
     <key>uring.sc</key>
     <string>uring.sc.glif</string>
+    <key>uring.sc.alt</key>
+    <string>uring.sc.alt.glif</string>
     <key>us</key>
     <string>us.glif</string>
     <key>utilde</key>
     <string>utilde.glif</string>
     <key>utilde.sc</key>
     <string>utilde.sc.glif</string>
+    <key>utilde.sc.alt</key>
+    <string>utilde.sc.alt.glif</string>
     <key>v</key>
     <string>v.glif</string>
     <key>v.sc</key>

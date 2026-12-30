@@ -122,7 +122,7 @@ def extrema(P, T, min_run=10.):
 def fit(poly, tol=1.6, lam=1.0, pre=1.6, tan=2.2, cand_step=2, thin=0.):
     """Closed polyline -> list of (P0, C1, C2) nodes; next node's P0 closes the segment."""
     P = resample(poly); n = len(P); P = smooth(P, min(pre, n / 24)); T = tangents(P, min(tan, n / 30))
-    if thin: P = P + thin * np.stack([-T[:, 1], T[:, 0]], 1); T = tangents(P, min(tan, n / 30))    # ink lies left of the contour: move inwards by `thin`
+    if thin: N = np.stack([-T[:, 1], T[:, 0]], 1); P = P + (thin(P, N) if callable(thin) else thin) * N; T = tangents(P, min(tan, n / 30))    # ink lies left of the contour: move inwards by `thin`
     ex = extrema(P, T, min_run=max(5., 0.0)); forced = {}
     for i, ax in ex:
         forced[i] = ax

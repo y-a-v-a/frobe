@@ -16,6 +16,7 @@ NAME = {ACUTE: 'acute', GRAVE: 'grave', CIRC: 'circumflex', TILDE: 'tilde', MACR
 COMB = {m: n + 'comb' for m, n in NAME.items()}
 LETTERS = [chr(c) for c in (*range(0xC0, 0x180), *range(0x218, 0x21C), 0x1E80, 0x1E81, 0x1E82, 0x1E83, 0x1E84, 0x1E85, 0x1EBC, 0x1EBD, 0x1EF2, 0x1EF3, *(c + d for c in (0x1E02, 0x1E0A, 0x1E1E, 0x1E40, 0x1E56, 0x1E60, 0x1E6A) for d in (0, 1)))]
 SIBLING = {'a': 'a', 'e': 'e', 'i': 'i', 'o': 'o', 'u': 'u', 'y': 'u', 'w': 'w'}
+LEAN = 12.4                                                                 # what the stems of the u lose on either side before it is enlarged to a U: then they are as wide as those of H and I
 CAPITAL_GAP = 42                                                            # above capitals nothing can be measured: Greek capitals carry their accents in front. As close as over eta, the closest
 
 
@@ -92,21 +93,22 @@ def marks(c):
 def accented(c):
     """Letter + mark for every character of LETTERS that Unicode takes apart into the two, and the same over the heading capitals."""
     made = {}; P = c.place
-    def one(name, uni, base, m, small=False):
+    def one(name, uni, base, m, small=False, alt=''):
         low = base.islower() and not small; l = base.lower(); sib = SIBLING.get(l); mk = COMB[m]; b0 = {'i': 'dotlessi', 'j': 'dotlessj'}.get(base, base) if low and m < COMMA else base
         if small: b0 = l + '.sc'
+        b0 += alt
         if m in (ACUTE, GRAVE) and sib: mk = f'{mk}.{sib}'
-        b = c.box(b0); w = c.f[b0].width; mid = (b.xMin + b.xMax) / 2; note = f'{b0} and {mk}'
+        b = c.box(b0); w = c.f[b0].width; mid = b.xMax - {'J.alt': 91, 'j.sc.alt': 67}.get(b0, (b.xMax - b.xMin) / 2); note = f'{b0} and {mk}'
         if m == CARON and base in 'dtlL' and not small:                       # Czech and Slovak printers use a comma beside tall letters
             q = c.box('quoteright'); x = {'d': b.xMax + 14, 't': b.xMax - 26, 'l': b.xMax + 10, 'L': b.xMin + 300}[base]; y = {'t': -40}.get(base, 0); c.put(name, uni, f'{b0} and a raised comma', w + {'d': 100, 't': 60, 'l': 120, 'L': 0}[base], [b0, ('quoteright', round(x - q.xMin), y)]); return
         if m == CEDILLA and l in 'gklnr': m, mk = (TURNED, COMB[TURNED]) if base == 'g' and not small else (COMMA, COMB[COMMA]); note = f'{b0} and a comma'   # Latvian: Unicode calls it a cedilla, readers a comma
         if m in (COMMA, CEDILLA, OGONEK):
             q = c.box(mk); foot = lambda x0, x1: min(y for k in c.f[b0].contours for y in [z.y for z in k.points if x0 <= z.x <= x1] or [0]); x = mid + {'t': 20, 'T': 0, 'r': -45, 'R': 0}.get(base, 0); y = 0
-            if m == OGONEK: x = b.xMax - {'a': 80, 'e': 130, 'i': 80, 'u': 60, 'A': 110, 'E': 110, 'I': 100, 'U': 370}.get(base if not small else l.upper(), 80) + (q.xMax - q.xMin) / 2 - 40
+            if m == OGONEK: x = b.xMax - {'a': 80, 'e': 130, 'i': 80, 'u': 60, 'A': 110, 'E': 110, 'I': 100, 'U': 90 if alt else 370}.get(base if not small else l.upper(), 80) + (q.xMax - q.xMin) / 2 - 40
             c.put(name, uni, note, w, [b0, (mk, round(x - AT), y)]); return
         info = P.get(mk, P['dieresiscomb'] if m == DIER else None); off = info['off'] if info and m in (ACUTE, GRAVE) else 0; q = c.box(mk); xh = c.box('x').yMax; rise = q.yMin - xh                                  # his distance above the letter
         if m == TILDE: off, rise = -10, 125
-        y = b.yMax + (rise if low and b.yMax < 520 else min(rise, CAPITAL_GAP + (22 if m in (TILDE, MACRON) else 0))); x = mid + (off if low else off * .6); x += {'L': -120, 'l.sc': -80, 'd': 60, 'h': -90, 'b': -100, 'J': 0}.get(b0, 0)
+        y = b.yMax + (rise if low and b.yMax < 520 else min(rise, CAPITAL_GAP + (22 if m in (TILDE, MACRON) else 0))); x = mid + (off if low else off * .6); x += {'L': -120, 'l.sc': -80, 'd': 60, 'h': -90, 'b': -100}.get(b0, 0)
         c.put(name, uni, note, w, [b0, (mk, round(x - (q.xMin + q.xMax) / 2), round(y - q.yMin))])
     for ch in LETTERS:
         d = unicodedata.normalize('NFD', ch)
@@ -116,6 +118,7 @@ def accented(c):
         one(name, ord(ch), base, m); made[ch] = (name, base, m)
     for ch, (name, base, m) in list(made.items()):
         if ch.islower(): one(name + '.sc', None, base, m, small=True)
+        if base in 'jJuU': one(name + ('.sc.alt' if ch.islower() else '.alt'), None, base, m, small=ch.islower(), alt='.alt')
     return made
 
 
@@ -146,6 +149,33 @@ def letters(c):
     stem = 175; to_glyph(c.glyph('Thorn', 0xDE, 'the I with the bowl of the P, lowered', w('P') - 10), join([('I', (0, 0)), ('P', (20, -165), lambda x, y: np.minimum(x - stem + 40, y - 290))], w('P')))
     put('eth', 0xF0, 'o, a steep hyphen turned to the left, a short one across', w('o'), ['o', st('slash', 122, X('o') + 5, 470), st('hyphen', 20, X('o') + 10, 545)])
     put('periodcentered', [0xB7, 0x2219], 'a raised period', w('period'), [('period', 0, 150)]); p = w('period'); put('ldot', 0x140, 'l and a raised period', w('l') + p - 30, ['l', ('period', w('l') - 20, 240)]); put('Ldot', 0x13F, 'L and a raised period', w('L'), ['L', ('period', 270, 260)])
+
+
+# ---- J and U as letters of their own. Froben has neither; his grandson's shop has both in 1569 (PROGRESS.md, 19). Only behind ss07 and salt ----
+STEP = lambda z: (lambda q: q * q * (3 - 2 * q))(np.clip(z, 0, 1))
+
+
+def hooked(tip, k, mid=230., wide=160.):
+    """The I with the left half of its head, its stem fading around `mid` into the long s, turned upside down and scaled by k, its hook reaching down to `tip`.
+    That is what the J of 1569 looks like: a serif on the left, and a foot that swings to the left and ends in a drop."""
+    I, s = Sort('I'), Sort('longs'); H, W = int((R.UP + R.DOWN) * AOS), int((460 / U + 2 * ALEAD) * AOS); q = AOS / U; C = np.array([[q, 0, ALEAD * AOS - .5], [0, -q, R.UP * AOS - .5], [0, 0, 1]]); v, u = np.mgrid[:H, :W]; X, Y = (u - C[0, 2]) / q, (C[1, 2] - v) / q
+    def stem(o, y, x0, x1): r = o.img[int(round(o.v(y)))]; a = [x for x in np.arange(x0, x1, .5) if r[int(o.u(x))] > .5]; return (a[0] + a[-1]) / 2, a[-1]
+    top = 698.; y0 = tip + k * top; ci, right = stem(I, mid, 60, 300); cs, _ = stem(s, (y0 - mid) / k, 0, 200); T = np.array([[-k, 0, ci + k * cs], [0, -k, y0], [0, 0, 1]]); out = np.zeros((H, W), np.float32)
+    knob = lambda x, y: STEP((x - 57 - .05 * (y - 300)) / 8 + .5)             # the long s has a small spur on its left, at the height of the bar of the f; it goes
+    for name, M_, keep in (('I', np.eye(3), lambda: STEP((Y - mid) / wide + .5) * STEP((right + 8 - X) / 10 + .5)), ('longs', T, lambda: (1 - STEP((Y - mid) / wide + .5)) * knob((ci + k * cs - X) / k, (y0 - Y) / k))):
+        img, M = image(name); out += cv2.warpAffine(img, (C @ M_ @ np.linalg.inv(M))[:2], (W, H), flags=cv2.INTER_CUBIC) * keep().astype(np.float32)
+    w = (STEP((Y - 580) / 40) * STEP((X - ci) / 30)).astype(np.float32); return cv2.GaussianBlur(out, (0, 0), 7) * w + out * (1 - w)               # the cut end of the head, rounded like a printed one
+
+
+def own(c):
+    """J.alt and U.alt, their small capitals, IJ.alt. The letters with accents are made with the others, in accented()."""
+    f = c.f; w = lambda n: f[n].width; k = 1.55; low = -3
+    big = outline('u', Sort('u').m['left'], -Sort('u').m['base'], lean=LEAN)[0]; foot = min(z[0][1] for n in big for z in n); at = lambda p: (p[0] * k - 26, (p[1] - foot) * k + low)
+    to_glyph(c.glyph('U.alt', None, f'the u, {k} times as large, thinned to the weight of a capital (Basel, 1569)', 625), [[(*map(at, z[:3]), *z[3:]) for z in n] for n in big])
+    img = hooked(-230, 1.08); to_glyph(c.glyph('J.alt', None, 'the I with half its head, the long s upside down for a tail (Basel, 1569)', 285), outline('J.alt', 0, 0, img=img)[0])
+    k = c.box('h.sc').yMax / c.box('H').yMax; g = (1 - k) * 31; k -= g / c.box('H').yMax; x, y = ALEAD * AOS - .5, R.UP * AOS - .5; m = cv2.warpAffine(img, np.float32([[k, 0, x * (1 - k)], [0, k, y * (1 - k)]]), img.shape[::-1], flags=cv2.INTER_AREA)
+    to_glyph(c.glyph('j.sc.alt', None, f'the J of its own, scaled to {k:.2f} with its weight restored', 285 * k + 2 * g + 8), outline(None, 8, 0, img=m, thin=-g, n=40, k=k)[0]); c.put('u.sc.alt', None, 'the u: it already has the height and the weight', w('u'), ['u'])
+    c.put('IJ.alt', None, 'I and the J of its own', w('I') + w('J.alt'), ['I', ('J.alt', w('I'), 0)])
 
 
 def signs(c):
@@ -208,7 +238,7 @@ def same_widths(f):
 
 
 def main():
-    c = Case(); marks(c); letters(c); made = accented(c); signs(c)
+    c = Case(); marks(c); letters(c); own(c); made = accented(c); signs(c)
     if CUT == 'Punch': same_widths(c.f)
     c.f.save(DRAFT, overwrite=True); features(c, made); json.dump(c.ev, open(EVIDENCE, 'w'), indent=1); print(len(c.new), 'composed glyphs'); return c, made
 

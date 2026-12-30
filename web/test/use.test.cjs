@@ -18,6 +18,11 @@ test('the two openings are never in the same cut, and the label tells which', op
   for (const cut of ['OG', 'Punch']) { await open(1280, cut); const [one, two] = await page.evaluate(() => ['one', 'two'].map(id => { const e = document.getElementById(id); return [getComputedStyle(e.querySelector('p')).fontFamily, [...e.parentElement.querySelectorAll('.label b')].filter(b => b.offsetWidth).map(b => b.textContent).join()]; }));
     const other = { OG: 'Punch', Punch: 'OG' }[cut]; assert.match(one[0], new RegExp(`^"Frobe ${cut}"`)); assert.equal(one[1], cut); assert.match(two[0], new RegExp(`^"Frobe ${other}"`)); assert.equal(two[1], other); }
 });
+test('the switch reaches all text of the book pages, and the lines are the same in both cuts then too', opts, async () => {
+  await open(1280); const before = await lines(), feat = () => page.evaluate(() => [...document.querySelectorAll('#one h2, #one h3, #one p, #two .head span, #two p, #same p')].every(e => /ss07/.test(getComputedStyle(e).fontFeatureSettings)));
+  assert.equal(await feat(), false); await page.click('#own'); assert.equal(await feat(), true); assert.equal(await page.getAttribute('#own', 'aria-pressed'), 'true'); const a = await lines();
+  await page.click('.top [data-cut-to=Punch]'); await page.evaluate(() => document.fonts.ready); assert.deepEqual(await lines(), a); await page.click('#own'); assert.deepEqual(await lines(), before); await page.click('.top [data-cut-to=OG]');
+});
 test('every character set in Frobe is in the font', opts, async () => {
   await open(1280); await page.addScriptTag({ path: path.join(web, 'data/font-og.js') }); const miss = await page.evaluate(() => { const has = new Set(Object.values(FROBE_FONTS.OG.glyphs).flatMap(g => g.u || [])), out = new Set();
     for (const e of document.querySelectorAll('h1, h2, .f, .leaf, .same p, .sheets svg')) for (const c of e.textContent) if (!/[\s\u00ad]/.test(c) && !has.has(c.codePointAt(0))) out.add(c); return [has.size, [...out]]; }); assert.ok(miss[0] > 400, 'characters known: ' + miss[0]); assert.deepEqual(miss[1], []);

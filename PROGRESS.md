@@ -109,13 +109,13 @@ The font has to survive modern text, but any new drawing would be invention. The
 | j | head and dot of the i, tail of the ij sort |
 | v | the y, tail cut at the baseline |
 | w, W | two v, two V, as printers did it |
-| J, U | the I and the V. In 1516 these were the same letter |
+| J, U | the I and the V. In 1516 these were the same letter. Two others behind a switch: section 20 |
 | ' " and curly quotes | raised commas |
 | ! | long steep hyphen above a period, as the *punctus admirativus* was written |
 | en and em dash | the long sloped hyphen, once and twice |
 | small capital K, Z | text capitals, scaled to the heading fount with the lost weight restored |
 
-- **Trade-off:** "Jupiter" is set as "Iupiter" and "United" as "Vnited" by default. A drawn J and U would be friendlier, but they would be mine and not Froben's. They are the first thing to add in the editor if you want them.
+- **Trade-off:** "Jupiter" is set as "Iupiter" and "United" as "Vnited" by default. A drawn J and U would be friendlier, but they would not be Froben's. Since version 2.1 there are two behind a switch, `ss07`, see section 20.
 - This table is the first round. Accented letters, signs and brackets came later by the same rule, see section 15.
 - In the UFO every glyph is color-marked: green for Froben's, orange for supplement.
 
@@ -126,7 +126,7 @@ Typing modern text gives the letters you typed. The spelling of 1516 is a switch
 - `liga` (on): ct, ſt, ſſ, ff, fl.
 - `ss01` / `hist`: long s except at word ends, u for v, i for j, final ii as ij.
 - `ss02`: scribal contractions (que, quam, qui, quod, Quod, per, pro, -rum, -us, -tur, tilde for m and n). **Trade-off:** Froben's compositors used these to fill lines, not by rule. The feature applies them everywhere, which is denser than any page of the book.
-- `ss03` other -rum, `ss04` steep hyphen, `ss05` second castings (H, que, colon, the turned 6 as 9), `ss06` long sloped hyphen, `salt` all alternates.
+- `ss03` other -rum, `ss04` steep hyphen, `ss05` second castings (H, que, colon, the turned 6 as 9), `ss06` long sloped hyphen, `ss07` a J and a U of their own (section 20), `salt` all alternates.
 - `smcp` / `c2sc`: the capitals of the heading fount. **Trade-off:** calling them small caps is a modern idea. They are a different fount, 0.7 of the height of the text capitals. In the running heads they are spaced by 60 units, so `letter-spacing: .06em` gives the original look.
 - Numerals are at their printed size relative to the text. **Trade-off:** they look small next to the lower case. Scaling them would have been a readability fix.
 - `dlig`: ae and oe become æ and œ. Off by default because the font cannot know that *aer* has two syllables.
@@ -309,11 +309,57 @@ The request: a text of today in both cuts, for example the beginning of the New 
 - **Trade-off:** I first made mock-ups of products (posters, book covers, a beer label). They showed objects more than letters, and were not what was meant. Gone.
 - **Lens:** this is type as image, in the line of Dada and Werkman, where a word looks like its meaning. That lens says nothing about reading for an hour; the book pages are for that.
 
-## 19. Open ends
+## 19. Where are the J and the U?
+
+The question: did Froben have a J and a U for other books of those years? Searched on the Internet Archive and e-rara. The text recognition of the archive served to find places, the scans to decide. That was needed: every J and every U it reported before 1569, as far as looked at, was wrong (an I, a long s, a small u, Greek).
+
+| book | press | capitals |
+|---|---|---|
+| Seneca 1515, Pace 1517, More's *Utopia* 1518, New Testament 1519, Tertullian 1521, *Spongia* 1523 | Johann Froben | 78 words of the kind *Ut, Unde, Ubi* on the pages looked at, all with V. No J, no U |
+| *Annotationes* 1527 | Johann Froben | I and V |
+| Plato 1561, Augustine 1570, Bertachini 1573 | his son and grandsons | I and V |
+| **Ramus, *Scholae in liberales artes* 1569** | Eusebius Episcopius, son of Justina Froben | **U and J**: *Utrum, Unde, Universitas, Jovis, Jacobus*. V only for the consonant |
+| Zwinger, *Methodus apodemica* 1577 | the same | I and V again |
+| Ramus, *Dialectica* 1585 | the same | small u among the capitals: *CAPITuM, QuAE DuOBuS*. Sentences begin with a small *jam* and *utrum* |
+
+- **The plainest witness** is the page with the Utopian alphabet of 1518. Froben sets his own letters over it: a b c d e f g h i k l m n o p q r ſ t u x y.
+- **So it was not a matter of this one book.** I and V each did the work of two letters, in his whole workshop and in the trade at large. McKerrow (*An Introduction to Bibliography*, 1927, p. 310 to 312) gives one capital for I and J and one for U and V as the rule until early in the 17th century. He names Trissino (1524) as an early attempt and the authority of Ramus (1559) as what made the change stick, and describes the first capital U as a small u with its tail.
+- **Ramus on the subject,** column 35 and 36 of the 1569 book: the figure of the j was given to the Spanish long ago, "nescio quis", and Louis Meigret had lately proposed it for French; and "Typographi vero nonnulli tacito consensu" had introduced the v.
+- **What was not checked:** only some pages of each book were read, and the scans of 1569 are coarse (a capital is some 20 pixels high). "First" means the first found, not the first there was. McKerrow's longer article of 1910 was out of reach.
+- **For the font:** there is a model now. A J and a U as an option can follow 1569: his own u, one size larger and with its tail, and his I, hanging below the line. That is no longer a free invention, though it is not Froben's either.
+
+## 20. A J and a U after all
+
+Version 2.1 has both, in both cuts, behind `ss07`. Without it nothing changes: J is the I and U is the V, as in 1516. The rule of section 7 holds here too: pieces of his sorts, moved, turned, cut or scaled.
+
+**What to aim for.** In the two volumes of Ramus I measured the first letter of 28 words with U, 10 with J and 29 with I against the small letters next to it (medians, because some boxes caught a neighbor).
+
+| 1569 | height, x-height = 1 | here |
+|---|---|---|
+| I | 1.44 | |
+| U | 1.27, so 0.88 of the I | 0.88 of the I |
+| J | a serif on the left only, a foot that swings to the left and ends in a drop. Some stand on the line, others hang 0.3 to 0.4 below it | hangs 0.55 below the line |
+
+**U** is the u, 1.55 times as large. Enlarged as it is, its stems would be 139 units wide, next to 100 for the I. Taking the same amount off everywhere cut through the thin join between bowl and stem in Punch. So each stroke loses in proportion to its thickness (`lean` in `draw.py` and `punch.py`): thick and thin keep their ratio.
+
+**J** is the I with the right half of its head taken off. Between 310 and 150 units above the line its stem fades into that of the long s, turned upside down and 1.08 times as large. The spur of the long s is cut away.
+
+- **The first J was another one,** and the one I had promised: the whole I with the tail of the ij. It was easier to defend, since that tail is Froben's own j. But it only tapers and hardly turns, and in a word it read as an I that had slipped. The hook of the long s is as much his, and it has the swing and the drop of 1569.
+- **The second J was too thin.** It took the long s at 0.8, to keep the hook as short as in 1569. But the stem shrinks along with it: from 101 units at the top to 75 at the foot, and a J that wastes away looks weak next to an I. At 1.08 it stays between 100 and 104 in OG, and at 91 to 93 in Punch.
+- **Trade-off:** the larger hook hangs 0.55 of the x-height below the line, where 1569 has 0.3 to 0.4. Weight went before depth. It ends at -230, the same depth as Froben's own j.
+- **Trade-off:** the larger hook also reaches farther to the left. After a space or an opening parenthesis nothing touches. After [ and {, in JJ, and in small capitals after a Q or an opening parenthesis, it does. A kern table would solve that, but Froben never kerned (section 5), so there is none.
+- **Two hints for Punch** (`HAND` in `punch.py`): follow the wavers less closely, because the rules put a kink under the head, and no corner inside the drop.
+- **Trade-off:** the J of 1569 that hangs is lower at the top than an I. This one keeps the full height, because it is his I.
+- **Trade-off:** the U is a little lower than the capitals around it. In a line of capitals that looks uneven. Heights up to 684 were tried, and among capitals a taller one looks better. But the U is mostly needed at the start of a word, and there the measure of 1569 is right.
+- **Small capitals:** the U is simply the u, which has the right height and weight already. The J is scaled down like K and Z.
+- 27 new glyphs: J and U, all their accented forms, IJ, and the small capitals of these. That makes 594 per cut. J is 285 units wide, U 625, in both cuts.
+- The switch comes after `smcp` and `c2sc` in the feature file, so that small capitals change too. `salt` includes it.
+- **Off by default.** A font of one book should not put a letter on the page that the book cannot have.
+- **Checked** by drawing everything again: no other glyph moved, in either cut.
+
+## 21. Open ends
 
 - **More than two cuts.** The amount of rounding and of ink are two numbers, so there could be a cut in between, or a variable font with an ink axis. That would need the same points in both outlines, which they do not have now.
-- **J and U of their own**, as a stylistic set for those who want "Jupiter" and "Über" to read as such. That would mean drawing. The pages in section 18 show that this is the first thing modern text asks for.
-
 - **Greek.** Half the book. A second font by the same method would be possible.
 - **The big capitals** of the title page and the smaller roman of the *Annotationes* are different types and not included.
 - **Weakest letters**, where a third copy would help most: Y (7 prints), K and k (8), ver and the parentheses (12 or 13), the colon (19). In the heading fount: Q (3) and X (7). The evidence page has a filter for them.

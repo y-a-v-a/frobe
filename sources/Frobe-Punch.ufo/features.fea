@@ -311,6 +311,16 @@ feature salt { sub hyphen from [slash hyphen.long hyphen.mid slash.short]; sub H
 feature smcp { sub [a b c d e f g h i j k l m n o p q r s t u v w x y z] by [a.sc b.sc c.sc d.sc e.sc f.sc g.sc h.sc i.sc j.sc k.sc l.sc m.sc n.sc o.sc p.sc q.sc r.sc s.sc t.sc u.sc v.sc w.sc x.sc y.sc z.sc]; lookup small_more; } smcp;
 feature c2sc { sub [A B C D E F G H I J K L M N O P Q R S T U V W X Y Z] by [a.sc b.sc c.sc d.sc e.sc f.sc g.sc h.sc i.sc j.sc k.sc l.sc m.sc n.sc o.sc p.sc q.sc r.sc s.sc t.sc u.sc v.sc w.sc x.sc y.sc z.sc]; lookup small_more_caps; } c2sc;
 
+# --- ss07: a J and a U of their own. Froben never had them; Basel did in 1569. After the heading fount, so that small capitals change too.
+lookup own_j_u {
+    sub [J U Jcircumflex IJ Ugrave Uacute Ucircumflex Udieresis Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek
+         j.sc u.sc jcircumflex.sc ugrave.sc uacute.sc ucircumflex.sc udieresis.sc utilde.sc umacron.sc ubreve.sc uring.sc uhungarumlaut.sc uogonek.sc]
+     by [J.alt U.alt Jcircumflex.alt IJ.alt Ugrave.alt Uacute.alt Ucircumflex.alt Udieresis.alt Utilde.alt Umacron.alt Ubreve.alt Uring.alt Uhungarumlaut.alt Uogonek.alt
+         j.sc.alt u.sc.alt jcircumflex.sc.alt ugrave.sc.alt uacute.sc.alt ucircumflex.sc.alt udieresis.sc.alt utilde.sc.alt umacron.sc.alt ubreve.sc.alt uring.sc.alt uhungarumlaut.sc.alt uogonek.sc.alt];
+} own_j_u;
+feature ss07 { featureNames { name "J and U of their own (Basel, 1569)"; }; lookup own_j_u; } ss07;
+feature salt { lookup own_j_u; } salt;
+
 # --- the ligatures Froben always used. fi, ffi and long-s + i are not among them: there the hook simply hangs over the i.
 lookup lig_fl { sub f l by f_l; } lig_fl;
 lookup lig { sub c t by c_t;  sub longs t by longs_t;  sub longs longs by longs_longs;  sub f f by f_f; } lig;

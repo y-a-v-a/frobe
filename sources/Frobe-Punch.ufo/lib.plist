@@ -415,7 +415,21 @@
       <string>f_l</string>
       <string>longs_t</string>
       <string>H.alt</string>
+      <string>IJ.alt</string>
+      <string>J.alt</string>
+      <string>Jcircumflex.alt</string>
       <string>Quod</string>
+      <string>U.alt</string>
+      <string>Uacute.alt</string>
+      <string>Ubreve.alt</string>
+      <string>Ucircumflex.alt</string>
+      <string>Udieresis.alt</string>
+      <string>Ugrave.alt</string>
+      <string>Uhungarumlaut.alt</string>
+      <string>Umacron.alt</string>
+      <string>Uogonek.alt</string>
+      <string>Uring.alt</string>
+      <string>Utilde.alt</string>
       <string>a.sc</string>
       <string>aacute.sc</string>
       <string>abreve.sc</string>
@@ -488,7 +502,9 @@
       <string>iogonek.sc</string>
       <string>itilde.sc</string>
       <string>j.sc</string>
+      <string>j.sc.alt</string>
       <string>jcircumflex.sc</string>
+      <string>jcircumflex.sc.alt</string>
       <string>k.sc</string>
       <string>kcommaaccent.sc</string>
       <string>l.sc</string>
@@ -545,16 +561,27 @@
       <string>tdotaccent.sc</string>
       <string>tur</string>
       <string>u.sc</string>
+      <string>u.sc.alt</string>
       <string>uacute.sc</string>
+      <string>uacute.sc.alt</string>
       <string>ubreve.sc</string>
+      <string>ubreve.sc.alt</string>
       <string>ucircumflex.sc</string>
+      <string>ucircumflex.sc.alt</string>
       <string>udieresis.sc</string>
+      <string>udieresis.sc.alt</string>
       <string>ugrave.sc</string>
+      <string>ugrave.sc.alt</string>
       <string>uhungarumlaut.sc</string>
+      <string>uhungarumlaut.sc.alt</string>
       <string>umacron.sc</string>
+      <string>umacron.sc.alt</string>
       <string>uogonek.sc</string>
+      <string>uogonek.sc.alt</string>
       <string>uring.sc</string>
+      <string>uring.sc.alt</string>
       <string>utilde.sc</string>
+      <string>utilde.sc.alt</string>
       <string>v.sc</string>
       <string>w.sc</string>
       <string>wacute.sc</string>
