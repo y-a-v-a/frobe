@@ -107,6 +107,7 @@ node web/serve.mjs                  # http://localhost:1516/web/editor.html
 python3 tools/test/hand_test.py
 node --test web/test/core.test.cjs
 NODE_PATH=$(npm root -g) node --test web/test/use.test.cjs         # needs Playwright
+NODE_PATH=$(npm root -g) node --test web/test/split.test.cjs       # needs Playwright
 NODE_PATH=$(npm root -g) node --test web/test/editor.test.cjs      # needs Playwright
 ```
 
