@@ -309,11 +309,29 @@ The request: a text of today in both cuts, for example the beginning of the New 
 - **Trade-off:** I first made mock-ups of products (posters, book covers, a beer label). They showed objects more than letters, and were not what was meant. Gone.
 - **Lens:** this is type as image, in the line of Dada and Werkman, where a word looks like its meaning. That lens says nothing about reading for an hour; the book pages are for that.
 
-## 19. Open ends
+## 19. Where are the J and the U?
+
+The question: did Froben have a J and a U for other books of those years? Searched on the Internet Archive and e-rara. The text recognition of the archive served to find places, the scans to decide. That was needed: every J and every U it reported before 1569, as far as looked at, was wrong (an I, a long s, a small u, Greek).
+
+| book | press | capitals |
+|---|---|---|
+| Seneca 1515, Pace 1517, More's *Utopia* 1518, New Testament 1519, Tertullian 1521, *Spongia* 1523 | Johann Froben | 78 words of the kind *Ut, Unde, Ubi* on the pages looked at, all with V. No J, no U |
+| *Annotationes* 1527 | Johann Froben | I and V |
+| Plato 1561, Augustine 1570, Bertachini 1573 | his son and grandsons | I and V |
+| **Ramus, *Scholae in liberales artes* 1569** | Eusebius Episcopius, son of Justina Froben | **U and J**: *Utrum, Unde, Universitas, Jovis, Jacobus*. V only for the consonant |
+| Zwinger, *Methodus apodemica* 1577 | the same | I and V again |
+| Ramus, *Dialectica* 1585 | the same | small u among the capitals: *CAPITuM, QuAE DuOBuS*. Sentences begin with a small *jam* and *utrum* |
+
+- **The plainest witness** is the page with the Utopian alphabet of 1518. Froben sets his own letters over it: a b c d e f g h i k l m n o p q r ſ t u x y.
+- **So it was not a matter of this one book.** I and V each did the work of two letters, in his whole workshop and in the trade at large. McKerrow (*An Introduction to Bibliography*, 1927, p. 310 to 312) gives one capital for I and J and one for U and V as the rule until early in the 17th century. He names Trissino (1524) as an early attempt and the authority of Ramus (1559) as what made the change stick, and describes the first capital U as a small u with its tail.
+- **Ramus on the subject,** column 35 and 36 of the 1569 book: the figure of the j was given to the Spanish long ago, "nescio quis", and Louis Meigret had lately proposed it for French; and "Typographi vero nonnulli tacito consensu" had introduced the v.
+- **What was not checked:** only some pages of each book were read, and the scans of 1569 are coarse (a capital is some 20 pixels high). "First" means the first found, not the first there was. McKerrow's longer article of 1910 was out of reach.
+- **For the font:** nothing changed. But there is a model now. A J and a U as an option can follow 1569: his own u, one size larger and with its tail, and his I, hanging below the line. That is no longer a free invention, though it is not Froben's either.
+
+## 20. Open ends
 
 - **More than two cuts.** The amount of rounding and of ink are two numbers, so there could be a cut in between, or a variable font with an ink axis. That would need the same points in both outlines, which they do not have now.
-- **J and U of their own**, as a stylistic set for those who want "Jupiter" and "Über" to read as such. That would mean drawing. The pages in section 18 show that this is the first thing modern text asks for.
-
+- **J and U of their own**, as a stylistic set for those who want "Jupiter" and "Über" to read as such. The pages in section 18 show that this is the first thing modern text asks for, and section 19 has a model from the family: Basel 1569.
 - **Greek.** Half the book. A second font by the same method would be possible.
 - **The big capitals** of the title page and the smaller roman of the *Annotationes* are different types and not included.
 - **Weakest letters**, where a third copy would help most: Y (7 prints), K and k (8), ver and the parentheses (12 or 13), the colon (19). In the heading fount: Q (3) and X (7). The evidence page has a filter for them.

@@ -113,14 +113,14 @@ NODE_PATH=$(npm root -g) node --test web/test/editor.test.cjs      # needs Playw
 
 [EDITING.md](EDITING.md) explains how to change letters. [PROGRESS.md](PROGRESS.md) has the method, the findings and every trade-off.
 
-Scans: Smithsonian Libraries, through the [Internet Archive](https://archive.org/details/nouuminstrument00eras). A second copy, from the national library in Rome, served as a check and added prints of K, k and Y.
+Scans: Smithsonian Libraries, through the [Internet Archive](https://archive.org/details/nouuminstrument00eras). A second copy, from the national library in Rome, served as a check and added prints of K, k and Y. Three later books on the Making-of page: More’s *Utopia*, 1518 ([John Carter Brown Library](https://archive.org/details/deoptimoreipstat00more)), and Ramus, 1569 ([national library in Rome](https://archive.org/details/bub_gb_WQcXez4KdFsC)) and 1585 ([University Library Basel](https://doi.org/10.3931/e-rara-3728)).
 
 ## License
 
 - **The fonts** are under the [SIL Open Font License 1.1](OFL.txt): `fonts/`, `sources/`, and the copies inside `web/data/font-og.js` and `font-punch.js`. No font name is reserved.
 - **Everything else** is under the [MIT License](LICENSE): the site and editor in `web/`, the scripts in `tools/`, the measurements in `research/` and the documentation.
 - **The Bible texts** in `web/use.html` are not ours. English: *Berean Standard Bible*, public domain. Dutch: *Gods Boek*, copyright © Operation Mobilization International, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Both through [eBible.org](https://ebible.org), with no word changed.
-- **The scans** are in the public domain, according to both libraries. The crops of them in `web/img/` stay that way.
+- **The scans** are in the public domain, according to the two libraries that hold the *Novum Instrumentum*; the later books date from the 16th century as well. The crops of them in `web/img/` stay that way.
 
 ---
 
