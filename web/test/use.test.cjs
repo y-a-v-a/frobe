@@ -1,5 +1,5 @@
 // node --test web/test/use.test.cjs   The page "In use" in Chromium (needs Playwright): the book pages, the two sheets, the menu.
-const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { pathToFileURL } = require('node:url');
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { pathToFileURL } = require('node:url'), { spawn } = require('node:child_process');
 let chromium; try { ({ chromium } = require('playwright')); } catch { /* skipped below */ }
 const web = path.join(__dirname, '..'), opts = { skip: !chromium }, errors = []; let browser, page;
 const open = async (w, cut = 'OG') => { await page.setViewportSize({ width: w, height: 900 }); await page.goto(`${pathToFileURL(path.join(web, 'use.html'))}?cut=${cut}`); await page.evaluate(() => document.fonts.ready); };
@@ -29,5 +29,13 @@ test('the crowd was packed around the words that stand on the sheet', () => {
 test('each page has the same menu, and what it links to exists', () => {
   for (const f of ['index', 'use', 'making', 'evidence', 'editor']) { const h = fs.readFileSync(path.join(web, f + '.html'), 'utf8'); assert.deepEqual([...h.match(/<nav class="top"[\s\S]*?<\/nav>/)[0].matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['index.html', 'index.html', 'use.html', 'making.html', 'evidence.html', 'editor.html'], f);
     for (const [, l] of h.matchAll(/(?:href|src)="((?!https?:|data:|#|mailto:)[^"$]+?)(?:#[^"]*)?"/g)) assert.ok(fs.existsSync(path.join(web, l)), `${f}: ${l}`); }
+});
+test('the local server hands out everything the pages link to, and nothing outside the site', async () => {
+  const port = 16160 + process.pid % 700, srv = spawn('node', [path.join(web, 'serve.mjs'), String(port)]), get = async p => { const r = await fetch(`http://localhost:${port}${p}`); await r.arrayBuffer(); return [r.status, r.headers.get('content-type')]; };
+  try { await new Promise(r => srv.stdout.once('data', r)); const seen = new Set();
+    for (const f of ['index', 'use', 'making', 'evidence', 'editor']) for (const [, l] of fs.readFileSync(path.join(web, f + '.html'), 'utf8').matchAll(/(?:href|src)="((?!https?:|data:|#|mailto:)[^"$]+?)(?:#[^"]*)?"/g)) seen.add(new URL(l, 'http://x/web/').pathname);
+    assert.ok(seen.has('/docs/sheet-og.png') && seen.has('/fonts/Frobe-OG.otf')); for (const p of seen) { const [status, type] = await get(p); assert.equal(status, 200, p); assert.notEqual(type, 'application/octet-stream', p); }
+    for (const p of ['/README.md', '/.git/config', '/sources/features.fea', '/docs/%2e%2e/README.md', '/docs']) assert.equal((await get(p))[0], 404, p);
+  } finally { srv.kill(); }
 });
 test('no errors in the console', opts, () => assert.deepEqual(errors, []));

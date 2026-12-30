@@ -3,7 +3,7 @@
  * After each save it runs tools/draw/build.py and tools/site/web_font.py for that cut if Python has the packages in requirements-fonts.txt. No dependencies. */
 import { createServer } from 'node:http'; import { readFile, writeFile, rename, stat } from 'node:fs/promises'; import { execFile } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import path from 'node:path';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), port = +process.argv[2] || 1516, CUTS = Object.fromEntries(['OG', 'Punch'].map(c => [c, path.join(root, `sources/Frobe-${c}.ufo/glyphs`)]));
-const TYPE = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript; charset=utf-8', json: 'application/json', webp: 'image/webp', jpg: 'image/jpeg', woff2: 'font/woff2', otf: 'font/otf', ttf: 'font/ttf', md: 'text/plain; charset=utf-8' };
+const TYPE = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript; charset=utf-8', json: 'application/json', webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png', mp4: 'video/mp4', woff2: 'font/woff2', otf: 'font/otf', ttf: 'font/ttf', md: 'text/plain; charset=utf-8' };
 const run = (...a) => new Promise(ok => execFile('python3', a, { cwd: root, timeout: 180000 }, (e, out, err) => ok({ ok: !e, text: (err || out).trim().split('\n').pop() })));
 const json = (res, code, o) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
 /** glyph name -> file, from the UFO itself, so a request can never name a path. */
@@ -25,6 +25,6 @@ createServer(async (req, res) => {
   }
   if (url.pathname === '/') { res.writeHead(302, { location: '/web/index.html' }); return res.end(); }
   let f; try { f = path.normalize(path.join(root, decodeURIComponent(url.pathname))); } catch { return json(res, 400, { error: 'bad path' }); }
-  if (!f.startsWith(path.join(root, 'web') + path.sep) && !f.startsWith(path.join(root, 'fonts') + path.sep) && f !== path.join(root, 'PROGRESS.md')) return json(res, 404, { error: 'not found' });
+  if (!['web', 'fonts', 'docs'].some(d => f.startsWith(path.join(root, d) + path.sep)) && f !== path.join(root, 'PROGRESS.md')) return json(res, 404, { error: 'not found' });
   try { if (!(await stat(f)).isFile()) throw 0; const d = await readFile(f); res.writeHead(200, { 'content-type': TYPE[path.extname(f).slice(1)] || 'application/octet-stream', 'cache-control': 'no-cache' }); res.end(d); } catch { json(res, 404, { error: 'not found' }); }
 }).listen(port, '127.0.0.1', () => console.log(`Frobe on http://localhost:${port}/web/index.html\nEditor  http://localhost:${port}/web/editor.html`));
