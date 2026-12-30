@@ -41,11 +41,12 @@ In a font menu the family is Frobe, with the styles OG and Punch. Some programs 
 | `ss03` | the other -rum |
 | `ss04`, `ss06` | steep hyphen, long sloped hyphen |
 | `ss05` | second castings of H and que, the clean colon, and the 9 that is a turned 6 |
+| `ss07` | a J and a U of their own, after Basel 1569. Without it, J is the I and U is the V, as in 1516 |
 | `smcp`, `c2sc` | capitals of the heading fount |
 | `dlig` | ae and oe as æ and œ |
 | `salt` | all alternates of a letter |
 
-Each cut has 567 glyphs: enough for every language of the European Union that is written in Latin letters, and for Icelandic, Norwegian, Turkish and Welsh. Vietnamese, Greek and Cyrillic are not in it. In the UFOs, green marks what was measured and orange what was assembled.
+Each cut has 594 glyphs: enough for every language of the European Union that is written in Latin letters, and for Icelandic, Norwegian, Turkish and Welsh. Vietnamese, Greek and Cyrillic are not in it. In the UFOs, green marks what was measured and orange what was assembled.
 
 ## Pages
 

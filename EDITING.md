@@ -53,7 +53,7 @@ The right side of the stem of the R in Punch has two corners, above and below th
 
 ### What changes along, and what does not
 
-- **Letters built from parts follow the shape.** Change the R and you change Ŕ, Ř and Ŗ. The J is an I and the U is a V, so they follow too. The evidence page says for each letter what it is made from.
+- **Letters built from parts follow the shape.** Change the R and you change Ŕ, Ř and Ŗ. The J is an I and the U is a V, so they follow too. The other J and U, those of the switch `ss07`, are drawings of their own: `J.alt` and `U.alt`. The evidence page says for each letter what it is made from.
 - **They do not follow the width.** After changing the width of the R, give Ŕ, Ř and Ŗ the same width.
 - **Small versions are drawings of their own**: the small capital R, and the R inside ®.
 - **The other cut never changes.** Both cuts have the same widths, so that a text keeps its line breaks. If you change a width in one cut, change it in the other as well. A test checks this.
