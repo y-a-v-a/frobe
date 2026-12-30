@@ -98,7 +98,7 @@ def accented(c):
         if small: b0 = l + '.sc'
         b0 += alt
         if m in (ACUTE, GRAVE) and sib: mk = f'{mk}.{sib}'
-        b = c.box(b0); w = c.f[b0].width; mid = (b.xMin + b.xMax) / 2; note = f'{b0} and {mk}'
+        b = c.box(b0); w = c.f[b0].width; mid = b.xMax - {'J.alt': 91, 'j.sc.alt': 67}.get(b0, (b.xMax - b.xMin) / 2); note = f'{b0} and {mk}'
         if m == CARON and base in 'dtlL' and not small:                       # Czech and Slovak printers use a comma beside tall letters
             q = c.box('quoteright'); x = {'d': b.xMax + 14, 't': b.xMax - 26, 'l': b.xMax + 10, 'L': b.xMin + 300}[base]; y = {'t': -40}.get(base, 0); c.put(name, uni, f'{b0} and a raised comma', w + {'d': 100, 't': 60, 'l': 120, 'L': 0}[base], [b0, ('quoteright', round(x - q.xMin), y)]); return
         if m == CEDILLA and l in 'gklnr': m, mk = (TURNED, COMB[TURNED]) if base == 'g' and not small else (COMMA, COMB[COMMA]); note = f'{b0} and a comma'   # Latvian: Unicode calls it a cedilla, readers a comma
@@ -108,7 +108,7 @@ def accented(c):
             c.put(name, uni, note, w, [b0, (mk, round(x - AT), y)]); return
         info = P.get(mk, P['dieresiscomb'] if m == DIER else None); off = info['off'] if info and m in (ACUTE, GRAVE) else 0; q = c.box(mk); xh = c.box('x').yMax; rise = q.yMin - xh                                  # his distance above the letter
         if m == TILDE: off, rise = -10, 125
-        y = b.yMax + (rise if low and b.yMax < 520 else min(rise, CAPITAL_GAP + (22 if m in (TILDE, MACRON) else 0))); x = mid + (off if low else off * .6); x += {'L': -120, 'l.sc': -80, 'd': 60, 'h': -90, 'b': -100, 'J.alt': 45, 'j.sc.alt': 35}.get(b0, 0)
+        y = b.yMax + (rise if low and b.yMax < 520 else min(rise, CAPITAL_GAP + (22 if m in (TILDE, MACRON) else 0))); x = mid + (off if low else off * .6); x += {'L': -120, 'l.sc': -80, 'd': 60, 'h': -90, 'b': -100}.get(b0, 0)
         c.put(name, uni, note, w, [b0, (mk, round(x - (q.xMin + q.xMax) / 2), round(y - q.yMin))])
     for ch in LETTERS:
         d = unicodedata.normalize('NFD', ch)
@@ -155,7 +155,7 @@ def letters(c):
 STEP = lambda z: (lambda q: q * q * (3 - 2 * q))(np.clip(z, 0, 1))
 
 
-def hooked(tip, k, mid=260., wide=200.):
+def hooked(tip, k, mid=230., wide=160.):
     """The I with the left half of its head, its stem fading around `mid` into the long s, turned upside down and scaled by k, its hook reaching down to `tip`.
     That is what the J of 1569 looks like: a serif on the left, and a foot that swings to the left and ends in a drop."""
     I, s = Sort('I'), Sort('longs'); H, W = int((R.UP + R.DOWN) * AOS), int((460 / U + 2 * ALEAD) * AOS); q = AOS / U; C = np.array([[q, 0, ALEAD * AOS - .5], [0, -q, R.UP * AOS - .5], [0, 0, 1]]); v, u = np.mgrid[:H, :W]; X, Y = (u - C[0, 2]) / q, (C[1, 2] - v) / q
@@ -172,7 +172,7 @@ def own(c):
     f = c.f; w = lambda n: f[n].width; k = 1.55; low = -3
     big = outline('u', Sort('u').m['left'], -Sort('u').m['base'], lean=LEAN)[0]; foot = min(z[0][1] for n in big for z in n); at = lambda p: (p[0] * k - 26, (p[1] - foot) * k + low)
     to_glyph(c.glyph('U.alt', None, f'the u, {k} times as large, thinned to the weight of a capital (Basel, 1569)', 625), [[(*map(at, z[:3]), *z[3:]) for z in n] for n in big])
-    img = hooked(-175, .8); to_glyph(c.glyph('J.alt', None, 'the I with half its head, the long s upside down for a tail (Basel, 1569)', 285), outline(None, 0, 0, img=img)[0])
+    img = hooked(-230, 1.08); to_glyph(c.glyph('J.alt', None, 'the I with half its head, the long s upside down for a tail (Basel, 1569)', 285), outline('J.alt', 0, 0, img=img)[0])
     k = c.box('h.sc').yMax / c.box('H').yMax; g = (1 - k) * 31; k -= g / c.box('H').yMax; x, y = ALEAD * AOS - .5, R.UP * AOS - .5; m = cv2.warpAffine(img, np.float32([[k, 0, x * (1 - k)], [0, k, y * (1 - k)]]), img.shape[::-1], flags=cv2.INTER_AREA)
     to_glyph(c.glyph('j.sc.alt', None, f'the J of its own, scaled to {k:.2f} with its weight restored', 285 * k + 2 * g + 8), outline(None, 8, 0, img=m, thin=-g, n=40, k=k)[0]); c.put('u.sc.alt', None, 'the u: it already has the height and the weight', w('u'), ['u'])
     c.put('IJ.alt', None, 'I and the J of its own', w('I') + w('J.alt'), ['I', ('J.alt', w('I'), 0)])

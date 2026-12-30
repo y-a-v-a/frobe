@@ -3,7 +3,7 @@
   <advance width="285"/>
   <outline>
     <component base="J.alt"/>
-    <component base="circumflexcomb" xOffset="331" yOffset="266"/>
+    <component base="circumflexcomb" xOffset="326" yOffset="266"/>
   </outline>
   <lib>
     <dict>
