@@ -296,7 +296,7 @@ def outline(cs, dx=0., dy=0., thin=0., n=360, k=1., name=None, lean=0.):
     lean: ink to take off as well, in proportion to the stroke."""
     if sum(area(c) for c in cs) < 0: cs = [c[::-1] for c in cs]
     if k != 1:                                                               # a scaled piece: sharpen it at full size, then give back the weight it lost, then scale
-        N, off = outline([c / k for c in cs], 0, 0, 0, n); X = sorted(swell([flat(q) for q in N], (INK - thin) / k - INK), key=lambda x: -abs(area(x))); m = lambda q: (q[0] * k + dx, q[1] * k + dy)
+        N, off = outline([c / k for c in cs], 0, 0, 0, n); X = sorted(swell([flat(q) for q in N], INK - (INK + thin) / k), key=lambda x: -abs(area(x))); m = lambda q: (q[0] * k + dx, q[1] * k + dy)
         return [[(m(a), m(b), m(c), *w) for a, b, c, *w in draw(resample(x, 2.), tol=4., crisp=True)] for x in X if abs(area(x)) > 400], off * k
     cs = sorted(cs, key=lambda c: -abs(area(c))); e = max(9.5 / n ** .5, .7) / .7; sig = ROUND * k; key = hashlib.sha1(b''.join(np.round(c, 2).tobytes() for c in cs) + f'{sig} {e:.3f} 1'.encode()).hexdigest()[:20]; f = f'work/unprint/{key}.npz'
     if os.path.exists(f): z = np.load(f); X = [z[f'arr_{i}'] for i in range(len(z.files))]

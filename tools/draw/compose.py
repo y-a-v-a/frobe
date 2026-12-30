@@ -3,6 +3,7 @@ measured one, moved, turned or cut. A few are scaled, with their weight restored
 Runs after supplement.py. Writes glyphs into the draft and the glyph lists into sources/features.fea.
 """
 import json, re, unicodedata, numpy as np, cv2, ufoLib2
+import punch
 from fontTools.pens.statisticsPen import StatisticsPen
 from draw import outline, to_glyph
 from average import AOS, ALEAD
@@ -174,7 +175,8 @@ def own(c):
     to_glyph(c.glyph('U.alt', None, f'the u, {k} times as large, thinned to the weight of a capital (Basel, 1569)', 625), [[(*map(at, z[:3]), *z[3:]) for z in n] for n in big])
     img = hooked(-230, 1.08); to_glyph(c.glyph('J.alt', None, 'the I with half its head, the long s upside down for a tail (Basel, 1569)', 285), outline('J.alt', 0, 0, img=img)[0])
     k = c.box('h.sc').yMax / c.box('H').yMax; g = (1 - k) * 31; k -= g / c.box('H').yMax; x, y = ALEAD * AOS - .5, R.UP * AOS - .5; m = cv2.warpAffine(img, np.float32([[k, 0, x * (1 - k)], [0, k, y * (1 - k)]]), img.shape[::-1], flags=cv2.INTER_AREA)
-    to_glyph(c.glyph('j.sc.alt', None, f'the J of its own, scaled to {k:.2f} with its weight restored', 285 * k + 2 * g + 8), outline(None, 8, 0, img=m, thin=-g, n=40, k=k)[0]); c.put('u.sc.alt', None, 'the u: it already has the height and the weight', w('u'), ['u'])
+    more = 2 * (1 - k) * punch.INK if CUT == 'Punch' else 0                  # the small I beside it lost less in Punch than the other letters did
+    to_glyph(c.glyph('j.sc.alt', None, f'the J of its own, scaled to {k:.2f} with its weight restored', 285 * k + 2 * g + 8), outline(None, 8, 0, img=m, thin=-(g + more), n=40, k=k)[0]); c.put('u.sc.alt', None, 'the u: it already has the height and the weight', w('u'), ['u'])
     c.put('IJ.alt', None, 'I and the J of its own', w('I') + w('J.alt'), ['I', ('J.alt', w('I'), 0)])
 
 

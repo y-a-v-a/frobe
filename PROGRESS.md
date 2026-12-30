@@ -224,6 +224,7 @@ A gap analysis put this first: the font could set Latin and English, but not *ca
 - **The dot accent is not the dot of the i.** That was the obvious piece, but it slants, and ż could not be told from ź. The dots of the Greek diaeresis are round.
 - **ẞ is two S.** The capital ß is younger than the rule that it is written SS.
 - **Scaled pieces.** Most pieces are moved, turned or cut. ª º ™, the R in ® and the braces are scaled, with the lost weight restored as far as possible.
+- **Scaled pieces were too heavy at first,** by about 6 units a stem in the small K, where a letter loses 7 to 10 between OG and Punch. A sign was wrong: the ink a small piece would have had was added where it should have been taken off. Found while drawing the J, corrected in version 2.2. The small K went from 92 to 86, next to 79 to 89 for H, R and L. Also corrected: the small Z and its accents, ª º ® ™ and the brace. **Exception:** the small J of `ss07` keeps the weight it had (85), because it stands next to the small I, which is 90.
 - **Euro, dollar and @ are anachronisms** in any drawing. They are kept plain, and as dark as the letters around them.
 - **Not included:** Vietnamese, with its stacked accents, and the Greek and Cyrillic alphabets.
 - **The lines keep their height.** The taller glyphs raise only the clipping limit of Windows, from 756 to 998. An old Windows program that takes its line spacing from there will set lines wider than before.
