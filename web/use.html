@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frobe in use</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff2818' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23fff' d='M17 58C17.8 58 18.5 57.7 19.2 57.6C20.6 57.4 22.2 57.2 23.6 57.2C26.4 57.2 29.5 57.6 32.3 57.6C33.6 57.6 35.2 57.4 35.2 55.7C35.2 52.7 29.4 54.7 27.5 53C25.4 51.4 26.2 38.6 25.9 35.4C25.9 35.1 25.8 34.9 25.8 34.7C25.8 32.5 26.4 32.1 28.5 32.1C31.3 32.1 34.2 32.2 37 32.2C41.4 32.3 39.1 38.9 41.8 38.9C42.9 38.9 43.2 38.3 43.2 37.3C43.2 35.9 42.7 34.6 42.7 33.2C42.7 31.8 42.5 30.3 42.6 28.9C42.6 27.1 43.3 24.1 42.5 22.5C42.3 22 41.3 20.4 40.6 20.4C38.1 20.4 42.1 27.6 34.9 27.8C32.9 27.9 31 27.9 29 27.9C25.7 27.9 25.8 28.1 25.7 24.8C25.7 24.5 25.7 24.2 25.7 23.8C25.7 20.8 25.4 13.2 27.6 11C29.2 9.4 33.5 9.3 35.6 9.3C37.5 9.3 40.3 9.5 42.1 10.2C46.2 11.9 44.2 19.9 47.2 19.9C49.4 19.9 48.9 17.4 48.9 15.9C48.9 13.9 49.4 11.8 49.4 9.8C49.4 6 47.9 6.1 44.7 6.1C43.8 6.2 42.8 6 41.9 6C34.9 6 27.5 6.9 20.5 6.5C18.8 6.4 14.6 5.8 14.6 8.5C14.6 11.1 16.7 10.1 17.5 11.2C18.1 12 18.6 14.4 18.6 15.3C18.6 21.3 19 27.1 19 33C19 35.9 18.6 38.9 18.6 41.8C18.6 44 18.8 51.2 17.6 52.7C16.7 54 15.1 54.1 15.1 56C15.1 57.4 15.6 58 17 58Z'/%3E%3C/svg%3E">
+<meta property="og:title" content="Frobe in use">
+<meta property="og:description" content="The first page of the New Testament set in Frobe as a book of today, in English and Dutch, and eight other jobs for the type.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://y-a-v-a.github.io/frobe/docs/social-preview-cuts.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The word Regina in both cuts of the typeface Frobe: left OG, soft as printed in 1516, right Punch, with sharp corners">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Frobe in use: the opening of the New Testament set as a book of today, in English and Dutch, in both cuts of the typeface, OG and Punch, next to the same page as printed in 1516. And two playful specimen sheets with adages of Erasmus in many sizes, colors and directions, to save as pictures.">
+<link rel="stylesheet" href="style.css"><script src="js/cut.js"></script>
+<style>
+:root { --other: "Frobe Punch" } :root[data-cut=Punch] { --other: "Frobe OG" }
+.open h1 { font-size: clamp(64px, 11vw, 200px); line-height: .86; margin: .05em 0 .28em -.02em } .open .lead { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.38 } .open img { display: block; width: 100%; height: auto; background: #e9e2d3 } .open figcaption { padding-top: 12px }
+.facts { margin-top: 36px; border-bottom: 1px solid var(--line); max-width: 62ch } .facts div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px } .facts dt { font-weight: 700 } .facts dd { margin: 0 }
+
+/* an open book. All sizes hang on the width of a page, so the lines break in the same places at any size; below that the text runs free */
+.sheet { display: grid; grid-template-columns: 1fr 1fr; max-width: 1240px; margin: 0 auto; background: #fff; color: #0b0b0c } .leaf { container-type: inline-size; display: grid; font-family: var(--set), serif } .leaf + .leaf { border-left: 1px solid #d5d5d8 }
+.leaf > div { font-size: 3.92cqw; line-height: 1.36; padding: 2.5em 2.6em 2.3em 3.1em; min-height: 145cqw; display: flex; flex-direction: column } .leaf + .leaf > div { padding: 2.5em 3.1em 2.3em 2.6em }
+.leaf p { max-width: none; margin: 0; text-align: justify; text-wrap: pretty; hyphens: manual } .leaf p + p { margin: 0; text-indent: 1.3em } 
+.leaf .head { font-feature-settings: "c2sc", "smcp"; letter-spacing: .06em; display: flex; justify-content: space-between; margin-bottom: 1.36em } .leaf .head b { font-weight: 400; letter-spacing: 0; font-feature-settings: normal }
+.leaf h2 { font: 3.6em/.9 var(--set), serif; margin: .1em 0 0 -.03em; text-wrap: wrap } .leaf h3 { font: 1.3em/1.05 var(--set), serif; color: #cf1a0c; margin: .35em 0 1.7em } .leaf .drop { float: left; font-size: 4.886em; line-height: .7; height: .76em; margin: 0 .05em 0 -.02em; position: relative; top: .19em; color: #cf1a0c }
+.leaf sup { font-size: .66em; line-height: 0; vertical-align: .4em; color: #cf1a0c; margin-right: .22em; letter-spacing: .02em } .leaf p.note { text-indent: 0; font-size: .78em; line-height: 1.3; margin-top: auto; padding-top: 1em } .leaf i { font-style: normal }
+.leaf .folio { margin-top: auto; padding-top: 1em } .leaf .note + .folio { margin-top: 0 } .leaf:not(.leaf + .leaf) .folio { text-align: left } .leaf + .leaf .folio { text-align: right }
+@media (max-width: 899px) { .sheet { grid-template-columns: 1fr; max-width: 640px } .leaf + .leaf { border-left: 0; border-top: 1px solid #d5d5d8 } } @container (max-width: 470px) { .leaf > div, .leaf + .leaf > div { font-size: 19px; min-height: 0; padding: 2em 1.2em 1.4em } .leaf p { text-align: left } }
+.label { max-width: 1240px; margin: 0 auto 22px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 24px } .label h2 { font-size: clamp(32px, 4vw, 60px) } .under { max-width: 1240px; margin: 16px auto 0 } .under p { max-width: 75ch }
+.same { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px clamp(16px, 2.4vw, 40px); margin-top: 36px } .same p { font-size: clamp(26px, 2.9vw, 42px); line-height: 1.16; max-width: none; text-wrap: wrap } .same small { display: block; margin-bottom: 8px }
+
+/* two sheets of 1000 by 1414, the shape of A4 or A2 */
+.sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 36px clamp(16px, 2.4vw, 40px); margin-top: 40px } .sheets svg { display: block; width: 100%; height: auto } .sheets figcaption { display: flex; justify-content: space-between; gap: 0 1em; padding-top: 12px } .sheets figure:last-child svg { outline: 1px solid var(--line) }
+.k { fill: #0b0b0c } .r { fill: var(--red) } .b { fill: #00b4e6 } .w { fill: #fff } .sheets text { white-space: pre } .old { font-feature-settings: "ss01" } .new { font-feature-settings: normal }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Pages"><a href="index.html">Frobe</a><a href="index.html">Specimen</a><a href="use.html" aria-current="page">In use</a><a href="making.html">Making of</a><a href="evidence.html">Evidence</a><a href="editor.html">Editor</a><span class="cuts" role="group" aria-label="Cut of the typeface"><button type="button" data-cut-to="OG">OG</button><button type="button" data-cut-to="Punch">Punch</button></span></nav>
+
+<section class="open"><div class="cols">
+  <div class="s7">
+    <h1>The same page today</h1>
+    <p class="lead">In 1516 the New Testament of Erasmus and Froben opened like this: Greek on the left, Latin on the right, each in its own type. Below is the same opening in two languages of today, English and Dutch, in one type and set as a book is set now.</p>
+    <dl class="facts">
+      <div><dt>Kept</dt><dd>Two languages facing each other, old-style figures, the big first letter, running heads in capitals of a separate fount.</dd></div>
+      <div><dt>Left out</dt><dd>The long s, u for v, the contractions. All of them are a switch away.</dd></div>
+      <div><dt>Added</dt><dd>Air between the lines, verse numbers, hyphens and spaces that make the lines fit. Froben made them fit with contractions.</dd></div>
+      <div><dt>Not in his case</dt><dd>j, v, w and J, U, W. They are one letter in 23 of this English and one in 10 of this Dutch. Here J is still his I, U his V, and w is two v’s: <span class="f" style="font-size:1.35em">Jesus, Uriah, was</span>.</dd></div>
+    </dl>
+  </div>
+  <figure class="s5"><img src="img/matthew.webp" width="1100" height="1519" alt="The first page of Matthew in the book of 1516: a woodcut border around two columns, left in Greek, right in Latin">
+    <figcaption class="small soft">Page 1 of the New Testament, 1516. The shield at the foot says that Johann Froben printed it with his own type.</figcaption></figure>
+</div></section>
+
+<section class="red"><div class="label"><h2>The opening</h2><p class="small">Matthew 1:1–11, set in <b class="if-og">OG</b><b class="if-punch">Punch</b>, the cut you chose at the top</p></div><div class="sheet" id="one" style="--set:var(--face)"></div></section>
+<section class="blue"><div class="label"><h2>Further on</h2><p class="small">Matthew 1:18–25, set in <b class="if-og">Punch</b><b class="if-punch">OG</b>, the other cut</p></div><div class="sheet" id="two" style="--set:var(--other)"></div>
+  <div class="under small"><p>Both cuts have the same widths, so every line keeps its words when you switch between OG and Punch at the top. The book of 1516 prints <em>Asa</em> in the list of kings, and the English still does. The Dutch follows older manuscripts, which have <em>Asaf</em>.</p></div></section>
+
+<section><h2>One sentence, both cuts</h2><div class="same" id="same"></div></section>
+
+<section class="play"><h2>Adages that do as they say</h2><div class="cols" style="margin-top:22px"><p class="s6">Erasmus collected sayings by the thousand. Froben printed them without asking in 1513, and with the author at his elbow in 1515. Eight of them here, four to a sheet, each set to do what it says.</p></div>
+  <div class="sheets"><figure><div id="sheet-og"></div><figcaption class="small soft"><span><b>OG</b>, in the spelling of 1516</span><a href="../docs/sheet-og.png" download>Save as picture</a></figcaption></figure><figure><div id="sheet-punch"></div><figcaption class="small soft"><span><b>Punch</b>, in the spelling of today</span><a href="../docs/sheet-punch.png" download>Save as picture</a></figcaption></figure></div>
+</section>
+
+<footer class="small soft"><p>English text: <a href="https://ebible.org/engbsb/">Berean Standard Bible</a>, public domain. Dutch text: <a href="https://ebible.org/nldgbv/">Gods Boek</a>, copyright © Operation Mobilization International, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The words are unchanged, only the layout is new. Scan: Smithsonian Libraries, through the <a href="https://archive.org/details/nouuminstrument00eras">Internet Archive</a>.</p><p>Opus 5.6 and Vincent Bruijn, December 2026</p></footer>
+
+<script src="data/crowd.js"></script><script src="js/sheets.js"></script>
+<script>{
+const $ = s => document.querySelector(s);
+/* ~ is a place where a word may break, _ a space where a line may not, [2] a verse number, * the mark of a note */
+const T = {
+  en: { first: [
+    'This is the record of the ge~neal~ogy of Jesus Christ, the son of David, the son of Abra~ham: [2]Abra~ham was the fa~ther of Isaac, Isaac the fa~ther of Jacob, and Jacob the fa~ther of Judah and his broth~ers. [3]Judah was the fa~ther of Perez and Zerah by Tamar, Perez the fa~ther of Hezron, and Hezron the fa~ther of Ram. [4]Ram was the fa~ther of Am~mi~nadab, Am~mi~nadab the fa~ther of Nahshon, and Nahshon the fa~ther of Salmon. [5]Salmon was the fa~ther of Boaz by Rahab, Boaz the fa~ther of Obed by Ruth, Obed the fa~ther of Jesse, [6]and Jesse the fa~ther of David the king.',
+    'Next: David was the fa~ther of Solomon by Uriah’s wife, [7]Solomon the fa~ther of Re~hoboam, Re~hoboam the fa~ther of Abi~jah, and Abi~jah the fa~ther of Asa. [8]Asa was the fa~ther of Je~hoshaphat, Je~hoshaphat the fa~ther of Joram, and Joram the fa~ther of Uzziah. [9]Uzziah was the fa~ther of Jotham, Jotham the fa~ther of Ahaz, and Ahaz the fa~ther of Hezekiah. [10]Hezekiah was the fa~ther of Man~asseh, Man~asseh the fa~ther of Amon, Amon the fa~ther of Josiah, [11]and Josiah the fa~ther of Je~co~niah and his broth~ers at the time of the exile to Baby~lon.'],
+  later: [
+    '[18]This is how the birth of Jesus Christ came about: His mother Mary was pledged in mar~riage to Joseph, but be~fore they came to~gether, she was found to be with child through the Holy Spirit. [19]Be~cause Joseph her hus~band was a right~eous man and was un~will~ing to dis~grace her pub~licly, he re~solved to di~vorce her qui~etly.',
+    '[20]But after he had pon~dered these things, an angel of the Lord ap~peared to him in a dream and said, “Joseph, son of David, do not be afraid to em~brace Mary as your wife, for the One con~ceived in her is from the Holy Spirit. [21]She will give birth to a Son, and you are to give Him the name Jesus,* be~cause He will save His peo~ple from their sins.”',
+    '[22]All this took place to ful~fill what the Lord had said through the prophet: [23]“Be~hold, the vir~gin will be with child and will give birth to a son, and they will call Him Im~manuel” (which means, “God with us”).',
+    '[24]When Joseph woke up, he did as the angel of the Lord had com~manded him, and em~braced Mary as his wife. [25]But he had no union with her until she gave birth to a Son. And he gave Him the name Jesus.'] },
+  nl: { first: [
+    'Over~zicht van de af~stam~ming van Jezus Chris~tus, de Zoon van David, de Zoon van Abra~ham. [2]Abra~ham was de vader van Isaak, Isaak van Jakob, en Jakob van Juda en zijn broers. [3]Juda was de vader van Peres en Zerach; hun moe~der was Tamar. Peres was de vader van Ches~ron, en Ches~ron van Aram. [4]Aram was de vader van Am~mi~na~dab, Am~mi~na~dab van Nach~son, en Nach~son van Sal~mon. [5]Sal~mon was de vader van Boaz; diens moe~der was Ra~chab. Boaz was de vader van Obed; diens moe~der was Ruth. Obed was de vader van Isaï. [6]Isaï was de vader van ko~ning_David.',
+    'David was de vader van Sa~lomo; diens moe~der was de we~duwe van Uria. [7]Sa~lomo was de vader van Recha~beam, Recha~beam van Abia, Abia van Asaf. [8]Asaf was de vader van Josa~fat, Josa~fat van Joram, Joram van Uzzia, [9]Uzzia van Jotam, Jotam van Achaz, Achaz van Hiz~kia, [10]Hiz~kia van Ma~nasse, Ma~nasse van Amos, Amos van Josia, [11]en Josia was de vader van Je~chonja en zijn broers, in de tijd van de bal~ling~schap in Ba~by~lon.'],
+  later: [
+    '[18]De ge~boorte van Jezus Chris~tus ver~liep als volgt: Toen zijn moe~der Maria ver~loofd was met Jozef, nog voor~dat ze bij el~kaar woon~den, bleek dat ze zwan~ger was door toe~doen van de Hei~lige Geest. [19]Omdat Jozef, haar man, in~te~ger was en haar niet te schande wilde maken, wilde hij in stilte van haar schei~den. [20]Ter~wijl hij dit over~woog, ver~scheen een engel van de Heer aan hem in een droom. De engel zei: “Jozef, zoon van David, wees niet bang om met Maria te trou~wen, want het kind dat zij ver~wacht komt van de Hei~lige Geest. [21]Ze zal een zoon krij~gen en je moet Hem de naam Jezus geven, want Hij zal zijn volk red~den van hun zon~den.”',
+    '[22]Dit hele ge~beu~ren vormde de ver~vul~ling van de be~lofte die de Heer bij monde van de pro~feet had ge~ge~ven: [23]“De maagd zal zwan~ger wor~den en een zoon baren, en men zal hem de naam Im~ma~nuël geven.” Die naam be~te~kent “God is bij ons”. [24]Toen Jozef wak~ker werd, deed hij wat de engel van de Heer hem had op~ge~dra~gen: hij trouwde met Maria, [25]maar hij sliep niet met haar tot~dat ze haar zoon had ge~baard, en hij gaf Hem de naam Jezus.'] } };
+const run = s => s.replace(/~/g, '\u00ad').replace(/_/g, '\u00a0').replace(/\[(\d+)\]/g, '<sup>$1</sup>').replace('*', '<i>*</i>'), P = L => L.map(p => `<p>${run(p)}</p>`).join('');
+const opening = (lang, title, sub, L, folio) => `<article class="leaf" lang="${lang}"><div><h2>${title}</h2><h3>${sub}</h3><section style="display:contents">${P(L).replace(/<p>(.)/, '<p><span class="drop">$1</span>')}</section><p class="folio">${folio}</p></div></article>`;
+const further = (lang, head, L, folio, note = '') => `<article class="leaf" lang="${lang}"><div><div class="head">${folio % 2 ? `<span>${head}</span><b>${folio}</b>` : `<b>${folio}</b><span>${head}</span>`}</div>${P(L)}${note && `<p class="note">${note}</p>`}</div></article>`;
+$('#one').innerHTML = opening('en', 'Matthew', 'The Genealogy of Jesus', T.en.first, 2) + opening('nl', 'Matteüs', 'Het evangelie door Matteüs', T.nl.first, 3);
+$('#two').innerHTML = further('en', 'Matthew 1', T.en.later, 4, '* Jesus means The LORD saves.') + further('nl', 'Matteüs 1', T.nl.later, 5);
+const SAY = [['en', 'English', '“Joseph, son of David, do not be afraid to embrace Mary as your wife.”'], ['nl', 'Dutch', '“Jozef, zoon van David, wees niet bang om met Maria te trouwen.”']];
+$('#same').innerHTML = SAY.flatMap(([l, n, s]) => [['og', 'OG'], ['pu', 'Punch']].map(([c, k]) => `<div><small class="soft">${k}, ${n}</small><p class="${c}" lang="${l}">${s}</p></div>`)).join('');
+}</script>
+</body>
+</html>

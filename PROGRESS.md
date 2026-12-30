@@ -290,10 +290,29 @@ What came out that I did not expect: serifs end in a flat cut, the dot of the i 
 - The pages have a switch at the top that sets everything in the other cut, and the editor keeps separate edits for each. In the editor a letter of one cut can be laid under the other or taken over.
 - A test rebuilt the fonts after *Save to sources* only if that happened to work, and it had silently stopped working when the license file was added. Fixed: it now fails if the fonts are not rebuilt.
 
-## 18. Open ends
+## 18. In use
+
+The request: a text of today in both cuts, for example the beginning of the New Testament in English and Dutch, and a playful specimen with type in different sizes, colors and directions. Both are on a page of their own, `web/use.html`.
+
+**The book pages.** The first page of the New Testament in the book of 1516 (scan 33) has Greek on the left and Latin on the right. The new pages have English on the left and Dutch on the right: Matthew 1:1-11 and 1:18-25.
+
+- **Which translations.** The ones most people would expect, such as the NIV and the NBV21, are under copyright. I used the *Berean Standard Bible* (public domain) and *Gods Boek* (2025, CC BY-SA 4.0), both from eBible.org. Checked word for word against the source. **Trade-off:** *Gods Boek* is a Flemish translation and less known, but it is Dutch of today and may be passed on.
+- **The gap.** Verses 12 to 17, the rest of the family tree, are left out. The second opening is prose with speech in it, which says more about a text type. Set as running text; the English source has the family tree in short lines.
+- **Set as now:** round s, u and v as today, line height 1.36, justified with hyphens, verse numbers in small old-style figures, running heads in the heading fount. The break points were found with the `hyphen` package and written into the text, so that the lines break the same in every browser that shows the same widths.
+- **Two cuts, one text.** The first opening follows the switch, the second is always in the other cut. A test checks that no word moves to another line when you switch.
+- **A detail:** in the list of kings, Erasmus has *Asa*, and so does the English. The Dutch has *Asaf*, after older manuscripts that Erasmus did not have in front of him.
+- **What modern text shows about the font.** Letters that were not in Froben's case make up 4.3 % of this English and 10.3 % of this Dutch. Spacing and color hold. What stands out is J as I and U as V: *Iesus*, *Iozef*, *Vriah*. That is right for 1516 and strange today. See the open ends.
+
+**The sheets.** Eight sayings from the *Adagia*, which Froben printed in 1513 without asking and in 1515 with Erasmus in Basel. Each is set to do what it says: man is a bubble, writing on water, up and down, hurrying slowly; as many opinions as heads, nothing too much, truth in wine, know yourself. OG in the spelling of 1516, Punch in that of today.
+
+- They are type, not pictures, so they follow the fonts (`web/js/sheets.js`). The 250 small words in the crowd were packed by `tools/site/crowd.py`. `tools/site/sheets.cjs` takes the pictures in `docs/`; run it again after changing a letter.
+- **Trade-off:** I first made mock-ups of products (posters, book covers, a beer label). They showed objects more than letters, and were not what was meant. Gone.
+- **Lens:** this is type as image, in the line of Dada and Werkman, where a word looks like its meaning. That lens says nothing about reading for an hour; the book pages are for that.
+
+## 19. Open ends
 
 - **More than two cuts.** The amount of rounding and of ink are two numbers, so there could be a cut in between, or a variable font with an ink axis. That would need the same points in both outlines, which they do not have now.
-- **J and U of their own**, as a stylistic set for those who want "Jupiter" and "Über" to read as such. That would mean drawing.
+- **J and U of their own**, as a stylistic set for those who want "Jupiter" and "Über" to read as such. That would mean drawing. The pages in section 18 show that this is the first thing modern text asks for.
 
 - **Greek.** Half the book. A second font by the same method would be possible.
 - **The big capitals** of the title page and the smaller roman of the *Annotationes* are different types and not included.
