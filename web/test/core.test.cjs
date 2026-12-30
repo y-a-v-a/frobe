@@ -67,6 +67,21 @@ for x in ('OG.otf', 'OG.ttf', 'Punch.otf', 'Punch.ttf'):
         if len(U.normalize('NFD', c)) == 2: assert all(g.endswith('.sc') for g in shape(c, smcp=True, c2sc=True)) or c in '\u0130', (x, c)
     assert shape('s\u00e9s', ss01=True) == ['longs', 'eacute', 's'] and shape('i\u0301') == ['iacute'] and shape('i\u0342')[0] == 'i'`);
 });
+test('J and U are I and V until ss07 is on, then every form of them has a shape of its own', { skip: !(hasPy && (() => { try { py('import uharfbuzz'); return true; } catch { return false; } })()) }, () => {
+  py(`
+import uharfbuzz as hb, unicodedata as U
+from fontTools.ttLib import TTFont
+for x in ('OG.otf', 'OG.ttf', 'Punch.otf', 'Punch.ttf'):
+    f = hb.Font(hb.Face(open(f'fonts/Frobe-{x}', 'rb').read())); t = TTFont(f'fonts/Frobe-{x}'); cm = t.getBestCmap(); names = t.getGlyphOrder(); shapes = t.getGlyphSet()
+    def shape(s, **k): b = hb.Buffer(); b.add_str(s); b.guess_segment_properties(); hb.shape(f, b, k); return [names[g.codepoint] for g in b.glyph_infos]
+    assert shape('JU') == ['J', 'U'] and [shapes[n].width for n in 'JU'] == [shapes[n].width for n in 'IV'], x
+    assert shape('Jupiter', ss07=True)[:3] == ['J.alt', 'u', 'p'] and shape('U\u0308ber', ss07=True)[0] == 'Udieresis.alt' and shape('IVj', ss07=True) == ['I', 'V', 'j'], x
+    assert shape('Ju', ss07=True, smcp=True, c2sc=True) == ['j.sc.alt', 'u.sc.alt'] and shape('JU', salt=True) == ['J.alt', 'U.alt'], x
+    for c in map(chr, cm):
+        if U.normalize('NFD', c)[0] in 'JU\u0132':
+            assert shape(c, ss07=True) == [cm[ord(c)] + '.alt'], (x, c)
+            if c != '\u0132': assert shape(c, ss07=True, c2sc=True)[0].endswith('.sc.alt'), (x, c)`);
+});
 test('both cuts have the same glyphs, characters, widths and features', () => {
   const [a, b] = ['OG', 'Punch'].map(c => FROBE_FONTS[c]); assert.deepEqual(a.order, b.order); assert.equal(a.ufo['features.fea'], b.ufo['features.fea']);
   for (const n of a.order) { assert.equal(a.glyphs[n].w, b.glyphs[n].w, n); assert.deepEqual(a.glyphs[n].u, b.glyphs[n].u, n); assert.equal(!Frobe.bounds(Frobe.resolve(a.glyphs, n)), !Frobe.bounds(Frobe.resolve(b.glyphs, n)), n); }

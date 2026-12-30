@@ -29,6 +29,7 @@
 .leaf sup { font-size: .66em; line-height: 0; vertical-align: .4em; color: #cf1a0c; margin-right: .22em; letter-spacing: .02em } .leaf p.note { text-indent: 0; font-size: .78em; line-height: 1.3; margin-top: auto; padding-top: 1em } .leaf i { font-style: normal }
 .leaf .folio { margin-top: auto; padding-top: 1em } .leaf .note + .folio { margin-top: 0 } .leaf:not(.leaf + .leaf) .folio { text-align: left } .leaf + .leaf .folio { text-align: right }
 @media (max-width: 899px) { .sheet { grid-template-columns: 1fr; max-width: 640px } .leaf + .leaf { border-left: 0; border-top: 1px solid #d5d5d8 } } @container (max-width: 470px) { .leaf > div, .leaf + .leaf > div { font-size: 19px; min-height: 0; padding: 2em 1.2em 1.4em } .leaf p { text-align: left } }
+.own, [data-own] .sheet, [data-own] .leaf :is(h2, h3), [data-own] .same p { font-feature-settings: "ss07" } [data-own] .leaf .head { font-feature-settings: "c2sc", "smcp", "ss07" }      /* after the rules above, whose "font" resets it */
 .label { max-width: 1240px; margin: 0 auto 22px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 24px } .label h2 { font-size: clamp(32px, 4vw, 60px) } .under { max-width: 1240px; margin: 16px auto 0 } .under p { max-width: 75ch }
 .same { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px clamp(16px, 2.4vw, 40px); margin-top: 36px } .same p { font-size: clamp(26px, 2.9vw, 42px); line-height: 1.16; max-width: none; text-wrap: wrap } .same small { display: block; margin-bottom: 8px }
 
@@ -48,14 +49,14 @@
       <div><dt>Kept</dt><dd>Two languages facing each other, old-style figures, the big first letter, running heads in capitals of a separate fount.</dd></div>
       <div><dt>Left out</dt><dd>The long s, u for v, the contractions. All of them are a switch away.</dd></div>
       <div><dt>Added</dt><dd>Air between the lines, verse numbers, hyphens and spaces that make the lines fit. Froben made them fit with contractions.</dd></div>
-      <div><dt>Not in his case</dt><dd>j, v, w and J, U, W. They are one letter in 23 of this English and one in 10 of this Dutch. Here J is still his I, U his V, and w is two v’s: <span class="f" style="font-size:1.35em">Jesus, Uriah, was</span>.</dd></div>
+      <div><dt>Not in his case</dt><dd>j, v, w and J, U, W. They are one letter in 23 of this English and one in 10 of this Dutch. Here J is still his I, U his V, and w is two v’s: <span class="f" style="font-size:1.35em">Jesus, Uriah, was</span>. For <span class="f own" style="font-size:1.35em">Jesus</span> and <span class="f own" style="font-size:1.35em">Uriah</span> there is a switch, just below.</dd></div>
     </dl>
   </div>
   <figure class="s5"><img src="img/matthew.webp" width="1100" height="1519" alt="The first page of Matthew in the book of 1516: a woodcut border around two columns, left in Greek, right in Latin">
     <figcaption class="small soft">Page 1 of the New Testament, 1516. The shield at the foot says that Johann Froben printed it with his own type.</figcaption></figure>
 </div></section>
 
-<section class="red"><div class="label"><h2>The opening</h2><p class="small">Matthew 1:1–11, set in <b class="if-og">OG</b><b class="if-punch">Punch</b>, the cut you chose at the top</p></div><div class="sheet" id="one" style="--set:var(--face)"></div></section>
+<section class="red"><div class="label"><h2>The opening</h2><p class="small">Matthew 1:1–11, set in <b class="if-og">OG</b><b class="if-punch">Punch</b>, the cut you chose at the top</p><button type="button" id="own" aria-pressed="false">J and U of 1569</button></div><div class="sheet" id="one" style="--set:var(--face)"></div></section>
 <section class="blue"><div class="label"><h2>Further on</h2><p class="small">Matthew 1:18–25, set in <b class="if-og">Punch</b><b class="if-punch">OG</b>, the other cut</p></div><div class="sheet" id="two" style="--set:var(--other)"></div>
   <div class="under small"><p>Both cuts have the same widths, so every line keeps its words when you switch between OG and Punch at the top. The book of 1516 prints <em>Asa</em> in the list of kings, and the English still does. The Dutch follows older manuscripts, which have <em>Asaf</em>.</p></div></section>
 
@@ -91,6 +92,7 @@ const opening = (lang, title, sub, L, folio) => `<article class="leaf" lang="${l
 const further = (lang, head, L, folio, note = '') => `<article class="leaf" lang="${lang}"><div><div class="head">${folio % 2 ? `<span>${head}</span><b>${folio}</b>` : `<b>${folio}</b><span>${head}</span>`}</div>${P(L)}${note && `<p class="note">${note}</p>`}</div></article>`;
 $('#one').innerHTML = opening('en', 'Matthew', 'The Genealogy of Jesus', T.en.first, 2) + opening('nl', 'Matteüs', 'Het evangelie door Matteüs', T.nl.first, 3);
 $('#two').innerHTML = further('en', 'Matthew 1', T.en.later, 4, '* Jesus means The LORD saves.') + further('nl', 'Matteüs 1', T.nl.later, 5);
+$('#own').onclick = e => { const on = document.body.toggleAttribute('data-own'); e.target.setAttribute('aria-pressed', on); };
 const SAY = [['en', 'English', '“Joseph, son of David, do not be afraid to embrace Mary as your wife.”'], ['nl', 'Dutch', '“Jozef, zoon van David, wees niet bang om met Maria te trouwen.”']];
 $('#same').innerHTML = SAY.flatMap(([l, n, s]) => [['og', 'OG'], ['pu', 'Punch']].map(([c, k]) => `<div><small class="soft">${k}, ${n}</small><p class="${c}" lang="${l}">${s}</p></div>`)).join('');
 }</script>
