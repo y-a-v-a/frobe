@@ -4,7 +4,7 @@ from ufo2ft import compileOTF, compileTTF
 from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables.ttProgram import Program
 from cut import CUTS, ufo, evidence
-VERSION = (2, 1)
+VERSION = (2, 2)
 WHAT = {'OG': 'The text roman of Johann Froben, Basel, measured and averaged from the Novum Instrumentum omne of 1516. Outlines follow the printed impression without correction.',
         'Punch': 'The text roman of Johann Froben, Basel, 1516, led back from the average print towards the punches it was cast from: rounding undone, some ink taken off, straight lines straight and corners sharp. Widths and quirks are those of the book.'}
 
