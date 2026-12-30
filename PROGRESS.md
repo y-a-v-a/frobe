@@ -290,6 +290,7 @@ What came out that I did not expect: serifs end in a flat cut, the dot of the i 
 - The name Punch stands in one place for the tools, `tools/draw/cut.py`. "OG" is the name in the request.
 - The pages have a switch at the top that sets everything in the other cut, and the editor keeps separate edits for each. In the editor a letter of one cut can be laid under the other or taken over.
 - A test rebuilt the fonts after *Save to sources* only if that happened to work, and it had silently stopped working when the license file was added. Fixed: it now fails if the fonts are not rebuilt.
+- **The word Regina with a border you can move** (first page) did not work by finger on an iPhone. An invisible slider lay over the picture. A desktop lets you grab that anywhere, but Safari on a phone moves a slider by its thumb only, and that was out of sight, higher up than the round handle. The picture now follows finger and mouse itself, and the slider is left for the keyboard and screen readers. Swiping up or down over it scrolls the page and no longer moves the border. Tested with touch events in Chromium (`web/test/split.test.cjs`). Safari itself was not available for that.
 
 ## 18. In use
 
