@@ -338,13 +338,17 @@ Version 2.1 has both, in both cuts, behind `ss07`. Without it nothing changes: J
 |---|---|---|
 | I | 1.44 | |
 | U | 1.27, so 0.88 of the I | 0.88 of the I |
-| J | a serif on the left only, a foot that swings to the left and ends in a drop. Some stand on the line, others hang 0.3 to 0.4 below it | hangs 0.4 below the line |
+| J | a serif on the left only, a foot that swings to the left and ends in a drop. Some stand on the line, others hang 0.3 to 0.4 below it | hangs 0.55 below the line |
 
 **U** is the u, 1.55 times as large. Enlarged as it is, its stems would be 139 units wide, next to 100 for the I. Taking the same amount off everywhere cut through the thin join between bowl and stem in Punch. So each stroke loses in proportion to its thickness (`lean` in `draw.py` and `punch.py`): thick and thin keep their ratio.
 
-**J** is the I with the right half of its head taken off. Between 360 and 160 units above the line its stem fades into that of the long s, turned upside down and 0.8 times as large. The spur of the long s is cut away.
+**J** is the I with the right half of its head taken off. Between 310 and 150 units above the line its stem fades into that of the long s, turned upside down and 1.08 times as large. The spur of the long s is cut away.
 
 - **The first J was another one,** and the one I had promised: the whole I with the tail of the ij. It was easier to defend, since that tail is Froben's own j. But it only tapers and hardly turns, and in a word it read as an I that had slipped. The hook of the long s is as much his, and it has the swing and the drop of 1569.
+- **The second J was too thin.** It took the long s at 0.8, to keep the hook as short as in 1569. But the stem shrinks along with it: from 101 units at the top to 75 at the foot, and a J that wastes away looks weak next to an I. At 1.08 it stays between 100 and 104 in OG, and at 91 to 93 in Punch.
+- **Trade-off:** the larger hook hangs 0.55 of the x-height below the line, where 1569 has 0.3 to 0.4. Weight went before depth. It ends at -230, the same depth as Froben's own j.
+- **Trade-off:** the larger hook also reaches farther to the left. After a space or an opening parenthesis nothing touches. After [ and {, in JJ, and in small capitals after a Q or an opening parenthesis, it does. A kern table would solve that, but Froben never kerned (section 5), so there is none.
+- **Two hints for Punch** (`HAND` in `punch.py`): follow the wavers less closely, because the rules put a kink under the head, and no corner inside the drop.
 - **Trade-off:** the J of 1569 that hangs is lower at the top than an I. This one keeps the full height, because it is his I.
 - **Trade-off:** the U is a little lower than the capitals around it. In a line of capitals that looks uneven. Heights up to 684 were tried, and among capitals a taller one looks better. But the U is mostly needed at the start of a word, and there the measure of 1569 is right.
 - **Small capitals:** the U is simply the u, which has the right height and weight already. The J is scaled down like K and Z.
