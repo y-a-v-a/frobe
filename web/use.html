@@ -53,7 +53,7 @@
       <div><dt>Kept</dt><dd>Two languages facing each other, old-style figures, the big first letter, running heads in capitals of a separate fount.</dd></div>
       <div><dt>Left out</dt><dd>The long s, u for v, the contractions. All of them are a switch away.</dd></div>
       <div><dt>Added</dt><dd>Air between the lines, verse numbers, hyphens and spaces that make the lines fit. Froben made them fit with contractions.</dd></div>
-      <div><dt>Not in his case</dt><dd>j, v, w and J, U, W. They are one letter in 32 of the English on this page and one in 12 of the Dutch. Here J is still his I, U his V, and w is two v’s: <span class="f" style="font-size:1.35em">Jesus, Uriah, was</span>. For <span class="f own" style="font-size:1.35em">Jesus</span> and <span class="f own" style="font-size:1.35em">Uriah</span> there is a switch, just below.</dd></div>
+      <div><dt>Not in his case</dt><dd>j, v, w and J, U, W. They are one letter in 32 of the English on this page and one in 13 of the Dutch. Here J is still his I, U his V, and w is two v’s: <span class="f" style="font-size:1.35em">Jesus, Uriah, was</span>. For <span class="f own" style="font-size:1.35em">Jesus</span> and <span class="f own" style="font-size:1.35em">Uriah</span> there is a switch, just below.</dd></div>
     </dl>
   </div>
   <figure class="s5"><img src="img/matthew.webp" width="1100" height="1519" alt="The first page of Matthew in the book of 1516: a woodcut border around two columns, left in Greek, right in Latin">
@@ -65,7 +65,7 @@
 <section class="blue"><div class="label"><h2>Four centuries later</h2><p class="small">Universal Declaration of Human Rights, articles 1–6, set in <b class="if-og">Punch</b><b class="if-punch">OG</b>, the other cut</p></div><div class="sheet" id="two" style="--set:var(--other)"></div>
   <div class="under small"><p>Here the lines are not made to fit: they start at the same place and end where they end, with few hyphens. The first sentence is 2.3 times as large as the rest. Both cuts have the same widths, so every line keeps its words when you switch between OG and Punch at the top.</p></div></section>
 
-<section><h2>One sentence, both cuts</h2><div class="same" id="same"></div></section>
+<section><h2>One sentence, both cuts</h2><p class="small soft">From article 27 of the same declaration.</p><div class="same" id="same"></div></section>
 
 <section class="play"><h2>Adages that do as they say</h2><div class="cols" style="margin-top:22px"><p class="s6">Erasmus collected sayings by the thousand. Froben printed them without asking in 1513, and with the author at his elbow in 1515. Eight of them here, four to a sheet, each set to do what it says.</p></div>
   <div class="sheets"><figure><div id="sheet-og"></div><figcaption class="small soft"><span><b>OG</b>, in the spelling of 1516</span><a href="../docs/sheet-og.png" download>Save as picture</a></figcaption></figure><figure><div id="sheet-punch"></div><figcaption class="small soft"><span><b>Punch</b>, in the spelling of today</span><a href="../docs/sheet-punch.png" download>Save as picture</a></figcaption></figure></div>
@@ -104,7 +104,7 @@ const rights = (lang, head, word, A, folio) => `<article class="leaf law" lang="
 $('#one').innerHTML = opening('en', 'Matthew', 'The Genealogy of Jesus', T.en.first, 2) + opening('nl', 'Matteüs', 'Het evangelie door Matteüs', T.nl.first, 3);
 $('#two').innerHTML = rights('en', 'Human Rights', 'Article', T.en.rights, 4) + rights('nl', 'Rechten van de Mens', 'Artikel', T.nl.rights, 5);
 $('#own').onclick = e => { const on = document.body.toggleAttribute('data-own'); e.target.setAttribute('aria-pressed', on); };
-const SAY = [['en', 'English', '“Joseph, son of David, do not be afraid to embrace Mary as your wife.”'], ['nl', 'Dutch', '“Jozef, zoon van David, wees niet bang om met Maria te trouwen.”']];
+const SAY = [['en', 'English', 'Everyone has the right freely to participate in the cultural life of the community, to enjoy the arts and to share in scientific advancement and its benefits.'], ['nl', 'Dutch', 'Een ieder heeft het recht om vrijelijk deel te nemen aan het culturele leven van de gemeenschap, om te genieten van kunst en om deel te hebben aan wetenschappelijke vooruitgang en de vruchten daarvan.']];
 $('#same').innerHTML = SAY.flatMap(([l, n, s]) => [['og', 'OG'], ['pu', 'Punch']].map(([c, k]) => `<div><small class="soft">${k}, ${n}</small><p class="${c}" lang="${l}">${s}</p></div>`)).join('');
 }</script>
 </body>
