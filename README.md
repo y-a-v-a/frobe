@@ -53,7 +53,7 @@ Each cut has 594 glyphs: enough for every language of the European Union that is
 Open `web/index.html` in a browser. No server needed. The switch at the top of each page sets it in the other cut.
 
 - **Specimen**: type your own text, the title page reset line for line, all characters.
-- **In use**: the opening of the New Testament set as a book of today, in English and Dutch, next to the same page of 1516. And two sheets of play with adages of Erasmus.
+- **In use**: the opening of the New Testament set as a book of today, in English and Dutch, next to the same page of 1516. The first articles of the Universal Declaration of Human Rights, set flush left. And two sheets of play with adages of Erasmus.
 - **Making of**: how it was measured and what turned up along the way.
 - **Evidence**: every letter next to ten random prints of it, with its numbers.
 - **Editor**: change points, curves and spacing on top of the averaged print, with a live preview. Each cut has its own edits.

@@ -24,7 +24,7 @@ await writeFile(path.join(out, 'inner.js'), `/* Runs inside each page: hands lin
     else if (a.hasAttribute('download')) { e.preventDefault(); const t = a.textContent; try { await save(h.split('/').pop(), await (await fetch(h)).blob()); } catch { a.textContent = 'Not saved'; setTimeout(() => { a.textContent = t; }, 2500); } } }, true);
   parent.postMessage({ ready: true }, '*'); }
 `);
-const search = (await readFile(path.join(root, 'web/index.html'), 'utf8')).match(/<meta name="claude:search"[^>]*>/)[0].replace(/">$/, ' Also the opening of the New Testament set as a modern book in English and Dutch, two playful sheets with adages of Erasmus, and a glyph editor with export.">');
+const search = (await readFile(path.join(root, 'web/index.html'), 'utf8')).match(/<meta name="claude:search"[^>]*>/)[0].replace(/">$/, ' Also the opening of the New Testament set as a modern book in English and Dutch, the first articles of the Universal Declaration of Human Rights, two playful sheets with adages of Erasmus, and a glyph editor with export.">');
 await writeFile(path.join(out, 'index.html'), `<!DOCTYPE html>
 <html lang="en">
 <head>
